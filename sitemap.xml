@@ -2,7 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://maxwellamaral.github.io/aula-mm/docs/index.html</loc>
-    <lastmod>2026-08-25T15:20:31.743Z</lastmod>
+    <lastmod>2026-08-25T15:35:09.372Z</lastmod>
+  </url>
+  <url>
+    <loc>https://maxwellamaral.github.io/aula-mm/docs/07-setup/index.html</loc>
+    <lastmod>2026-08-25T15:33:42.845Z</lastmod>
+  </url>
+  <url>
+    <loc>https://maxwellamaral.github.io/aula-mm/docs/06-montagem-manutencao/index.html</loc>
+    <lastmod>2026-08-25T15:32:10.418Z</lastmod>
   </url>
   <url>
     <loc>https://maxwellamaral.github.io/aula-mm/docs/05-barramentos/index.html</loc>
@@ -51,5 +59,13 @@
   <url>
     <loc>https://maxwellamaral.github.io/aula-mm/docs/05-barramentos/slides.html</loc>
     <lastmod>2026-08-25T13:08:22.353Z</lastmod>
+  </url>
+  <url>
+    <loc>https://maxwellamaral.github.io/aula-mm/docs/06-montagem-manutencao/slides.html</loc>
+    <lastmod>2026-08-25T15:34:53.194Z</lastmod>
+  </url>
+  <url>
+    <loc>https://maxwellamaral.github.io/aula-mm/docs/07-setup/slides.html</loc>
+    <lastmod>2026-08-25T15:34:53.195Z</lastmod>
   </url>
 </urlset>

@@ -4,7 +4,119 @@
     "href": "docs/index.html",
     "title": "Aulas & Materiais",
     "section": "",
-    "text": "Material didático permanente da disciplina, organizado por unidade.\n\n\n\n\n\n\n   \n    \n    \n      Ordenar por\n      Padrão\n      \n        Data - Mais antigo\n      \n      \n        Data - O mais novo\n      \n      \n        Título\n      \n      \n        Autor\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nData\n\n\n\nTítulo\n\n\n\nAutor\n\n\n\n\n\n\n\n\n25 de ago. de 2026\n\n\nAula 13 — Placa-mãe\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nAula 14–15 — Processadores\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nAula 16 — Armazenamento secundário\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nMemória RAM\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nBarramentos\n\n\n \n\n\n\n\n\n\nSem itens correspondentes"
+    "text": "Material didático permanente da disciplina, organizado por unidade.\n\n\n\n\n\n\n   \n    \n    \n      Ordenar por\n      Padrão\n      \n        Data - Mais antigo\n      \n      \n        Data - O mais novo\n      \n      \n        Título\n      \n      \n        Autor\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nData\n\n\n\nTítulo\n\n\n\nAutor\n\n\n\n\n\n\n\n\n25 de ago. de 2026\n\n\nAula 13 — Placa-mãe\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nAula 14–15 — Processadores\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nAula 16 — Armazenamento secundário\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nMemória RAM\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nBarramentos\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nMontagem e Manutenção de Microcomputadores\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nSetup: Firmware, POST e UEFI\n\n\n \n\n\n\n\n\n\nSem itens correspondentes"
+  },
+  {
+    "objectID": "docs/07-setup/index.html",
+    "href": "docs/07-setup/index.html",
+    "title": "Setup: Firmware, POST e UEFI",
+    "section": "",
+    "text": "Material da unidade\n\n\n\n\n🖥️ Visualizar apresentação de slides"
+  },
+  {
+    "objectID": "docs/07-setup/index.html#o-que-é-o-setup",
+    "href": "docs/07-setup/index.html#o-que-é-o-setup",
+    "title": "Setup: Firmware, POST e UEFI",
+    "section": "O que é o Setup",
+    "text": "O que é o Setup\nO Setup é o programa de configuração armazenado junto ao firmware (a BIOS) que define como a placa-mãe enxerga e organiza seus componentes. As alterações ficam numa memória volátil especial — o CMOS — mantida viva por uma bateria (hoje, quase sempre uma célula CR2032).\nPor isso o sintoma clássico de bateria fraca é o relógio zerando e as configurações se perdendo a cada desligamento."
+  },
+  {
+    "objectID": "docs/07-setup/index.html#acessando-o-setup",
+    "href": "docs/07-setup/index.html#acessando-o-setup",
+    "title": "Setup: Firmware, POST e UEFI",
+    "section": "Acessando o Setup",
+    "text": "Acessando o Setup\nNormalmente Del durante o teste de memória ou logo após ligar. Em máquinas de fabricantes (Compaq, IBM, HP, Acer…) podem ser F1, F10 ou outra tecla indicada na tela de iniciação.\nNavegação clássica: setas para mover, Enter seleciona, Esc volta, Page Up/Page Down alteram opções. Nos firmwares atuais há suporte a mouse, mas o teclado segue universal.\nImportante: as alterações não são gravadas automaticamente no CMOS — é preciso sair salvando (opção Write to CMOS and Exit ou equivalente).\nOs principais desenvolvedores de BIOS: AMI e Phoenix (que comprou a Award em 1998). As opções variam com fabricante e época, mas têm “o mesmo jeitão”."
+  },
+  {
+    "objectID": "docs/07-setup/index.html#os-menus-clássicos",
+    "href": "docs/07-setup/index.html#os-menus-clássicos",
+    "title": "Setup: Firmware, POST e UEFI",
+    "section": "Os menus clássicos",
+    "text": "Os menus clássicos\n\nStandard CMOS Setup\nConfiguração básica: Date/Time, unidades de disquete (Floppy/Drive A:), tipo de vídeo, teclado instalado e os discos rígidos — configurados pelo manual, pela etiqueta da unidade ou pelo Auto Detect (recomendado).\nOs parâmetros antigos de disco contavam a geometria física: Cyln (cilindros), Head (cabeças), Sect (setores), Wpcom (pré-compensação), Lzone (estacionamento das cabeças) e Size. Conecte com a geometria do HDD estudada na aula de armazenamento.\n\n\nAdvanced CMOS Setup\nParâmetros avançados de inicialização: testes de memória, comportamento do teclado (Typematic Rate), mensagem inicial, sequência de boot (System Boot Up Sequence), caches interno/externo, senhas em três níveis (SETUP, BOOT, ou ambos), shadow RAM, IDE Block Transfer e LBA (necessário além dos 504 MB reconhecidos pelo DOS — hoje, mera história).\nA técnica de shadowing copiava o conteúdo da ROM (lenta) para RAM (rápida) nos blocos superiores (UMB, entre 640 KB e 1 MB). Com ROMs atuais mapeadas direto na memória, virou curiosidade histórica.\n\n\nAdvanced Chipset Setup\nA mais técnica: temporizações de leitura/escrita de DRAM e SRAM (wait states), cache de vídeo. Um parâmetro errado aqui travava a máquina. Regra de ouro que continua valendo: na dúvida, use os valores default do fabricante.\n\n\nPower Management\nGerenciamento de energia: desligar dispositivos ociosos, prolongar a vida útil de monitor e discos. O ancestral das opções modernas de suspensão/hibernação e dos perfis de energia do sistema operacional.\n\n\nCPU PnP / PCI e Plug and Play\nEm placas sem jumpers de clock: velocidade base, multiplicador e frequência da memória. O menu PCI/PnP reservava IRQs e canais de DMA para dispositivos antigos não-PnP (configurados por jumper) evitando conflitos de recursos — conecte com E/S, IRQ e PnP do módulo de barramentos.\n\n\nPeripheral Setup (Integrated Peripherals)\nPeriféricos on-board: vídeo integrado (e quanta RAM ela rouba no esquema UMA), som, controladora de disquete, portas seriais (COM1/3F8), paralela (LPT1/378; modos SPP/EPP/ECP — sugerido ECP) etc.\n\n\nSenhas, defaults e saída\n\nChange Password: incluir/alterar/excluir senha;\nAuto Configuration with BIOS Defaults: carrega os padrões do fabricante (ponto de partida seguro para otimizar depois);\nAuto Configuration with Power-On Defaults: recua aos valores pré-Setup (sem otimização);\nWrite to CMOS and Exit: grava e reinicia;\nDo Not Write to CMOS and Exit: abandona as alterações."
+  },
+  {
+    "objectID": "docs/07-setup/index.html#o-que-observar-sempre",
+    "href": "docs/07-setup/index.html#o-que-observar-sempre",
+    "title": "Setup: Firmware, POST e UEFI",
+    "section": "O que observar sempre",
+    "text": "O que observar sempre\n\nSSDs/HDDs e unidades ópticas devidamente reconhecidos;\nData e hora corretas;\nNenhum equipamento ou porta I/O on-board desabilitada por engano;\nOpções de velocidade dos barramentos (quando configuráveis);\nOrdem de boot — a configuração mais usada no dia a dia do técnico."
+  },
+  {
+    "objectID": "docs/07-setup/index.html#mensagens-de-erro-clássicas",
+    "href": "docs/07-setup/index.html#mensagens-de-erro-clássicas",
+    "title": "Setup: Firmware, POST e UEFI",
+    "section": "Mensagens de erro clássicas",
+    "text": "Mensagens de erro clássicas\n\n\n\n\n\n\n\nMensagem\nCausa/procedimento\n\n\n\n\nCMOS BATTERY STATE LOW\nBateria fraca: substituir (recarregável: manter ligado algumas horas e retestar)\n\n\nCMOS SYSTEM OPTIONS NOT SET\nSetup não configurado — entrar e configurar\n\n\nCMOS CHECKSUM FAILURE\nDados do CMOS corrompidos — reconfigurar\n\n\nCMOS DISPLAY TYPE MISMATCH\nVídeo configurado incorretamente\n\n\nCMOS TIME AND DATE NOT SET\nAjustar o relógio\n\n\nCMOS MEMORY SIZE MISMATCH\nRAM difere da registrada — entrar e gravar ao sair\n\n\nKeyboard Error / not present\nMau contato ou defeito do teclado\n\n\nKB/Interface Error\nDefeito no conector do teclado na placa-mãe\n\n\nFDD/FDC Failure\nDrive problemático ou mal configurado\n\n\nDMA Error\nCircuito de DMA da placa-mãe comprometido\n\n\n\nEssas mensagens dialogam com os beep codes e POST codes do acervo: juntos formam o vocabulário de diagnóstico do firmware."
+  },
+  {
+    "objectID": "docs/07-setup/index.html#upgrade-de-bios",
+    "href": "docs/07-setup/index.html#upgrade-de-bios",
+    "title": "Setup: Firmware, POST e UEFI",
+    "section": "Upgrade de BIOS",
+    "text": "Upgrade de BIOS\nA BIOS reside em memória Flash, o que permite atualizá-la — corrigindo bugs, adicionando suporte a novos processadores e recursos. O processo regrava toda a BIOS:\n\n\n\n\n\n\nRisco real\n\n\n\nSe a gravação for interrompida (falta de energia, reset acidental), a placa-mãe pode ficar inutilizável. Cerje-se de cuidados: arquivo exatamente correspondente ao modelo exato da placa, nobreak, e nunca interromper. Placas atuais oferecem USB BIOS Flashback — atualização sem nem precisar de CPU instalada — e duplicidade de chips de firmware."
+  },
+  {
+    "objectID": "docs/07-setup/index.html#do-bios-ao-uefi-o-firmware-hoje",
+    "href": "docs/07-setup/index.html#do-bios-ao-uefi-o-firmware-hoje",
+    "title": "Setup: Firmware, POST e UEFI",
+    "section": "Do BIOS ao UEFI: o firmware hoje",
+    "text": "Do BIOS ao UEFI: o firmware hoje\nTudo acima descreve a BIOS clássica — que você ainda encontrará em campo em máquinas antigas. Mas desde ~2010 a plataforma PC usa o UEFI:\n\n\n\n\n\n\n\nBIOS clássica\nUEFI atual\n\n\n\n\nTela azul textual, só teclado\nInterface gráfica, mouse\n\n\n16 bits, limites de 1 MB/2,2 TB\n64 bits, GPT e discos enormes\n\n\nMBR + setor de boot\nGPT + partição EFI\n\n\nSem verificação de assinatura\nSecure Boot (chaves de assinatura)\n\n\nBeep codes\nLEDs de debug e displays POST de dois dígitos\n\n\nUpgrade arriscado via DOS\nAtualização dentro do próprio Setup, USB Flashback\n\n\n\nNo UEFI, o equivalente da “sequência de boot” inclui o Boot Manager, o Secure Boot valida o carregador do SO, o XMP/EXPO ativa os perfis de velocidade da RAM, e a virtualização (VT-x/AMD-V) habilita-se num interruptor. O modo CSM/Legacy existe justamente para dar boot em sistemas antigos.\n\n\n\n\n\n\nAtividade do deck original (vale revisitar)\n\n\n\n\nConfiguração via Setup deixou o micro inoperável, sem nem entrar no Setup — o que fazer? (dica: clear CMOS por jumper/bateria)\nComo se acessa o Setup na maioria das BIOS?\nMensagem de bateria fraca: quais procedimentos?\nQuais níveis de senha existem?\nPor que manter os caches ativos?\nQual opção carrega os parâmetros definidos pelo fabricante?\nPor que Power-On Defaults pode deixar o micro lento?"
+  },
+  {
+    "objectID": "docs/07-setup/index.html#resumo-do-módulo",
+    "href": "docs/07-setup/index.html#resumo-do-módulo",
+    "title": "Setup: Firmware, POST e UEFI",
+    "section": "Resumo do módulo",
+    "text": "Resumo do módulo\n\nSetup = configuração do firmware; persiste no CMOS alimentado por bateria (CR2032);\nDel/F1/F10 para acessar; saia sempre gravando;\nMenus clássicos: Standard, Advanced, Chipset, Power Management, PnP, Peripherals;\nErros clássicos giram em torno de bateria, CMOS e periféricos — e dialogam com beep/POST codes;\nUpgrade de BIOS é delicado; hoje existem Flashback e fallbacks;\nO técnico moderno transita entre BIOS legada e UEFI (Secure Boot, GPT, LEDs de debug)."
+  },
+  {
+    "objectID": "docs/06-montagem-manutencao/index.html",
+    "href": "docs/06-montagem-manutencao/index.html",
+    "title": "Montagem e Manutenção de Microcomputadores",
+    "section": "",
+    "text": "Material da unidade\n\n\n\n\n🖥️ Visualizar apresentação de slides"
+  },
+  {
+    "objectID": "docs/06-montagem-manutencao/index.html#antes-de-qualquer-parafuso-esd",
+    "href": "docs/06-montagem-manutencao/index.html#antes-de-qualquer-parafuso-esd",
+    "title": "Montagem e Manutenção de Microcomputadores",
+    "section": "Antes de qualquer parafuso: ESD",
+    "text": "Antes de qualquer parafuso: ESD\n\n\n\n\n\n\nSegurança primeiro\n\n\n\nDescarga eletrostática (ESD) mata componentes silenciosamente — o dano nem sempre é imediato ou visível. Antes de abrir o gabinete:\n\nTrabalhe sobre uma superfície rígida e organizada;\nDescarregue-se tocando numa parte metálica aterrada do gabinete (ou use pulseira antiestática);\nSegure placas pelas bordas, nunca pelos contatos ou chips;\nDeixe os módulos em embalagem antiestática até o momento do uso."
+  },
+  {
+    "objectID": "docs/06-montagem-manutencao/index.html#ferramentas",
+    "href": "docs/06-montagem-manutencao/index.html#ferramentas",
+    "title": "Montagem e Manutenção de Microcomputadores",
+    "section": "Ferramentas",
+    "text": "Ferramentas\nO kit original da disciplina cobre bem a prática:\n\nMultímetro; chave teste;\nChaves de fenda 3/16” e 1/8”; fendas soquete 1/4” e 3/16”;\nPhilips #0 e #1; torque T15 (padrão atual dos gabinetes);\nExtrator de IC; alicate de bico longo 5”; pinça;\nPincel para limpeza; tubo para acessórios; estojo.\n\nNa prática atual, acrescente: pulseira antiestática, abraçadeiras/velcro para * cable management*, pasta térmica de qualidade e um pano sem fiapos com álcool isopropílico."
+  },
+  {
+    "objectID": "docs/06-montagem-manutencao/index.html#desmontando-o-micro",
+    "href": "docs/06-montagem-manutencao/index.html#desmontando-o-micro",
+    "title": "Montagem e Manutenção de Microcomputadores",
+    "section": "Desmontando o micro",
+    "text": "Desmontando o micro\nSequência original da disciplina:\n\nDesligar a alimentação; retirar cabos de força do gabinete e periféricos;\nRetirar periféricos externos (mouse, teclado, monitor etc.);\nRetirar os parafusos da tampa do gabinete;\nDesinstalar placas off-board (vídeo, som, outras);\nDesconectar conectores do gabinete na placa-mãe;\nDesconectar cabos flat (dados);\nDesconectar conectores da fonte de alimentação;\nRemover dissipador e ventoinha do processador;\nDesafixar a placa-mãe do chassi;\nRemover memória RAM e processador;\nDesafixar unidades de armazenamento (HDDs, SSDs, ópticas);\nRetirar a fonte; limpar tudo.\n\n\n\n\n\n\n\nCamada moderna\n\n\n\n“Cabos flat” hoje são cabos SATA finos e, cada vez mais, nada: SSDs M.2 ficam direto na placa-mãe, sem cabo de dados nem de energia. O passo 8 ganhou importância — ao remover o cooler, a pasta térmica antiga precisa ser limpa (álcool isopropílico) e reaplicada na remontagem."
+  },
+  {
+    "objectID": "docs/06-montagem-manutencao/index.html#montando-o-micro",
+    "href": "docs/06-montagem-manutencao/index.html#montando-o-micro",
+    "title": "Montagem e Manutenção de Microcomputadores",
+    "section": "Montando o micro",
+    "text": "Montando o micro\nA sequência inversa, com pontos de atenção:\n\nPreparar o gabinete (espuma/placas, standoffs nos furos certos);\nInstalar processador na placa-mãe (alinhar marca/chave do socket);\nInstalar memória RAM (chave do módulo; travas até o clique);\nFixar a placa-mãe no chassi;\nPasta térmica + dissipador/ventoinha do processador;\nConectar alimentações (ATX 24 pinos, EPS 4/8 pinos da CPU);\nConectar dados e energia das unidades de armazenamento;\nConectar periféricos on-board e painel frontal do gabinete (PWR_SW, RESET_SW, HDD_LED, áudio HDA, USB);\nInstalar placa de vídeo e demais placas;\nReconectar mouse, teclado, monitor — e conferir tudo.\n\n\nPrimeira inicialização\nLigar pela primeira vez observando: fans giram? LEDs de debug/POST indicam algo? Vídeo aparece? Em seguida, configurar o Setup/firmware, instalar o sistema operacional e os aplicativos — o micro está pronto."
+  },
+  {
+    "objectID": "docs/06-montagem-manutencao/index.html#roteiro-de-manutenção-16-passos",
+    "href": "docs/06-montagem-manutencao/index.html#roteiro-de-manutenção-16-passos",
+    "title": "Montagem e Manutenção de Microcomputadores",
+    "section": "Roteiro de manutenção (16 passos)",
+    "text": "Roteiro de manutenção (16 passos)\nO roteiro original da disciplina, usado também como manutenção preventiva para evitar problemas futuros.\n\n1–2. Inspeção externa\n❗ Retire o cabo de alimentação da tomada antes de mexer. Verifique:\n\nTodos os cabos firmes e nos devidos lugares; periféricos conectados;\n❗ Tomada com aterramento e tensões corretas;\n❗ Chave 110V/220V da fonte na posição correta (se não for automática);\nEstabilizador/nobreak na tensão correta;\n\nRecoloque o cabo e meça com multímetro as saídas da fonte e do estabilizador/nobreak, verificando cada tensão.\n❗ Sempre faça isto com proteção: isolado, calçados adequados.\nConfirme também teclado, mouse e monitor funcionando (na dúvida, teste-os em outro computador em perfeito estado).\n\n\nInspeção interna\nCom o equipamento desenergizado, verifique:\n\nInstalação física e configuração das placas off-board;\nDispositivos de armazenamento corretamente conectados — o disco do sistema na primeira porta SATA (ou equivalente); SSD/M.2 corretamente encaixados;\nDissipadores bem fixos; pasta térmica do processador não ressecada;\nBateria do CMOS em bom estado (multímetro);\nCabos do painel frontal corretamente ligados à placa-mãe.\n\n\n\nEdição do Setup\nCom o manual da placa-mãe em mãos, procure os erros mais comuns:\n\nData e hora erradas (sintoma clássico de bateria fraca);\nOpções de desempenho desabilitadas (cache, hyperthreading);\nConfigurações PnP, de processador e de barramentos;\nSequência de boot: instalando SO novo, pendrive/HDD externo primeiro; o disco de destino em segundo.\n\n\n\nSoftware: antivírus e limpeza\n\nAntivírus atualizado; achou vírus? Avise o cliente e desinfete também os pendrives dele;\nArquivos temporários: no Windows (cmd como administrador) dir ~*.* /s /w e del ~*.* /s; no Linux, cd /var/tmp seguido de exclusão criteriosa.\n\n\n\nDrivers, vídeo e memória virtual\n\nNo Gerenciador de Dispositivos: drivers todos instalados, vídeo específico e atualizado, rede funcional, nenhum driver incorreto;\nPlaca de vídeo configurada; Área de Trabalho na resolução apropriada;\nMemória virtual correta (referência prática: cerca do dobro da RAM).\n\n\n\nInicialização e periféricos\n\nProgramas carregados na inicialização: CTRL + SHIFT + ESC → guia Inicializar → desabilite os desnecessários; repita no Agendador de Tarefas;\nTeste todos os periféricos: som (gravação e reprodução), Internet/rede, webcam, teclado ABNT (todas as teclas!), mouse (velocidade, duplo clique, todos os botões).\n\n\n\nDiscos e acabamento\n\nVarredura nos discos em busca de problemas;\nDesfragmentação — apenas se houver HDD (ver Armazenamento secundário);\nAtualize os programas instalados (reduz falhas de segurança);\nOrganize os atalhos da Área de Trabalho;\nOrganize o menu Iniciar;\nDemais ajustes a gosto do usuário/cliente."
+  },
+  {
+    "objectID": "docs/06-montagem-manutencao/index.html#resumo-da-unidade",
+    "href": "docs/06-montagem-manutencao/index.html#resumo-da-unidade",
+    "title": "Montagem e Manutenção de Microcomputadores",
+    "section": "Resumo da unidade",
+    "text": "Resumo da unidade\n\nESD e segurança energizada ❗ antes de qualquer procedimento físico;\nKit de ferramentas completo; T15 é o padrão atual;\nDesmontagem e montagem têm sequência lógica — documente enquanto desmonta;\nPrimeiro POST: observe fans, LEDs de debug e vídeo antes de seguir;\nRoteiro de 16 passos cobre externa → interna → Setup → software → discos → acabamento;\nOs roteiros servem tanto para conserto quanto para prevenção."
   },
   {
     "objectID": "docs/05-barramentos/index.html",
@@ -803,5 +915,229 @@
     "title": "Barramentos",
     "section": "Resumo",
     "text": "Resumo\n\nBarramento = via de comunicação; local liga CPU ↔︎ RAM ↔︎ chipset\nISA → PCI → AGP → PCIe; serial venceu paralelo\nE/S + IRQ = conversa CPU ↔︎ periférico; PnP automatizou\nEspecificação da placa-mãe = mapa de barramentos\nHWiNFO/CPU-Z revelam a negociação real\n\n📖 Material completo do módulo"
+  },
+  {
+    "objectID": "docs/06-montagem-manutencao/slides.html#montagem-e-manutenção",
+    "href": "docs/06-montagem-manutencao/slides.html#montagem-e-manutenção",
+    "title": "Montagem e Manutenção de Microcomputadores",
+    "section": "Montagem e Manutenção",
+    "text": "Montagem e Manutenção\nManutenção e Montagem de Computadores\n📖 Acessar o conteúdo escrito da unidade"
+  },
+  {
+    "objectID": "docs/06-montagem-manutencao/slides.html#o-que-pode-queimar-um-chip-sem-ser-ligado",
+    "href": "docs/06-montagem-manutencao/slides.html#o-que-pode-queimar-um-chip-sem-ser-ligado",
+    "title": "Montagem e Manutenção de Microcomputadores",
+    "section": "O que pode queimar um chip sem ser ligado?",
+    "text": "O que pode queimar um chip sem ser ligado?\n\nSegurança\n\nVocê toca numa placa, não vê faísca nenhuma…\nE o componente morre semanas depois. O que aconteceu?"
+  },
+  {
+    "objectID": "docs/06-montagem-manutencao/slides.html#esd-o-inimigo-invisível",
+    "href": "docs/06-montagem-manutencao/slides.html#esd-o-inimigo-invisível",
+    "title": "Montagem e Manutenção de Microcomputadores",
+    "section": "ESD: o inimigo invisível",
+    "text": "ESD: o inimigo invisível\n\nSegurança\n\n\nDescarga eletrostática danifica sem sinal visível;\nDescarregue-se no metal aterrado (ou use pulseira antiestática);\nSegure placas pelas bordas — nunca pelos contatos;\nSuperfície organizada; embalagens antiestáticas até o uso."
+  },
+  {
+    "objectID": "docs/06-montagem-manutencao/slides.html#ferramentas",
+    "href": "docs/06-montagem-manutencao/slides.html#ferramentas",
+    "title": "Montagem e Manutenção de Microcomputadores",
+    "section": "Ferramentas",
+    "text": "Ferramentas\n\nFerramentas\n\nMultímetro · chave teste · fendas 3/16”, 1/8” · soquetes 1/4”, 3/16” · Philips #0/#1 · T15 (padrão atual) · extrator de IC · alicate · pinça · pincel.\nAcrescente hoje: pulseira antiestática, pasta térmica, velcro/abraçadeiras, álcool isopropílico."
+  },
+  {
+    "objectID": "docs/06-montagem-manutencao/slides.html#por-onde-começa-a-desmontagem",
+    "href": "docs/06-montagem-manutencao/slides.html#por-onde-começa-a-desmontagem",
+    "title": "Montagem e Manutenção de Microcomputadores",
+    "section": "Por onde começa a desmontagem?",
+    "text": "Por onde começa a desmontagem?\n\nDesmontagem\n\nGabinete fechado, máquina funcionando. Qual o primeiro passo — e por quê?"
+  },
+  {
+    "objectID": "docs/06-montagem-manutencao/slides.html#desmontando-o-micro",
+    "href": "docs/06-montagem-manutencao/slides.html#desmontando-o-micro",
+    "title": "Montagem e Manutenção de Microcomputadores",
+    "section": "Desmontando o micro",
+    "text": "Desmontando o micro\n\nDesmontagem\n\n\nDesligar alimentação e cabos de força\nPeriféricos externos → tampa do gabinete\nPlacas off-board → conectores do gabinete → cabos flat\nAlimentação da fonte → cooler do processador\nPlaca-mãe → RAM → CPU → armazenamento → fonte → limpeza\n\n“Cabos flat” de hoje: SATA fino… ou nada (M.2 direto na placa)."
+  },
+  {
+    "objectID": "docs/06-montagem-manutencao/slides.html#e-na-remontagem-o-que-nunca-se-esquece",
+    "href": "docs/06-montagem-manutencao/slides.html#e-na-remontagem-o-que-nunca-se-esquece",
+    "title": "Montagem e Manutenção de Microcomputadores",
+    "section": "E na remontagem, o que nunca se esquece?",
+    "text": "E na remontagem, o que nunca se esquece?\n\nMontagem\n\nCPU no lugar, tudo parafusado… e o micro não dá vídeo. O que falta?"
+  },
+  {
+    "objectID": "docs/06-montagem-manutencao/slides.html#montando-o-micro",
+    "href": "docs/06-montagem-manutencao/slides.html#montando-o-micro",
+    "title": "Montagem e Manutenção de Microcomputadores",
+    "section": "Montando o micro",
+    "text": "Montando o micro\n\nMontagem\n\nGabinete → CPU (chave alinhada) → RAM (clique!) → placa-mãe → pasta térmica + cooler → ATX 24 pinos + EPS da CPU → armazenamento → painel frontal → GPU → periféricos → conferir tudo.\nPrimeira inicialização: fans giram? LEDs de debug? Vídeo?"
+  },
+  {
+    "objectID": "docs/06-montagem-manutencao/slides.html#depois-do-post-setup-so-aplicativos",
+    "href": "docs/06-montagem-manutencao/slides.html#depois-do-post-setup-so-aplicativos",
+    "title": "Montagem e Manutenção de Microcomputadores",
+    "section": "Depois do POST: Setup, SO, aplicativos",
+    "text": "Depois do POST: Setup, SO, aplicativos\n\nMontagem\n\nSetup configurado → sistema operacional instalado → aplicativos → o micro está pronto!"
+  },
+  {
+    "objectID": "docs/06-montagem-manutencao/slides.html#um-pc-na-bancada-por-onde-começar-o-diagnóstico",
+    "href": "docs/06-montagem-manutencao/slides.html#um-pc-na-bancada-por-onde-começar-o-diagnóstico",
+    "title": "Montagem e Manutenção de Microcomputadores",
+    "section": "Um PC na bancada: por onde começar o diagnóstico?",
+    "text": "Um PC na bancada: por onde começar o diagnóstico?\n\nManutenção\n\nCliente diz “tá lento e travando”. Antes de abrir o gabinete, o que examinar?"
+  },
+  {
+    "objectID": "docs/06-montagem-manutencao/slides.html#roteiro-inspeção-externa",
+    "href": "docs/06-montagem-manutencao/slides.html#roteiro-inspeção-externa",
+    "title": "Montagem e Manutenção de Microcomputadores",
+    "section": "Roteiro: inspeção externa ❗",
+    "text": "Roteiro: inspeção externa ❗\n\nManutenção\n\nCabo fora da tomada! Verificar: cabos firmes, periféricos, aterramento, tensões corretas, chave 110V/220V, estabilizador/nobreak.\nMedir as saídas da fonte com multímetro. ❗ Isolado e calçado — sempre."
+  },
+  {
+    "objectID": "docs/06-montagem-manutencao/slides.html#roteiro-inspeção-interna",
+    "href": "docs/06-montagem-manutencao/slides.html#roteiro-inspeção-interna",
+    "title": "Montagem e Manutenção de Microcomputadores",
+    "section": "Roteiro: inspeção interna",
+    "text": "Roteiro: inspeção interna\n\nManutenção\n\nPlacas bem encaixadas · disco do sistema na 1ª porta SATA · dissipadores firmes · pasta térmica boa? · bateria CMOS · painel frontal correto."
+  },
+  {
+    "objectID": "docs/06-montagem-manutencao/slides.html#roteiro-setup",
+    "href": "docs/06-montagem-manutencao/slides.html#roteiro-setup",
+    "title": "Montagem e Manutenção de Microcomputadores",
+    "section": "Roteiro: Setup",
+    "text": "Roteiro: Setup\n\nManutenção\n\nData/hora erradas? Opções de desempenho ativas? PnP? Sequência de boot: instalando SO → pendrive primeiro, disco de destino em segundo."
+  },
+  {
+    "objectID": "docs/06-montagem-manutencao/slides.html#roteiro-software",
+    "href": "docs/06-montagem-manutencao/slides.html#roteiro-software",
+    "title": "Montagem e Manutenção de Microcomputadores",
+    "section": "Roteiro: software",
+    "text": "Roteiro: software\n\nManutenção\n\nAntivírus atualizado (+ pendrives do cliente!) · temporários (del ~*.* /s) · drivers no Gerenciador de Dispositivos · resolução · memória virtual (~2× RAM) · programas de inicialização (CTRL+SHIFT+ESC → Inicializar + Agendador)."
+  },
+  {
+    "objectID": "docs/06-montagem-manutencao/slides.html#roteiro-periféricos-e-discos",
+    "href": "docs/06-montagem-manutencao/slides.html#roteiro-periféricos-e-discos",
+    "title": "Montagem e Manutenção de Microcomputadores",
+    "section": "Roteiro: periféricos e discos",
+    "text": "Roteiro: periféricos e discos\n\nManutenção\n\nSom (grava e reproduz?) · rede/webcam · teclado ABNT (todas as teclas) · mouse (todos os botões) · varredura nos discos · desfragmentar só HDD · atualizar programas · organizar Área de Trabalho e menu Iniciar.\n16 passos = conserto e prevenção."
+  },
+  {
+    "objectID": "docs/06-montagem-manutencao/slides.html#resumo",
+    "href": "docs/06-montagem-manutencao/slides.html#resumo",
+    "title": "Montagem e Manutenção de Microcomputadores",
+    "section": "Resumo",
+    "text": "Resumo\n\nESD antes de tudo; T15 é o padrão; documente enquanto desmonta\nPasta térmica nova a cada remontagem do cooler\nPrimeiro POST: fans + LEDs de debug + vídeo\nRoteiro de 16 passos: externa → interna → Setup → software → discos\n📖 Unidade completa · Acervo: montagem"
+  },
+  {
+    "objectID": "docs/07-setup/slides.html#setup-firmware-post-e-uefi",
+    "href": "docs/07-setup/slides.html#setup-firmware-post-e-uefi",
+    "title": "Setup: Firmware, POST e UEFI",
+    "section": "Setup: Firmware, POST e UEFI",
+    "text": "Setup: Firmware, POST e UEFI\nMódulo de conhecimento — Manutenção e Montagem de Computadores\n📖 Acessar o conteúdo escrito do módulo"
+  },
+  {
+    "objectID": "docs/07-setup/slides.html#onde-ficam-salvas-as-configurações-após-desligar",
+    "href": "docs/07-setup/slides.html#onde-ficam-salvas-as-configurações-após-desligar",
+    "title": "Setup: Firmware, POST e UEFI",
+    "section": "Onde ficam salvas as configurações após desligar?",
+    "text": "Onde ficam salvas as configurações após desligar?\n\nFundamentos\n\nO Setup guarda data, hora, boot order…\nQue memória é essa — e quem a mantém viva?"
+  },
+  {
+    "objectID": "docs/07-setup/slides.html#setup-cmos-e-bateria",
+    "href": "docs/07-setup/slides.html#setup-cmos-e-bateria",
+    "title": "Setup: Firmware, POST e UEFI",
+    "section": "Setup, CMOS e bateria",
+    "text": "Setup, CMOS e bateria\n\nFundamentos\n\n\nSetup: programa de configuração junto ao firmware;\nCMOS: memória volátil que guarda as alterações;\nBateria CR2032 mantém o CMOS vivo.\n\nRelógio zerando ao desligar = sintoma clássico de bateria fraca."
+  },
+  {
+    "objectID": "docs/07-setup/slides.html#como-entrar-e-sair-corretamente",
+    "href": "docs/07-setup/slides.html#como-entrar-e-sair-corretamente",
+    "title": "Setup: Firmware, POST e UEFI",
+    "section": "Como entrar e sair corretamente?",
+    "text": "Como entrar e sair corretamente?\n\nAcesso\n\nDel (comum), F1/F10 (fabricantes). Setas navegam, Enter seleciona.\n⚠️ Alterações não são gravadas automaticamente — saia salvando!\nBIOS de: AMI · Phoenix (comprou a Award, 1998)."
+  },
+  {
+    "objectID": "docs/07-setup/slides.html#standard-cmos",
+    "href": "docs/07-setup/slides.html#standard-cmos",
+    "title": "Setup: Firmware, POST e UEFI",
+    "section": "Standard CMOS",
+    "text": "Standard CMOS\n\nMenus clássicos\n\nData/hora · disquete · vídeo · teclado · discos (manual, etiqueta ou Auto Detect — recomendado).\nParâmetros antigos = geometria física: Cyln · Head · Sect · Lzone… (você já conhece pela aula de armazenamento)"
+  },
+  {
+    "objectID": "docs/07-setup/slides.html#advanced-cmos",
+    "href": "docs/07-setup/slides.html#advanced-cmos",
+    "title": "Setup: Firmware, POST e UEFI",
+    "section": "Advanced CMOS",
+    "text": "Advanced CMOS\n\nMenus clássicos\n\nTestes de memória · Typematic Rate · sequência de boot · caches interno/externo · senhas em 3 níveis (SETUP/BOOT/ambos) · shadow ROM · IDE Block Transfer · LBA (limite dos 504 MB do DOS!)."
+  },
+  {
+    "objectID": "docs/07-setup/slides.html#advanced-chipset",
+    "href": "docs/07-setup/slides.html#advanced-chipset",
+    "title": "Setup: Firmware, POST e UEFI",
+    "section": "Advanced Chipset",
+    "text": "Advanced Chipset\n\nMenus clássicos\n\nWait states de DRAM/SRAM, cache de vídeo — a rotina mais técnica.\nParâmetro errado = travamento.\nRegra eterna: na dúvida, default do fabricante."
+  },
+  {
+    "objectID": "docs/07-setup/slides.html#power-management-e-pnp",
+    "href": "docs/07-setup/slides.html#power-management-e-pnp",
+    "title": "Setup: Firmware, POST e UEFI",
+    "section": "Power Management e PnP",
+    "text": "Power Management e PnP\n\nMenus clássicos\n\nPower Management: dispositivos ociosos desligados — ancestral da suspensão.\nPCI/PnP: reservava IRQ/DMA para placas antigas com jumper — lembra dos recursos de hardware do módulo de barramentos?"
+  },
+  {
+    "objectID": "docs/07-setup/slides.html#peripherals-senhas-e-defaults",
+    "href": "docs/07-setup/slides.html#peripherals-senhas-e-defaults",
+    "title": "Setup: Firmware, POST e UEFI",
+    "section": "Peripherals, senhas e defaults",
+    "text": "Peripherals, senhas e defaults\n\nMenus clássicos\n\nOn-board: vídeo (UMA), som, serial COM1, paralela LPT1 (modo ECP).\nSenhas: incluir/alterar/excluir.\nBIOS Defaults = ponto de partida seguro · Write to CMOS and Exit grava · Do Not Write abandona."
+  },
+  {
+    "objectID": "docs/07-setup/slides.html#cmos-battery-state-low",
+    "href": "docs/07-setup/slides.html#cmos-battery-state-low",
+    "title": "Setup: Firmware, POST e UEFI",
+    "section": "CMOS BATTERY STATE LOW",
+    "text": "CMOS BATTERY STATE LOW\n\nErros clássicos\n\nBateria fraca → substituir a CR2032.\nOutros: CHECKSUM FAILURE · MEMORY SIZE MISMATCH · Keyboard Error · FDD/FDC Failure · DMA Error…\nVocabulário completo com beep codes e POST codes do acervo."
+  },
+  {
+    "objectID": "docs/07-setup/slides.html#upgrade-de-bios-por-que-assusta",
+    "href": "docs/07-setup/slides.html#upgrade-de-bios-por-que-assusta",
+    "title": "Setup: Firmware, POST e UEFI",
+    "section": "Upgrade de BIOS: por que assusta?",
+    "text": "Upgrade de BIOS: por que assusta?\n\nUpgrade\n\nRegravar todo o firmware num processo de minutos.\nO que acontece se faltar energia no meio?"
+  },
+  {
+    "objectID": "docs/07-setup/slides.html#upgrade-seguro",
+    "href": "docs/07-setup/slides.html#upgrade-seguro",
+    "title": "Setup: Firmware, POST e UEFI",
+    "section": "Upgrade seguro",
+    "text": "Upgrade seguro\n\nUpgrade\n\nArquivo exato para o modelo exato da placa · nobreak · nunca interromper.\nHoje: atualização dentro do próprio Setup · USB BIOS Flashback (sem CPU!) · chips duplicados."
+  },
+  {
+    "objectID": "docs/07-setup/slides.html#e-o-firmware-das-máquinas-atuais",
+    "href": "docs/07-setup/slides.html#e-o-firmware-das-máquinas-atuais",
+    "title": "Setup: Firmware, POST e UEFI",
+    "section": "E o firmware das máquinas atuais?",
+    "text": "E o firmware das máquinas atuais?\n\nUEFI\n\nTela azul textual virou interface gráfica com mouse.\nO que mais mudou do BIOS para cá?"
+  },
+  {
+    "objectID": "docs/07-setup/slides.html#bios-uefi",
+    "href": "docs/07-setup/slides.html#bios-uefi",
+    "title": "Setup: Firmware, POST e UEFI",
+    "section": "BIOS → UEFI",
+    "text": "BIOS → UEFI\n\nUEFI\n\n\n\n\nBIOS\nUEFI\n\n\n\n\nTextual, teclado\nGráfica, mouse\n\n\nMBR + setor de boot\nGPT + partição EFI\n\n\nSem verificação\nSecure Boot\n\n\nBeep codes\nLEDs de debug + POST display\n\n\nXMP inexistente\nXMP/EXPO num clique\n\n\n\nCSM/Legacy existe para dar boot no que é antigo."
+  },
+  {
+    "objectID": "docs/07-setup/slides.html#atividade-do-deck-original",
+    "href": "docs/07-setup/slides.html#atividade-do-deck-original",
+    "title": "Setup: Firmware, POST e UEFI",
+    "section": "Atividade do deck original",
+    "text": "Atividade do deck original\nConfiguração deixou o micro inoperante sem acesso ao Setup — e agora?\n(Clear CMOS: jumper ou retirar a bateria com máquina desenergizada.)\nMais 6 questões no material escrito — todas respondíveis com este módulo."
+  },
+  {
+    "objectID": "docs/07-setup/slides.html#resumo",
+    "href": "docs/07-setup/slides.html#resumo",
+    "title": "Setup: Firmware, POST e UEFI",
+    "section": "Resumo",
+    "text": "Resumo\n\nSetup ↔︎ CMOS ↔︎ bateria; saia sempre gravando\nMenus: Standard · Advanced · Chipset · Power · PnP · Peripherals\nErros clássicos: bateria, CMOS, periféricos\nUpgrade: risco real; Flashback resolve\nHoje é UEFI: GPT, Secure Boot, LEDs — mas a BIOS legada ainda aparece\n\n📖 Material completo · Acervo: Setup original"
   }
 ]

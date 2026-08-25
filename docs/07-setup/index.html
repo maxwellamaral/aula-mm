@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.33">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="O Setup da BIOS clássica (menus, bateria, erros, upgrade) contextualizado com o firmware atual: UEFI, Secure Boot e diagnóstico por LEDs.">
+
+<title>Setup: Firmware, POST e UEFI – Manutenção e Montagem de Computadores</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-71749a6f3489db907084b58b23eaad11.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-8baeb954ebdb4ed398b601a160f74a25.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../assets/css/styles.css">
+</head>
+
+<body class="nav-fixed quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Manutenção e Montagem de Computadores</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Procurar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Alternar de navegação" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Início</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../docs/index.html"> 
+<span class="menu-text">Aulas &amp; Materiais</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">Sobre</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/maxwellamaral/aula-mm"> <i class="bi bi-github" role="img" aria-label="Repositório no GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Nesta página</h2>
+   
+  <ul>
+  <li><a href="#o-que-é-o-setup" id="toc-o-que-é-o-setup" class="nav-link active" data-scroll-target="#o-que-é-o-setup">O que é o Setup</a></li>
+  <li><a href="#acessando-o-setup" id="toc-acessando-o-setup" class="nav-link" data-scroll-target="#acessando-o-setup">Acessando o Setup</a></li>
+  <li><a href="#os-menus-clássicos" id="toc-os-menus-clássicos" class="nav-link" data-scroll-target="#os-menus-clássicos">Os menus clássicos</a>
+  <ul class="collapse">
+  <li><a href="#standard-cmos-setup" id="toc-standard-cmos-setup" class="nav-link" data-scroll-target="#standard-cmos-setup">Standard CMOS Setup</a></li>
+  <li><a href="#advanced-cmos-setup" id="toc-advanced-cmos-setup" class="nav-link" data-scroll-target="#advanced-cmos-setup">Advanced CMOS Setup</a></li>
+  <li><a href="#advanced-chipset-setup" id="toc-advanced-chipset-setup" class="nav-link" data-scroll-target="#advanced-chipset-setup">Advanced Chipset Setup</a></li>
+  <li><a href="#power-management" id="toc-power-management" class="nav-link" data-scroll-target="#power-management">Power Management</a></li>
+  <li><a href="#cpu-pnp-pci-e-plug-and-play" id="toc-cpu-pnp-pci-e-plug-and-play" class="nav-link" data-scroll-target="#cpu-pnp-pci-e-plug-and-play">CPU PnP / PCI e Plug and Play</a></li>
+  <li><a href="#peripheral-setup-integrated-peripherals" id="toc-peripheral-setup-integrated-peripherals" class="nav-link" data-scroll-target="#peripheral-setup-integrated-peripherals">Peripheral Setup (Integrated Peripherals)</a></li>
+  <li><a href="#senhas-defaults-e-saída" id="toc-senhas-defaults-e-saída" class="nav-link" data-scroll-target="#senhas-defaults-e-saída">Senhas, defaults e saída</a></li>
+  </ul></li>
+  <li><a href="#o-que-observar-sempre" id="toc-o-que-observar-sempre" class="nav-link" data-scroll-target="#o-que-observar-sempre">O que observar sempre</a></li>
+  <li><a href="#mensagens-de-erro-clássicas" id="toc-mensagens-de-erro-clássicas" class="nav-link" data-scroll-target="#mensagens-de-erro-clássicas">Mensagens de erro clássicas</a></li>
+  <li><a href="#upgrade-de-bios" id="toc-upgrade-de-bios" class="nav-link" data-scroll-target="#upgrade-de-bios">Upgrade de BIOS</a></li>
+  <li><a href="#do-bios-ao-uefi-o-firmware-hoje" id="toc-do-bios-ao-uefi-o-firmware-hoje" class="nav-link" data-scroll-target="#do-bios-ao-uefi-o-firmware-hoje">Do BIOS ao UEFI: o firmware hoje</a></li>
+  <li><a href="#resumo-do-módulo" id="toc-resumo-do-módulo" class="nav-link" data-scroll-target="#resumo-do-módulo">Resumo do módulo</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Setup: Firmware, POST e UEFI</h1>
+<p class="subtitle lead">Módulo de conhecimento: CMOS, menus clássicos, erros comuns e a evolução para UEFI</p>
+</div>
+
+<div>
+  <div class="description">
+    O Setup da BIOS clássica (menus, bateria, erros, upgrade) contextualizado com o firmware atual: UEFI, Secure Boot e diagnóstico por LEDs.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Data de Publicação</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">25 de agosto de 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Material da unidade
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>🖥️ <a href="../../docs/07-setup/slides.html">Visualizar apresentação de slides</a></li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Como esta unidade se encaixa no plano
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Assim como RAM e Barramentos, “Setup” não é uma aula autônoma no plano — é um <strong>módulo de conhecimento reutilizável</strong>, apoio direto das práticas de montagem, diagnóstico e instalação de sistemas.</p>
+<p>O acervo completo do site original continua disponível e preservado: <a href="https://maxwellamaral.github.io/lessons/hardware/setup/setup/">BIOS-Setup</a> · <a href="https://maxwellamaral.github.io/lessons/hardware/setup/beep_codes/">Beep Codes</a> · <a href="https://maxwellamaral.github.io/lessons/hardware/setup/post_codes/">POST Codes</a> · <a href="https://maxwellamaral.github.io/lessons/hardware/setup/preventive/">Manutenção preventiva</a> · <a href="https://maxwellamaral.github.io/lessons/hardware/setup/corrective/">Corretiva</a>.</p>
+</div>
+</div>
+<section id="o-que-é-o-setup" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="o-que-é-o-setup">O que é o Setup</h2>
+<p>O <strong>Setup</strong> é o programa de configuração armazenado junto ao firmware (a BIOS) que define como a placa-mãe enxerga e organiza seus componentes. As alterações ficam numa memória volátil especial — o <strong>CMOS</strong> — mantida viva por uma <strong>bateria</strong> (hoje, quase sempre uma célula CR2032).</p>
+<p>Por isso o sintoma clássico de bateria fraca é o relógio zerando e as configurações se perdendo a cada desligamento.</p>
+</section>
+<section id="acessando-o-setup" class="level2">
+<h2 class="anchored" data-anchor-id="acessando-o-setup">Acessando o Setup</h2>
+<p>Normalmente <strong><code>Del</code></strong> durante o teste de memória ou logo após ligar. Em máquinas de fabricantes (Compaq, IBM, HP, Acer…) podem ser <code>F1</code>, <code>F10</code> ou outra tecla indicada na tela de iniciação.</p>
+<p>Navegação clássica: setas para mover, <code>Enter</code> seleciona, <code>Esc</code> volta, <code>Page Up/Page Down</code> alteram opções. Nos firmwares atuais há suporte a mouse, mas o teclado segue universal.</p>
+<p><strong>Importante:</strong> as alterações não são gravadas automaticamente no CMOS — é preciso sair salvando (opção <em>Write to CMOS and Exit</em> ou equivalente).</p>
+<p>Os principais desenvolvedores de BIOS: <strong>AMI</strong> e <strong>Phoenix</strong> (que comprou a Award em 1998). As opções variam com fabricante e época, mas têm “o mesmo jeitão”.</p>
+</section>
+<section id="os-menus-clássicos" class="level2">
+<h2 class="anchored" data-anchor-id="os-menus-clássicos">Os menus clássicos</h2>
+<section id="standard-cmos-setup" class="level3">
+<h3 class="anchored" data-anchor-id="standard-cmos-setup">Standard CMOS Setup</h3>
+<p>Configuração básica: <strong>Date/Time</strong>, unidades de disquete (<em>Floppy/Drive A:</em>), tipo de vídeo, teclado instalado e os discos rígidos — configurados pelo manual, pela etiqueta da unidade ou pelo <strong>Auto Detect</strong> (recomendado).</p>
+<p>Os parâmetros antigos de disco contavam a geometria física: <em>Cyln</em> (cilindros), <em>Head</em> (cabeças), <em>Sect</em> (setores), <em>Wpcom</em> (pré-compensação), <em>Lzone</em> (estacionamento das cabeças) e <em>Size</em>. Conecte com a <a href="../../docs/03-discos-secundarios/index.html">geometria do HDD</a> estudada na aula de armazenamento.</p>
+</section>
+<section id="advanced-cmos-setup" class="level3">
+<h3 class="anchored" data-anchor-id="advanced-cmos-setup">Advanced CMOS Setup</h3>
+<p>Parâmetros avançados de inicialização: testes de memória, comportamento do teclado (<em>Typematic Rate</em>), mensagem inicial, <strong>sequência de boot</strong> (<em>System Boot Up Sequence</em>), caches interno/externo, senhas em três níveis (<strong>SETUP</strong>, <strong>BOOT</strong>, ou ambos), <em>shadow RAM</em>, IDE Block Transfer e LBA (necessário além dos 504 MB reconhecidos pelo DOS — hoje, mera história).</p>
+<p>A técnica de <strong>shadowing</strong> copiava o conteúdo da ROM (lenta) para RAM (rápida) nos blocos superiores (UMB, entre 640 KB e 1 MB). Com ROMs atuais mapeadas direto na memória, virou curiosidade histórica.</p>
+</section>
+<section id="advanced-chipset-setup" class="level3">
+<h3 class="anchored" data-anchor-id="advanced-chipset-setup">Advanced Chipset Setup</h3>
+<p>A mais técnica: temporizações de leitura/escrita de DRAM e SRAM (<em>wait states</em>), cache de vídeo. Um parâmetro errado aqui travava a máquina. Regra de ouro que continua valendo: <strong>na dúvida, use os valores default do fabricante</strong>.</p>
+</section>
+<section id="power-management" class="level3">
+<h3 class="anchored" data-anchor-id="power-management">Power Management</h3>
+<p>Gerenciamento de energia: desligar dispositivos ociosos, prolongar a vida útil de monitor e discos. O ancestral das opções modernas de suspensão/hibernação e dos perfis de energia do sistema operacional.</p>
+</section>
+<section id="cpu-pnp-pci-e-plug-and-play" class="level3">
+<h3 class="anchored" data-anchor-id="cpu-pnp-pci-e-plug-and-play">CPU PnP / PCI e Plug and Play</h3>
+<p>Em placas sem jumpers de clock: velocidade base, multiplicador e frequência da memória. O menu <strong>PCI/PnP</strong> reservava IRQs e canais de DMA para dispositivos antigos não-PnP (configurados por jumper) evitando conflitos de recursos — conecte com <a href="../../docs/05-barramentos/index.html">E/S, IRQ e PnP</a> do módulo de barramentos.</p>
+</section>
+<section id="peripheral-setup-integrated-peripherals" class="level3">
+<h3 class="anchored" data-anchor-id="peripheral-setup-integrated-peripherals">Peripheral Setup (Integrated Peripherals)</h3>
+<p>Periféricos on-board: vídeo integrado (e quanta RAM ela rouba no esquema UMA), som, controladora de disquete, portas seriais (COM1/3F8), paralela (LPT1/378; modos SPP/EPP/ECP — sugerido ECP) etc.</p>
+</section>
+<section id="senhas-defaults-e-saída" class="level3">
+<h3 class="anchored" data-anchor-id="senhas-defaults-e-saída">Senhas, defaults e saída</h3>
+<ul>
+<li><strong>Change Password</strong>: incluir/alterar/excluir senha;</li>
+<li><strong>Auto Configuration with BIOS Defaults</strong>: carrega os padrões do fabricante (ponto de partida seguro para otimizar depois);</li>
+<li><strong>Auto Configuration with Power-On Defaults</strong>: recua aos valores pré-Setup (sem otimização);</li>
+<li><strong>Write to CMOS and Exit</strong>: grava e reinicia;</li>
+<li><strong>Do Not Write to CMOS and Exit</strong>: abandona as alterações.</li>
+</ul>
+</section>
+</section>
+<section id="o-que-observar-sempre" class="level2">
+<h2 class="anchored" data-anchor-id="o-que-observar-sempre">O que observar sempre</h2>
+<ul>
+<li>SSDs/HDDs e unidades ópticas devidamente reconhecidos;</li>
+<li>Data e hora corretas;</li>
+<li>Nenhum equipamento ou porta I/O on-board desabilitada por engano;</li>
+<li>Opções de velocidade dos barramentos (quando configuráveis);</li>
+<li><strong>Ordem de boot</strong> — a configuração mais usada no dia a dia do técnico.</li>
+</ul>
+</section>
+<section id="mensagens-de-erro-clássicas" class="level2">
+<h2 class="anchored" data-anchor-id="mensagens-de-erro-clássicas">Mensagens de erro clássicas</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mensagem</th>
+<th>Causa/procedimento</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>CMOS BATTERY STATE LOW</strong></td>
+<td>Bateria fraca: substituir (recarregável: manter ligado algumas horas e retestar)</td>
+</tr>
+<tr class="even">
+<td>CMOS SYSTEM OPTIONS NOT SET</td>
+<td>Setup não configurado — entrar e configurar</td>
+</tr>
+<tr class="odd">
+<td>CMOS CHECKSUM FAILURE</td>
+<td>Dados do CMOS corrompidos — reconfigurar</td>
+</tr>
+<tr class="even">
+<td>CMOS DISPLAY TYPE MISMATCH</td>
+<td>Vídeo configurado incorretamente</td>
+</tr>
+<tr class="odd">
+<td>CMOS TIME AND DATE NOT SET</td>
+<td>Ajustar o relógio</td>
+</tr>
+<tr class="even">
+<td>CMOS MEMORY SIZE MISMATCH</td>
+<td>RAM difere da registrada — entrar e gravar ao sair</td>
+</tr>
+<tr class="odd">
+<td>Keyboard Error / not present</td>
+<td>Mau contato ou defeito do teclado</td>
+</tr>
+<tr class="even">
+<td>KB/Interface Error</td>
+<td>Defeito no conector do teclado na placa-mãe</td>
+</tr>
+<tr class="odd">
+<td>FDD/FDC Failure</td>
+<td>Drive problemático ou mal configurado</td>
+</tr>
+<tr class="even">
+<td>DMA Error</td>
+<td>Circuito de DMA da placa-mãe comprometido</td>
+</tr>
+</tbody>
+</table>
+<p>Essas mensagens dialogam com os <a href="https://maxwellamaral.github.io/lessons/hardware/setup/beep_codes/">beep codes e POST codes do acervo</a>: juntos formam o vocabulário de diagnóstico do firmware.</p>
+</section>
+<section id="upgrade-de-bios" class="level2">
+<h2 class="anchored" data-anchor-id="upgrade-de-bios">Upgrade de BIOS</h2>
+<p>A BIOS reside em memória <strong>Flash</strong>, o que permite atualizá-la — corrigindo bugs, adicionando suporte a novos processadores e recursos. O processo regrava toda a BIOS:</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Risco real
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Se a gravação for interrompida (falta de energia, reset acidental), <strong>a placa-mãe pode ficar inutilizável</strong>. Cerje-se de cuidados: arquivo exatamente correspondente ao modelo exato da placa, nobreak, e nunca interromper. Placas atuais oferecem <strong>USB BIOS Flashback</strong> — atualização sem nem precisar de CPU instalada — e duplicidade de chips de firmware.</p>
+</div>
+</div>
+</section>
+<section id="do-bios-ao-uefi-o-firmware-hoje" class="level2">
+<h2 class="anchored" data-anchor-id="do-bios-ao-uefi-o-firmware-hoje">Do BIOS ao UEFI: o firmware hoje</h2>
+<p>Tudo acima descreve a BIOS clássica — que você <strong>ainda encontrará em campo</strong> em máquinas antigas. Mas desde ~2010 a plataforma PC usa o <strong>UEFI</strong>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>BIOS clássica</th>
+<th>UEFI atual</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tela azul textual, só teclado</td>
+<td>Interface gráfica, mouse</td>
+</tr>
+<tr class="even">
+<td>16 bits, limites de 1 MB/2,2 TB</td>
+<td>64 bits, GPT e discos enormes</td>
+</tr>
+<tr class="odd">
+<td>MBR + setor de boot</td>
+<td><strong>GPT + partição EFI</strong></td>
+</tr>
+<tr class="even">
+<td>Sem verificação de assinatura</td>
+<td><strong>Secure Boot</strong> (chaves de assinatura)</td>
+</tr>
+<tr class="odd">
+<td>Beep codes</td>
+<td><strong>LEDs de debug</strong> e displays POST de dois dígitos</td>
+</tr>
+<tr class="even">
+<td>Upgrade arriscado via DOS</td>
+<td>Atualização dentro do próprio Setup, USB Flashback</td>
+</tr>
+</tbody>
+</table>
+<p>No UEFI, o equivalente da “sequência de boot” inclui o <strong>Boot Manager</strong>, o <strong>Secure Boot</strong> valida o carregador do SO, o <strong>XMP/EXPO</strong> ativa os perfis de velocidade da RAM, e a virtualização (VT-x/AMD-V) habilita-se num interruptor. O modo <strong>CSM/Legacy</strong> existe justamente para dar boot em sistemas antigos.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Atividade do deck original (vale revisitar)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Configuração via Setup deixou o micro inoperável, sem nem entrar no Setup — o que fazer? <em>(dica: clear CMOS por jumper/bateria)</em></li>
+<li>Como se acessa o Setup na maioria das BIOS?</li>
+<li>Mensagem de bateria fraca: quais procedimentos?</li>
+<li>Quais níveis de senha existem?</li>
+<li>Por que manter os caches ativos?</li>
+<li>Qual opção carrega os parâmetros definidos pelo fabricante?</li>
+<li>Por que <em>Power-On Defaults</em> pode deixar o micro lento?</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="resumo-do-módulo" class="level2">
+<h2 class="anchored" data-anchor-id="resumo-do-módulo">Resumo do módulo</h2>
+<ul>
+<li>Setup = configuração do firmware; persiste no CMOS alimentado por bateria (CR2032);</li>
+<li><code>Del</code>/<code>F1</code>/<code>F10</code> para acessar; saia sempre <strong>gravando</strong>;</li>
+<li>Menus clássicos: Standard, Advanced, Chipset, Power Management, PnP, Peripherals;</li>
+<li>Erros clássicos giram em torno de bateria, CMOS e periféricos — e dialogam com beep/POST codes;</li>
+<li>Upgrade de BIOS é delicado; hoje existem Flashback e fallbacks;</li>
+<li>O técnico moderno transita entre BIOS legada e <strong>UEFI</strong> (Secure Boot, GPT, LEDs de debug).</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiada");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiada");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/maxwellamaral\.github\.io\/aula-mm\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Manutenção e Montagem de Computadores — Prof.&nbsp;Maxwell Anderson Ielpo do Amaral</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
