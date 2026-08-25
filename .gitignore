@@ -1,7 +1,0 @@
-_site/
-.quarto/
-.venv/
-*.log
-
-/.quarto/
-scratch/
