@@ -721,6 +721,69 @@
     "text": "Resumo da aula\n\nA placa-mãe concentra as interligações do sistema e influencia o desempenho global;\nO chipset define o que a placa aceita: processadores, memória, barramentos e portas;\nNorte/sul descreve a arquitetura histórica; nas placas atuais as funções migram para CPU + PCH;\nLer especificações do fabricante é habilidade essencial do técnico;\nIdentificação de hardware com software (HWiNFO, CPU-Z) ou sem (serigrafia, rótulos);\nDriver é o tradutor entre SO e dispositivo; saiba instalar pelos dois caminhos."
   },
   {
+    "objectID": "docs/00-fontes/index.html",
+    "href": "docs/00-fontes/index.html",
+    "title": "Fontes de Alimentação",
+    "section": "",
+    "text": "Material da unidade\n\n\n\n\n🖥️ Visualizar apresentação de slides"
+  },
+  {
+    "objectID": "docs/00-fontes/index.html#da-tomada-ao-componente",
+    "href": "docs/00-fontes/index.html#da-tomada-ao-componente",
+    "title": "Fontes de Alimentação",
+    "section": "Da tomada ao componente",
+    "text": "Da tomada ao componente\nA rede elétrica entrega tensão alternada de 110 V ou 220 V (60 Hz no Brasil; 50 Hz em outros países). Os componentes eletrônicos precisam do oposto: tensões contínuas e baixas — 12 V, 5 V, 3,3 V. A fonte de alimentação faz essa conversão."
+  },
+  {
+    "objectID": "docs/00-fontes/index.html#fonte-tradicional-linear",
+    "href": "docs/00-fontes/index.html#fonte-tradicional-linear",
+    "title": "Fontes de Alimentação",
+    "section": "Fonte tradicional (linear)",
+    "text": "Fonte tradicional (linear)\nCaminho da tensão na fonte tradicional:\n\nEntrada: tensão alternada da rede (110/220 V);\nTransformador: reduz a tensão (em uma fonte de 12 V, para 12 V CA);\nRetificador: diodos transformam a parte negativa da onda em positiva — onda pulsante;\nFiltro: capacitores transformam a onda pulsante em contínua — mas resta uma pequena oscilação chamada ripple;\nRegulador (diodo zener ou circuito integrado): remove a oscilação, entregando a tensão finalmente contínua.\n\n\n\n\n\n\n\nO problema da fonte linear\n\n\n\nQuanto mais corrente o sistema exige, maior precisa ser o transformador. Para um PC moderno seria inviável: pesado, enorme e quente. Foi esse limite que empurrou a indústria para a fonte chaveada."
+  },
+  {
+    "objectID": "docs/00-fontes/index.html#fonte-chaveada-atx",
+    "href": "docs/00-fontes/index.html#fonte-chaveada-atx",
+    "title": "Fontes de Alimentação",
+    "section": "Fonte chaveada (ATX)",
+    "text": "Fonte chaveada (ATX)\nO coração da fonte moderna é o chaveador: em vez de transformar a tensão da rede direto, ele converte a corrente alternada de 60 Hz em 20.000 Hz.\nCom uma frequência tão alta, o transformador necessário é minúsculo — é por isso que uma fonte de 600 W cabe na palma da mão. O restante do caminho (retificação → filtro → regulação) segue a mesma lógica da fonte linear."
+  },
+  {
+    "objectID": "docs/00-fontes/index.html#cálculo-de-potência",
+    "href": "docs/00-fontes/index.html#cálculo-de-potência",
+    "title": "Fontes de Alimentação",
+    "section": "Cálculo de potência",
+    "text": "Cálculo de potência\nPotência é tensão × corrente: \\(P = V \\times I\\).\nExemplos do material original:\n\nCD-R HP 7200: 1,8 A × 5 V + 400 mA × 12 V = 9 W + 4,8 W = 13,8 W;\nSound Blaster Live!: 300 mA × 5 V + 500 mA × 12 V + 30 mA × −12 V = 7,86 W.\n\nSomando os consumos por rail (5 V, 12 V…) chega-se à potência que a fonte precisa fornecer. Na prática atual, use calculadoras de dimensionamento e considere picos de GPU/CPU.\n\n\n\n\n\n\nAtenção à unidade: W × Wh\n\n\n\nO deck original calcula um power bank de 3,7 V × 10 A = “37 W”. A conta está certa, mas o resultado não é potência instantânea: 3,7 V × 10 Ah = 37 Wh — energia armazenada (capacidade), que é exatamente o que vem escrito no rótulo. Watts medem taxa; watt-hora mede quantidade. Essa distinção cai em prova e evita confusão ao comparar baterias e fontes."
+  },
+  {
+    "objectID": "docs/00-fontes/index.html#conectores-atx",
+    "href": "docs/00-fontes/index.html#conectores-atx",
+    "title": "Fontes de Alimentação",
+    "section": "Conectores ATX",
+    "text": "Conectores ATX\n\nATX 24 pinos (evolução do 20 pinos do ATX 1.x): alimentação principal da placa-mãe;\nEPS/ATX 12V 4+4 pinos: dedicado ao processador;\nMolex (periféricos antigos) e SATA (discos/unidades atuais);\nPCIe 6/8 pinos: placas de vídeo;\nNo painel interno você também viu (aula de barramentos): conectores de fan, RGB e painel frontal.\n\n\nLigando a fonte fora do gabinete\nPara testar a fonte isolada, “jampe” o pino PS_ON# com um COM (terra) do conector principal: a fonte liga sem placa-mãe. É o procedimento padrão antes de instalar uma fonte nova ou suspeita."
+  },
+  {
+    "objectID": "docs/00-fontes/index.html#testes-práticos-roteiro-do-deck",
+    "href": "docs/00-fontes/index.html#testes-práticos-roteiro-do-deck",
+    "title": "Fontes de Alimentação",
+    "section": "Testes práticos (roteiro do deck)",
+    "text": "Testes práticos (roteiro do deck)\n\nVerifique a tomada: teste fase, neutro e aterramento com multímetro;\nLigue o interruptor da fonte;\nConecte PS_ON# ao COM para ligá-la fora do gabinete;\nSe não ligar, teste o fusível;\nMeça cada saída com o multímetro;\n\nTolerância aceita (±5%):\n\n\n\nSaída\nFaixa aceitável\n\n\n\n\n3,3 V\n3,12 – 3,48 V\n\n\n5 V\n4,75 – 5,25 V\n\n\n12 V\n11,40 – 12,60 V\n\n\n\n\nTeste com carga: resistor de fio de 10 Ω × 10 W entre terra e o pino testado, mantendo a tolerância.\n\nInterpretação: tensão abaixo do normal causa inoperância ou instabilidade; tensão acima pode danificar componentes (capacitores, placa-mãe, HD, processador, GPU…). Outra técnica de bancada: substituição por uma fonte nova conhecida boa — se o problema desaparece, era a fonte."
+  },
+  {
+    "objectID": "docs/00-fontes/index.html#rede-elétrica-fase-neutro-e-terra",
+    "href": "docs/00-fontes/index.html#rede-elétrica-fase-neutro-e-terra",
+    "title": "Fontes de Alimentação",
+    "section": "Rede elétrica: fase, neutro e terra",
+    "text": "Rede elétrica: fase, neutro e terra\n\nFase: condutor por onde “vem” a tensão. A tensão só existe como diferença em relação a outro potencial — o neutro;\nNeutro: teoricamente a 0 V. Em instalações reais pode flutuar (fugas de fase para o neutro): se a fase está em 220 V e o neutro em 10 V, a diferença é 210 V — motores nem notam, pessoas sim;\nTerra (aterramento): potencial zero absoluto e real, referência de segurança de toda a instalação.\n\n\nPor que levamos choque?\nHavendo fuga de corrente num equipamento, se você estiver em contato com o solo, a corrente percorre seu corpo “buscando o solo” em vez de voltar ao neutro. O fio terra existe justamente para oferecer um caminho seguro e igualar os potenciais: todos os equipamentos interconectados devem estar no mesmo potencial — e este deve ser o do terra.\nE os pássaros em fios? Pousam num único condutor: sem diferença de potencial entre as patas, não há corrente pelo corpo. Se encostarem em outro fio com potencial diferente… levam choque igual a qualquer um.\n\n\nEfeitos da corrente no corpo humano\n\n\n\nCorrente\nEfeito\n\n\n\n\naté 10 mA\nContração muscular\n\n\n10–20 mA\nAumento das contrações\n\n\n20–100 mA\nParada respiratória\n\n\n100 mA–3 A\nFibrilação ventricular (pode ser fatal)\n\n\nacima de 3 A\nParada cardíaca e queimaduras graves\n\n\n\nFontes: Mundo da Elétrica; Gabriel Torres, Hardware Curso Completo.\n\n\n\n\n\n\nRegras de ouro da instalação\n\n\n\n\nNunca conecte o pino terra ao polo neutro da tomada (“gambiarra do triângulo”) — neutraliza a proteção e energiza carcaças;\nNão utilize sistemas de aterramento improvisados/“eletrônicos”;\nO aterramento deve ser instalado por profissional habilitado;\nChave 110/220 V da fonte na posição correta (ou fonte automática)."
+  },
+  {
+    "objectID": "docs/00-fontes/index.html#resumo-da-unidade",
+    "href": "docs/00-fontes/index.html#resumo-da-unidade",
+    "title": "Fontes de Alimentação",
+    "section": "Resumo da unidade",
+    "text": "Resumo da unidade\n\nRede CA 110/220 V → fonte → CC 12/5/3,3 V;\nLinear: transformador grande limita a potência; chaveada: chaveador a 20 kHz encolhe tudo;\n\\(P = V \\times I\\); cuidado com W × Wh (potência × energia);\nPS_ON# + COM liga a fonte fora do gabinete; teste cada rail com ±5% de tolerância;\nAbaixo da faixa: instabilidade; acima: dano aos componentes;\nFase/neutro/terra: entenda diferença de potencial — e nunca una terra ao neutro."
+  },
+  {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Manutenção e Montagem de Computadores",
@@ -768,6 +831,139 @@
     "title": "Sobre",
     "section": "Créditos de conteúdo",
     "text": "Créditos de conteúdo\nO material desta disciplina foi construído a partir das aulas e apresentações originais do professor, preservando sua estrutura pedagógica, com ampliações e atualizações tecnológicas sinalizadas no próprio texto."
+  },
+  {
+    "objectID": "docs/00-fontes/slides.html#fontes-de-alimentação",
+    "href": "docs/00-fontes/slides.html#fontes-de-alimentação",
+    "title": "Fontes de Alimentação",
+    "section": "Fontes de Alimentação",
+    "text": "Fontes de Alimentação\nManutenção e Montagem de Computadores\n📖 Acessar o conteúdo escrito da unidade"
+  },
+  {
+    "objectID": "docs/00-fontes/slides.html#por-que-a-tomada-não-liga-direto-na-placa",
+    "href": "docs/00-fontes/slides.html#por-que-a-tomada-não-liga-direto-na-placa",
+    "title": "Fontes de Alimentação",
+    "section": "Por que a tomada não liga direto na placa?",
+    "text": "Por que a tomada não liga direto na placa?\n\nFundamentos\n\nA rede entrega 110/220 V alternados. O processador quer 3,3 V contínuos.\nQuem faz essa conversão — e como?"
+  },
+  {
+    "objectID": "docs/00-fontes/slides.html#da-rede-ao-componente",
+    "href": "docs/00-fontes/slides.html#da-rede-ao-componente",
+    "title": "Fontes de Alimentação",
+    "section": "Da rede ao componente",
+    "text": "Da rede ao componente\n\nFundamentos\n\nRede CA (110/220 V, 60 Hz) → FONTE → CC: 12 V · 5 V · 3,3 V"
+  },
+  {
+    "objectID": "docs/00-fontes/slides.html#como-funcionava-a-fonte-antiga",
+    "href": "docs/00-fontes/slides.html#como-funcionava-a-fonte-antiga",
+    "title": "Fontes de Alimentação",
+    "section": "Como funcionava a fonte antiga?",
+    "text": "Como funcionava a fonte antiga?\n\nFonte linear\n\nTransformador → retificador → filtro → regulador.\nQual o limite fatal desse desenho?"
+  },
+  {
+    "objectID": "docs/00-fontes/slides.html#fonte-tradicional-linear",
+    "href": "docs/00-fontes/slides.html#fonte-tradicional-linear",
+    "title": "Fontes de Alimentação",
+    "section": "Fonte tradicional (linear)",
+    "text": "Fonte tradicional (linear)\n\nFonte linear\n\nEntrada → Transformador → Retificador (diodos) → Filtro (capacitores, resta o ripple) → Regulador (zener/CI).\n⚠️ Mais corrente = transformador maior. Inviável para PCs."
+  },
+  {
+    "objectID": "docs/00-fontes/slides.html#o-truque-da-fonte-moderna",
+    "href": "docs/00-fontes/slides.html#o-truque-da-fonte-moderna",
+    "title": "Fontes de Alimentação",
+    "section": "O truque da fonte moderna?",
+    "text": "O truque da fonte moderna?\n\nFonte chaveada\n\nSe o transformador depende da frequência…\ne a rede só oferece 60 Hz, o que dá para mudar?"
+  },
+  {
+    "objectID": "docs/00-fontes/slides.html#fonte-chaveada-atx",
+    "href": "docs/00-fontes/slides.html#fonte-chaveada-atx",
+    "title": "Fontes de Alimentação",
+    "section": "Fonte chaveada (ATX)",
+    "text": "Fonte chaveada (ATX)\n\nFonte chaveada\n\nO chaveador eleva 60 Hz → 20.000 Hz.\nAlta frequência = transformador minúsculo → 600 W cabem na palma da mão."
+  },
+  {
+    "objectID": "docs/00-fontes/slides.html#quanto-consome-um-dispositivo",
+    "href": "docs/00-fontes/slides.html#quanto-consome-um-dispositivo",
+    "title": "Fontes de Alimentação",
+    "section": "Quanto consome um dispositivo?",
+    "text": "Quanto consome um dispositivo?\n\nPotência\n\n\\(P = V \\times I\\)\nCD-R HP 7200: 1,8 A × 5 V + 0,4 A × 12 V = 13,8 W\nSound Blaster Live!: 7,86 W (soma nos rails 5/12/−12 V)"
+  },
+  {
+    "objectID": "docs/00-fontes/slides.html#w-e-wh-são-a-mesma-coisa",
+    "href": "docs/00-fontes/slides.html#w-e-wh-são-a-mesma-coisa",
+    "title": "Fontes de Alimentação",
+    "section": "W e Wh são a mesma coisa?",
+    "text": "W e Wh são a mesma coisa?\n\nPotência ::!\nPower bank “3,7 V × 10 A = 37 W”?\nO rótulo diz outra coisa…\n\nWatts medem taxa; watt-hora mede quantidade\n\nPotência\n\n3,7 V × 10 Ah = 37 Wh — energia armazenada (é o que diz o rótulo!).\nW (potência instantânea) ≠ Wh (energia acumulada).\nDimensionamento de fonte usa W; autonomia de bateria usa Wh.\n\n\nComo ligar uma fonte fora do gabinete?\n\nTestes\n\nA fonte está na bancada, desconectada de tudo.\nComo fazê-la ligar para medir as tensões?\n\n\nPS_ON# + COM\n\nTestes\n\n“Jampe” o pino PS_ON# com um COM do conector principal → a fonte liga sem placa-mãe.\nDepois: multímetro em cada rail, tolerância ±5%: 3,12–3,48 V · 4,75–5,25 V · 11,40–12,60 V.\n\n\n\nAbaixo ou acima da faixa: o que acontece?\n\nDiagnóstico\n\nUma rail fora da tolerância para baixo… e para cima?\n\n\nInterpretação dos desvios\n\nDiagnóstico\n\n\nAbaixo: inoperância ou instabilidade;\nAcima: danifica componentes (capacitores, HD, CPU, GPU).\n\nTécnica clássica: substituir por fonte boa conhecida — se resolveu, era ela.\n\n\nPor que levamos choque?\n\nSegurança elétrica\n\nFase, neutro, terra…\nO que realmente decide se a corrente passa pelo seu corpo?\n\n\nFase · Neutro · Terra\n\nSegurança elétrica\n\nTensão é diferença de potencial. Neutro “deveria” ser 0 V (pode flutuar). Terra = zero absoluto: caminho seguro da fuga.\nPássaro no fio: uma só referência, sem diferença → nada acontece.\n\n\nCorrente no corpo humano\n\nSegurança elétrica\n\naté 10 mA contração · 10–20 mA contrações fortes · 20–100 mA parada respiratória · 100 mA–3 A fibrilação (fatal) · &gt;3 A parada cardíaca + queimaduras.\n❗ Aterramento por profissional habilitado.\n\n\nNunca una terra ao neutro\n\nSegurança elétrica\n\nA “gambiarra do triângulo” anula a proteção e energiza carcaças.\nChave 110/220 V correta · terra real · equipamentos no mesmo potencial.\n\n\nResumo\n\nCA → fonte chaveada (20 kHz) → CC 12/5/3,3 V\nP = V×I; W ≠ Wh\nPS_ON#+COM para testar; ±5% por rail; abaixo instabiliza, acima queima\nChoque = diferença de potencial; terra é o caminho seguro\nNunca terra↔︎neutro\n\n📖 Material completo · Acervo: fontes"
+  },
+  {
+    "objectID": "docs/00-fontes/slides.html#watts-medem-taxa-watt-hora-mede-quantidade",
+    "href": "docs/00-fontes/slides.html#watts-medem-taxa-watt-hora-mede-quantidade",
+    "title": "Fontes de Alimentação",
+    "section": "Watts medem taxa; watt-hora mede quantidade",
+    "text": "Watts medem taxa; watt-hora mede quantidade\n\nPotência\n\n3,7 V × 10 Ah = 37 Wh — energia armazenada (é o que diz o rótulo!).\nW (potência instantânea) ≠ Wh (energia acumulada).\nDimensionamento de fonte usa W; autonomia de bateria usa Wh."
+  },
+  {
+    "objectID": "docs/00-fontes/slides.html#como-ligar-uma-fonte-fora-do-gabinete",
+    "href": "docs/00-fontes/slides.html#como-ligar-uma-fonte-fora-do-gabinete",
+    "title": "Fontes de Alimentação",
+    "section": "Como ligar uma fonte fora do gabinete?",
+    "text": "Como ligar uma fonte fora do gabinete?\n\nTestes\n\nA fonte está na bancada, desconectada de tudo.\nComo fazê-la ligar para medir as tensões?"
+  },
+  {
+    "objectID": "docs/00-fontes/slides.html#ps_on-com",
+    "href": "docs/00-fontes/slides.html#ps_on-com",
+    "title": "Fontes de Alimentação",
+    "section": "PS_ON# + COM",
+    "text": "PS_ON# + COM\n\nTestes\n\n“Jampe” o pino PS_ON# com um COM do conector principal → a fonte liga sem placa-mãe.\nDepois: multímetro em cada rail, tolerância ±5%: 3,12–3,48 V · 4,75–5,25 V · 11,40–12,60 V."
+  },
+  {
+    "objectID": "docs/00-fontes/slides.html#abaixo-ou-acima-da-faixa-o-que-acontece",
+    "href": "docs/00-fontes/slides.html#abaixo-ou-acima-da-faixa-o-que-acontece",
+    "title": "Fontes de Alimentação",
+    "section": "Abaixo ou acima da faixa: o que acontece?",
+    "text": "Abaixo ou acima da faixa: o que acontece?\n\nDiagnóstico\n\nUma rail fora da tolerância para baixo… e para cima?"
+  },
+  {
+    "objectID": "docs/00-fontes/slides.html#interpretação-dos-desvios",
+    "href": "docs/00-fontes/slides.html#interpretação-dos-desvios",
+    "title": "Fontes de Alimentação",
+    "section": "Interpretação dos desvios",
+    "text": "Interpretação dos desvios\n\nDiagnóstico\n\n\nAbaixo: inoperância ou instabilidade;\nAcima: danifica componentes (capacitores, HD, CPU, GPU).\n\nTécnica clássica: substituir por fonte boa conhecida — se resolveu, era ela."
+  },
+  {
+    "objectID": "docs/00-fontes/slides.html#por-que-levamos-choque",
+    "href": "docs/00-fontes/slides.html#por-que-levamos-choque",
+    "title": "Fontes de Alimentação",
+    "section": "Por que levamos choque?",
+    "text": "Por que levamos choque?\n\nSegurança elétrica\n\nFase, neutro, terra…\nO que realmente decide se a corrente passa pelo seu corpo?"
+  },
+  {
+    "objectID": "docs/00-fontes/slides.html#fase-neutro-terra",
+    "href": "docs/00-fontes/slides.html#fase-neutro-terra",
+    "title": "Fontes de Alimentação",
+    "section": "Fase · Neutro · Terra",
+    "text": "Fase · Neutro · Terra\n\nSegurança elétrica\n\nTensão é diferença de potencial. Neutro “deveria” ser 0 V (pode flutuar). Terra = zero absoluto: caminho seguro da fuga.\nPássaro no fio: uma só referência, sem diferença → nada acontece."
+  },
+  {
+    "objectID": "docs/00-fontes/slides.html#corrente-no-corpo-humano",
+    "href": "docs/00-fontes/slides.html#corrente-no-corpo-humano",
+    "title": "Fontes de Alimentação",
+    "section": "Corrente no corpo humano",
+    "text": "Corrente no corpo humano\n\nSegurança elétrica\n\naté 10 mA contração · 10–20 mA contrações fortes · 20–100 mA parada respiratória · 100 mA–3 A fibrilação (fatal) · &gt;3 A parada cardíaca + queimaduras.\n❗ Aterramento por profissional habilitado."
+  },
+  {
+    "objectID": "docs/00-fontes/slides.html#nunca-una-terra-ao-neutro",
+    "href": "docs/00-fontes/slides.html#nunca-una-terra-ao-neutro",
+    "title": "Fontes de Alimentação",
+    "section": "Nunca una terra ao neutro",
+    "text": "Nunca una terra ao neutro\n\nSegurança elétrica\n\nA “gambiarra do triângulo” anula a proteção e energiza carcaças.\nChave 110/220 V correta · terra real · equipamentos no mesmo potencial."
+  },
+  {
+    "objectID": "docs/00-fontes/slides.html#resumo",
+    "href": "docs/00-fontes/slides.html#resumo",
+    "title": "Fontes de Alimentação",
+    "section": "Resumo",
+    "text": "Resumo\n\nCA → fonte chaveada (20 kHz) → CC 12/5/3,3 V\nP = V×I; W ≠ Wh\nPS_ON#+COM para testar; ±5% por rail; abaixo instabiliza, acima queima\nChoque = diferença de potencial; terra é o caminho seguro\nNunca terra↔︎neutro\n\n📖 Material completo · Acervo: fontes"
   },
   {
     "objectID": "docs/01-placa-mae/slides.html#placa-mãe",
@@ -1943,6 +2139,6 @@
     "href": "docs/index.html",
     "title": "Aulas & Materiais",
     "section": "",
-    "text": "Material didático permanente da disciplina, organizado por unidade.\n\n\n\n\n\n\n   \n    \n    \n      Ordenar por\n      Padrão\n      \n        Título\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nseq\n\n\n\nTítulo\n\n\n\n\n\n\n\n\n#1\n\n\nMétodos para Organização dos Estudos\n\n\n\n\n\n\n#2\n\n\nFuncionamento Básico dos Sistemas Computacionais\n\n\n\n\n\n\n#3\n\n\nPlaca-mãe\n\n\n\n\n\n\n#4\n\n\nProcessadores\n\n\n\n\n\n\n#5\n\n\nMemória RAM\n\n\n\n\n\n\n#6\n\n\nBarramentos\n\n\n\n\n\n\n#7\n\n\nArmazenamento secundário\n\n\n\n\n\n\n#8\n\n\nParticionamento, Sistemas de Arquivos e Formatação\n\n\n\n\n\n\n#9\n\n\nMontagem e Manutenção de Microcomputadores\n\n\n\n\n\n\n#10\n\n\nSetup: Firmware, POST e UEFI\n\n\n\n\n\n\n#11\n\n\nInstalação do Windows\n\n\n\n\n\n\n#12\n\n\nDrivers e Instalação de Aplicativos\n\n\n\n\n\n\n#13\n\n\nDiagnóstico e Manutenção de Software\n\n\n\n\n\n\n#14\n\n\nMapa Mental do Computador\n\n\n\n\n\n\n#15\n\n\nSimulador de Diagnóstico\n\n\n\n\n\n\nSem itens correspondentes"
+    "text": "Material didático permanente da disciplina, organizado por unidade.\n\n\n\n\n\n\n   \n    \n    \n      Ordenar por\n      Padrão\n      \n        Título\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nseq\n\n\n\nTítulo\n\n\n\n\n\n\n\n\n#1\n\n\nMétodos para Organização dos Estudos\n\n\n\n\n\n\n#2\n\n\nFuncionamento Básico dos Sistemas Computacionais\n\n\n\n\n\n\n#3\n\n\nFontes de Alimentação\n\n\n\n\n\n\n#4\n\n\nPlaca-mãe\n\n\n\n\n\n\n#5\n\n\nProcessadores\n\n\n\n\n\n\n#6\n\n\nMemória RAM\n\n\n\n\n\n\n#7\n\n\nBarramentos\n\n\n\n\n\n\n#8\n\n\nArmazenamento secundário\n\n\n\n\n\n\n#9\n\n\nParticionamento, Sistemas de Arquivos e Formatação\n\n\n\n\n\n\n#10\n\n\nMontagem e Manutenção de Microcomputadores\n\n\n\n\n\n\n#11\n\n\nSetup: Firmware, POST e UEFI\n\n\n\n\n\n\n#12\n\n\nInstalação do Windows\n\n\n\n\n\n\n#13\n\n\nDrivers e Instalação de Aplicativos\n\n\n\n\n\n\n#14\n\n\nDiagnóstico e Manutenção de Software\n\n\n\n\n\n\n#15\n\n\nMapa Mental do Computador\n\n\n\n\n\n\n#16\n\n\nSimulador de Diagnóstico\n\n\n\n\n\n\nSem itens correspondentes"
   }
 ]
