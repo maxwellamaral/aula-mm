@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"></head>
+<body>
+<div id="sim">
+  <div id="sim-card">
+    <div id="sim-progress"></div>
+    <div id="sim-sintomo"></div>
+    <div id="sim-pergunta"></div>
+    <div id="sim-opcoes"></div>
+    <div id="sim-feedback" class="hidden"></div>
+    <button id="sim-next" class="hidden">Continuar ▸</button>
+    <button id="sim-restart" class="hidden">🔄 Outro caso</button>
+  </div>
+</div>
+
+<style>
+body { font-family: system-ui, sans-serif; margin: 0; padding: .3rem; }
+#sim-card { background:#1a2026; border:1px solid #2a3038; border-radius:14px; padding:1.4rem 1.6rem; max-width:820px; }
+#sim-progress { font-size:.8rem; color:#7d93a8; margin-bottom:.8rem; text-transform:uppercase; letter-spacing:.05em;}
+#sim-sintomo { background:#0c0e11; border-radius:10px; padding:.9rem 1.1rem; margin-bottom:1rem;
+               border-left:4px solid #f59e0b; line-height:1.5; color:#dde3ea;}
+#sim-pergunta { font-size:1.05rem; margin-bottom:.9rem; color:#dde3ea; }
+#sim-opcoes { display:flex; flex-direction:column; gap:.55rem; }
+.sim-opt { text-align:left; padding:.7rem 1rem; border-radius:10px; border:1px solid #33404c;
+           background:#22303c; color:#e8eef4; cursor:pointer; font-size:.95rem; transition:border-color .15s;}
+.sim-opt:hover:not(:disabled) { border-color:#2563eb; }
+.sim-opt.ok { border-color:#22c55e; background:#14301f; }
+.sim-opt.err { border-color:#ef4444; background:#331418; }
+#sim-feedback { margin-top:1rem; padding:.85rem 1rem; border-radius:10px; line-height:1.5; color:#dde3ea;}
+.fb-ok { background:#14301f; border-left:4px solid #22c55e; }
+.fb-err { background:#331418; border-left:4px solid #ef4444; }
+.hidden { display:none; }
+#sim-next, #sim-restart { margin-top:1rem; background:#2563eb; color:#fff; border:none;
+                          padding:.55rem 1.2rem; border-radius:8px; cursor:pointer; font-size:.95rem;}
+</style>
+
+<script>
+const CASOS = [
+ {
+  id: "sem-video",
+  sintoma: "🖥️ O computador liga: fans giram, LEDs acendem... mas a tela permanece preta. Sem beeps.",
+  inicio: "q1",
+  passos: {
+   q1: { pergunta: "Qual seu PRIMEIRO teste?",
+     opcoes: [
+      {t:"Trocar o Windows", f:"O sistema nem chegou a carregar — não é hora de pensar em software.", d:false},
+      {t:"Verificar cabos de vídeo e monitor", f:"Você confere: cabo firme nas duas pontas, monitor testado em outra entrada... e nada. Descartado o óbvio.", d:true, next:"q2"},
+      {t:"Reinstalar a RAM", f:"Pode ser necessário mais tarde, mas primeiro descarte o caminho mais simples: o vídeo em si.", d:false}
+     ]},
+   q2: { pergunta: "Monitor e cabo estão OK. Próximo passo?",
+     opcoes: [
+      {t:"Reiniciar e observar os LEDs de debug da placa-mãe", f:"Boa! O display POST mostra o código parado em 'VGA' — o POST está travando na etapa de vídeo.", d:true, next:"q3"},
+      {t:"Abrir o Setup para conferir o boot order", f:"Se não há vídeo, você nem conseguiria operar o Setup. O problema é anterior ao boot.", d:false},
+      {t:"Formatar e reinstalar tudo", f:"Nunca comece por aqui! Formatar apaga evidências e raramente resolve falha de hardware.", d:false}
+     ]},
+   q3: { pergunta: "POST trava em VGA. Hipótese mais provável?",
+     opcoes: [
+      {t:"GPU defeituosa ou mal encaixada", f:"Exato. Você remove a GPU, limpa os contatos, recoloca firme... e o vídeo volta! Caso encerrado: mau contato na GPU.", d:true, next:"fim"},
+      {t:"Fonte com tensão errada", f:"Se a fonte estivesse morta, os fans não girariam. Continue seguindo a rota do vídeo.", d:false},
+      {t:"Processador queimado", f:"Com CPU morta o POST nem chegaria à etapa de vídeo. Os LEDs indicaram exatamente onde travou.", d:false}
+     ]}
+  },
+  fim: { titulo:"✅ Causa raiz: GPU com mau contato",
+    texto:"Lições: (1) descarte o barato e óbvio primeiro; (2) os LEDs de debug/POST codes são o mapa do firmware; (3) reseatar é metade da manutenção real." }
+ },
+ {
+  id: "lenta",
+  sintoma: "🐢 'Meu PC está cada vez mais lento', diz o cliente. Liga normal, mas abre tudo arrastando. HDD como disco do sistema, 8 GB de RAM.",
+  inicio: "q1",
+  passos: {
+   q1: { pergunta: "Primeira medição na bancada?",
+     opcoes: [
+      {t:"Formatar o PC — sempre resolve", f:"Antes de destruir as evidências (e os dados do cliente!): medir. Lentidão tem causa mensurável.", d:false},
+      {t:"Abrir o Gerenciador de Tarefas / resmon e observar CPU, RAM e disco", f:"Perfeito. O resmon mostra: RAM a 92% constante e o DISCO a 100% — paginação pesada.", d:true, next:"q2"},
+      {t:"Testar outro teclado", f:"Periférico não explica lentidão geral. Siga a rota: quem consome os recursos?", d:false}
+     ]},
+   q2: { pergunta: "RAM saturada + disco a 100%. O que investigar agora?",
+     opcoes: [
+      {t:"Programas na inicialização + memória virtual", f:"Isso! A guia Inicializar revela 14 programas carregando junto com o SO, e o arquivo de paginação cresce sem parar.", d:true, next:"q3"},
+      {t:"Trocar a fonte imediatamente", f:"A fonte alimenta; não define a velocidade. Volte ao consumo de recursos.", d:false},
+      {t:"Atualizar o driver de áudio", f:"Áudio não é gargalo de lentidão generalizada. Foque em quem satura: RAM e disco.", d:false}
+     ]},
+   q3: { pergunta: "Enxugada a inicialização, melhorou mas continua lento ao abrir programas. Recomendação final?",
+     opcoes: [
+      {t:"Upgrade para SSD + considerar mais RAM", f:"Diagnóstico completo! HDD mecânico + 8 GB saturáveis = receita de lentidão. SSD muda a experiência; 16 GB eliminam a paginação.", d:true, next:"fim"},
+      {t:"Instalar um 'acelerador de PC' baixado de anúncio", f:"Cuidado! Esses utilitários costumam ser adware — você estudou isso na unidade de diagnóstico de software.", d:false},
+      {t:"Dizer que é assim mesmo, PC velho", f:"Há ganho concreto e barato disponível (SSD). O técnico orienta com dados, não com achismo.", d:false}
+     ]}
+  },
+  fim: { titulo:"✅ Veredito: configuração + upgrade recomendado",
+    texto:"Lições: (1) meça antes de agir; (2) inicialização inflada + paginação = lentidão clássica; (3) o técnico entrega diagnóstico E recomendação fundamentada." }
+ },
+ {
+  id: "bsod",
+  sintoma: "💥 Notebook do aluno: telas azuis intermitentes há 2 semanas, às vezes reinicia sozinho. Último stop code: MEMORY_MANAGEMENT.",
+  inicio: "q1",
+  passos: {
+   q1: { pergunta: "MEMORY_MANAGEMENT aponta para qual camada?",
+     opcoes: [
+      {t:"Memória RAM (ou seu gerenciamento)", f:"Isso mesmo — o nome do erro é o endereço. Mas suspeita ≠ veredito: vamos testar.", d:true, next:"q2"},
+      {t:"Impressora", f:"Periféricos de impressão não gerenciam memória. O stop code aponta o subsistema de memória.", d:false},
+      {t:"Wi-Fi", f:"Drivers de rede podem dar BSOD, mas este stop code específico aponta memória.", d:false}
+     ]},
+   q2: { pergunta: "Qual teste confirma/descarta a RAM?",
+     opcoes: [
+      {t:"Windows Memory Diagnostic (mdsched) ou MemTest86", f:"Exato. O MemTest86 acusa erros já no passe 1 — módulo com defeito confirmado.", d:true, next:"q3"},
+      {t:"chkdsk no HD", f:"chkdsk testa o disco, não a RAM. Um teste certo para a peça errada.", d:false},
+      {t:"Trocar o papel de parede", f:"...não. Mantenha o foco no stop code.", d:false}
+     ]},
+   q3: { pergunta: "RAM com 2 módulos, erro confirmado. Como isolar o culpado?",
+     opcoes: [
+      {t:"Testar um módulo por vez, e em slots diferentes", f:"Método científico! Módulo A passa limpo nos dois slots; módulo B falha nos dois. Culpado isolado: B. Troca feita: zero BSODs.", d:true, next:"fim"},
+      {t:"Formatar o notebook", f:"A RAM não sabe que foi formatado. Teste físico isola peça física.", d:false},
+      {t:"Atualizar o antivírus e torcer", f:"Software não conserta célula de capacitor vazando. Teste, isole, troque.", d:false}
+     ]}
+  },
+  fim: { titulo:"✅ Causa raiz: módulo de RAM defeituoso",
+    texto:"Lições: (1) o stop code é o mapa; (2) suspeita exige teste (MemTest86); (3) isole variáveis: um módulo por vez, um slot por vez." }
+ }
+];
+
+let caso=null, passo=null, acertos=0, testes=0;
+function $(id){ return document.getElementById(id); }
+function esc(s){ const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+function iniciar(){
+  caso=CASOS[Math.floor(Math.random()*CASOS.length)];
+  passo=caso.inicio; acertos=0; testes=0;
+  $("sim-progress").textContent="Caso: "+caso.id+" · decisões corretas: 0";
+  $("sim-sintomo").innerHTML="<strong>SINTOMA:</strong> "+esc(caso.sintoma);
+  mostrarPasso();
+  $("sim-restart").classList.add("hidden");
+}
+function mostrarPasso(){
+  const p=caso.passos[passo];
+  $("sim-progress").textContent="Caso: "+caso.id+" · decisões corretas: "+acertos;
+  $("sim-pergunta").innerHTML="<strong>❓</strong> "+esc(p.pergunta);
+  const box=$("sim-opcoes"); box.innerHTML="";
+  p.opcoes.forEach((op,i)=>{
+    const b=document.createElement("button");
+    b.className="sim-opt"; b.textContent=String.fromCharCode(65+i)+") "+op.t;
+    b.onclick=()=>responder(op,b); box.appendChild(b);
+  });
+  $("sim-feedback").className="hidden";
+  $("sim-next").classList.add("hidden");
+}
+function responder(op,btn){
+  testes++;
+  document.querySelectorAll(".sim-opt").forEach(b=>b.disabled=true);
+  btn.classList.add(op.d?"ok":"err");
+  if(op.d) acertos++;
+  const fb=$("sim-feedback");
+  fb.innerHTML=(op.d?"<strong>✔ Bom caminho.</strong> ":"<strong>✖ Não é por aí.</strong> ")+esc(op.f);
+  fb.className=op.d?"fb-ok":"fb-err";
+  const nxt=$("sim-next");
+  nxt.classList.remove("hidden");
+  nxt.textContent = op.next==="fim" ? "Ver veredito 🏁" : "Continuar ▸";
+  nxt.onclick=()=>{ if(op.next==="fim"){final()} else {passo=op.next; mostrarPasso();} };
+}
+function final(){
+  $("sim-pergunta").innerHTML="";
+  $("sim-opcoes").innerHTML="";
+  $("sim-sintomo").innerHTML="<strong>"+caso.fim.titulo+"</strong><br><br>"+caso.fim.texto+"<br><br><em>Decisões corretas: "+acertos+"/"+testes+"</em>";
+  $("sim-progress").textContent="Caso concluído";
+  $("sim-feedback").className="hidden";
+  $("sim-next").classList.add("hidden");
+  $("sim-restart").classList.remove("hidden");
+  $("sim-restart").onclick=iniciar;
+}
+if(document.readyState==="loading"){
+  document.addEventListener("DOMContentLoaded", iniciar);
+} else { iniciar(); }
+</script>
+</body>
+</html>

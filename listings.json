@@ -2,19 +2,21 @@
   {
     "listing": "/docs/index.html",
     "items": [
-      "/docs/01-placa-mae/index.html",
-      "/docs/02-processadores/index.html",
-      "/docs/03-discos-secundarios/index.html",
-      "/docs/04-memoria-ram/index.html",
-      "/docs/05-barramentos/index.html",
-      "/docs/06-montagem-manutencao/index.html",
-      "/docs/07-setup/index.html",
       "/docs/08-metodos-estudo/index.html",
       "/docs/09-funcionamento-basico/index.html",
+      "/docs/01-placa-mae/index.html",
+      "/docs/02-processadores/index.html",
+      "/docs/04-memoria-ram/index.html",
+      "/docs/05-barramentos/index.html",
+      "/docs/03-discos-secundarios/index.html",
       "/docs/10-particionamento/index.html",
+      "/docs/06-montagem-manutencao/index.html",
+      "/docs/07-setup/index.html",
       "/docs/11-instalacao-windows/index.html",
       "/docs/12-drivers-aplicativos/index.html",
-      "/docs/13-diagnostico-software/index.html"
+      "/docs/13-diagnostico-software/index.html",
+      "/docs/mapa-mental/index.html",
+      "/docs/14-diagnostico-casos/index.html"
     ]
   }
 ]

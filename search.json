@@ -1,17 +1,31 @@
 [
   {
-    "objectID": "docs/index.html",
-    "href": "docs/index.html",
-    "title": "Aulas & Materiais",
+    "objectID": "docs/mapa-mental/index.html",
+    "href": "docs/mapa-mental/index.html",
+    "title": "Mapa Mental do Computador",
     "section": "",
-    "text": "Material didático permanente da disciplina, organizado por unidade.\n\n\n\n\n\n\n   \n    \n    \n      Ordenar por\n      Padrão\n      \n        Data - Mais antigo\n      \n      \n        Data - O mais novo\n      \n      \n        Título\n      \n      \n        Autor\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nData\n\n\n\nTítulo\n\n\n\nAutor\n\n\n\n\n\n\n\n\n25 de ago. de 2026\n\n\nAula 13 — Placa-mãe\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nAula 14–15 — Processadores\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nAula 16 — Armazenamento secundário\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nMemória RAM\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nBarramentos\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nMontagem e Manutenção de Microcomputadores\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nSetup: Firmware, POST e UEFI\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nMétodos para Organização dos Estudos\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nFuncionamento Básico dos Sistemas Computacionais\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nParticionamento, Sistemas de Arquivos e Formatação\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nInstalação do Windows\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nDrivers e Instalação de Aplicativos\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nDiagnóstico e Manutenção de Software\n\n\n \n\n\n\n\n\n\nSem itens correspondentes"
+    "text": "Como usar\n\n\n\nClique em qualquer componente para ir à unidade que o estuda. Use os botões de bloco para acender as regiões do mapa conforme o semestre avança — ou acenda tudo para ter a visão completa. As linhas mostram por onde os dados trafegam."
+  },
+  {
+    "objectID": "docs/mapa-mental/index.html#o-mapa-como-ferramenta-de-diagnóstico",
+    "href": "docs/mapa-mental/index.html#o-mapa-como-ferramenta-de-diagnóstico",
+    "title": "Mapa Mental do Computador",
+    "section": "O mapa como ferramenta de diagnóstico",
+    "text": "O mapa como ferramenta de diagnóstico\nO mapa é mais que um índice: ele é a rota que os dados percorrem. Um sintoma sempre mora em algum ponto dessa rota:\n\n\n\nSintoma\nPrimeiro suspeito no mapa\n\n\n\n\nNada acende\nFonte ⚡ (ou botão/cabo)\n\n\nAcende, fans giram, sem vídeo\nFirmware (POST falhou?) → Placa-mãe\n\n\nBeep codes / LEDs de debug\nFirmware aponta: RAM ou GPU\n\n\nLiga, mas não dá boot\nArmazenamento ou ordem de boot\n\n\nInstável sob carga\nAlimentação ou refrigeração\n\n\nComponente X morto\nBarramento/slot onde X está\n\n\n\nUse o mapa antes de abrir o gabinete: formule a hipótese no mapa, depois confirme fisicamente. Depois teste-se com o simulador de casos de diagnóstico."
+  },
+  {
+    "objectID": "docs/14-diagnostico-casos/index.html",
+    "href": "docs/14-diagnostico-casos/index.html",
+    "title": "Simulador de Diagnóstico",
+    "section": "",
+    "text": "Como funciona\n\n\n\nCada caso apresenta um sintoma. Escolha o próximo teste que faria na bancada — o simulador responde com o resultado e conduz até a causa raiz. Nada é entregue de graça: pense como no mapa mental — siga a rota dos dados."
   },
   {
     "objectID": "docs/13-diagnostico-software/index.html",
     "href": "docs/13-diagnostico-software/index.html",
     "title": "Diagnóstico e Manutenção de Software",
     "section": "",
-    "text": "Material da aula\n\n\n\n\n🖥️ Visualizar apresentação de slides"
+    "text": "Material da aula\n\n\n\n\n🖥️ Visualizar apresentação de slides\n🧪 Simulador de casos de diagnóstico — teste seu raciocínio"
   },
   {
     "objectID": "docs/13-diagnostico-software/index.html#o-método-isolar-camadas",
@@ -249,7 +263,7 @@
     "href": "docs/09-funcionamento-basico/index.html",
     "title": "Funcionamento Básico dos Sistemas Computacionais",
     "section": "",
-    "text": "Material da aula\n\n\n\n\n🖥️ Visualizar apresentação de slides"
+    "text": "Material da aula\n\n\n\n\n🖥️ Visualizar apresentação de slides\n🗺️ Mapa mental do computador — veja onde cada componente entra"
   },
   {
     "objectID": "docs/09-funcionamento-basico/index.html#o-ciclo-fundamental",
@@ -1923,5 +1937,12 @@
     "title": "Diagnóstico e Manutenção de Software",
     "section": "Resumo",
     "text": "Resumo\n\nUma variável por vez; antes × depois do boot divide o mundo\nEntrevista + kit nativo do Windows resolvem a maioria\nLentidão, malware e BSOD têm fluxos próprios\nPreventiva: Update, inicialização enxuta, backup, ponto de restauração\nSaber encaminhar também é competência técnica\n\n📖 Material completo da aula"
+  },
+  {
+    "objectID": "docs/index.html",
+    "href": "docs/index.html",
+    "title": "Aulas & Materiais",
+    "section": "",
+    "text": "Material didático permanente da disciplina, organizado por unidade.\n\n\n\n\n\n\n   \n    \n    \n      Ordenar por\n      Padrão\n      \n        Data - Mais antigo\n      \n      \n        Data - O mais novo\n      \n      \n        Título\n      \n      \n        Autor\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nData\n\n\n\nTítulo\n\n\n\nAutor\n\n\n\n\n\n\n\n\n25 de ago. de 2026\n\n\nMétodos para Organização dos Estudos\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nFuncionamento Básico dos Sistemas Computacionais\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nAula 13 — Placa-mãe\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nAula 14–15 — Processadores\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nMemória RAM\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nBarramentos\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nAula 16 — Armazenamento secundário\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nParticionamento, Sistemas de Arquivos e Formatação\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nMontagem e Manutenção de Microcomputadores\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nSetup: Firmware, POST e UEFI\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nInstalação do Windows\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nDrivers e Instalação de Aplicativos\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nDiagnóstico e Manutenção de Software\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nMapa Mental do Computador\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nSimulador de Diagnóstico\n\n\n \n\n\n\n\n\n\nSem itens correspondentes"
   }
 ]

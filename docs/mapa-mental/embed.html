@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"></head>
+<body>
+<div id="mm-controls">
+<button class="mm-btn" data-b="alim">⚡ Alimentação</button>
+<button class="mm-btn" data-b="cpu">🧠 Processamento</button>
+<button class="mm-btn" data-b="mem">📦 Memória</button>
+<button class="mm-btn" data-b="arm">💾 Armazenamento</button>
+<button class="mm-btn" data-b="exp">🔌 Expansão/E-S</button>
+<button class="mm-btn" data-b="all">✨ Acender tudo</button>
+<button class="mm-btn sec" id="mm-reset">Apagar</button>
+</div>
+
+<svg id="mindmap" viewBox="0 0 900 620" role="img" aria-label="Mapa mental da arquitetura do computador">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8aa2b8"/>
+    </marker>
+  </defs>
+  <g class="links">
+    <line x1="450" y1="300" x2="450" y2="185" marker-end="url(#arrow)"/>
+    <line x1="450" y1="330" x2="450" y2="420" marker-end="url(#arrow)"/>
+    <line x1="380" y1="290" x2="215" y2="205" marker-end="url(#arrow)"/>
+    <line x1="520" y1="290" x2="685" y2="205" marker-end="url(#arrow)"/>
+    <line x1="380" y1="345" x2="230" y2="455" marker-end="url(#arrow)"/>
+    <line x1="520" y1="345" x2="668" y2="455" marker-end="url(#arrow)"/>
+    <line x1="120" y1="560" x2="240" y2="500"/>
+    <line x1="450" y1="560" x2="450" y2="480"/>
+    <line x1="780" y1="560" x2="660" y2="500"/>
+    <text x="462" y="250" class="lbl">barramento local</text>
+    <text x="255" y="255" class="lbl">chipset</text>
+    <text x="600" y="255" class="lbl">chipset</text>
+  </g>
+  <g class="node mobo" data-href="../01-placa-mae/index.html">
+    <rect x="360" y="270" width="180" height="70" rx="14"/>
+    <text x="450" y="298">PLACA-MÃE</text>
+    <text x="450" y="320" class="sub">interliga tudo</text>
+  </g>
+  <g class="node cpu" data-bloco="cpu" data-href="../../02-processadores/index.html">
+    <rect x="370" y="110" width="160" height="70" rx="14"/>
+    <text x="450" y="138">PROCESSADOR</text>
+    <text x="450" y="160" class="sub">calcula e decide</text>
+  </g>
+  <g class="node mem" data-bloco="mem" data-href="../../04-memoria-ram/index.html">
+    <rect x="365" y="420" width="170" height="70" rx="14"/>
+    <text x="450" y="448">MEMÓRIA RAM</text>
+    <text x="450" y="470" class="sub">área de trabalho</text>
+  </g>
+  <g class="node exp" data-bloco="exp" data-href="../../05-barramentos/index.html">
+    <rect x="80" y="130" width="190" height="76" rx="14"/>
+    <text x="175" y="158">EXPANSÃO / E-S</text>
+    <text x="175" y="178" class="sub">PCIe · USB · SATA</text>
+    <text x="175" y="196" class="sub">slots e periféricos</text>
+  </g>
+  <g class="node exp" data-bloco="exp" data-href="../../07-setup/index.html">
+    <rect x="630" y="130" width="190" height="76" rx="14"/>
+    <text x="725" y="158">FIRMWARE</text>
+    <text x="725" y="178" class="sub">BIOS / UEFI · POST</text>
+    <text x="725" y="196" class="sub">configura e testa</text>
+  </g>
+  <g class="node arm" data-bloco="arm" data-href="../../03-discos-secundarios/index.html">
+    <rect x="95" y="430" width="180" height="70" rx="14"/>
+    <text x="185" y="458">ARMAZENAMENTO</text>
+    <text x="185" y="480" class="sub">HDD · SSD · NVMe</text>
+  </g>
+  <g class="node arm" data-bloco="arm" data-href="../../06-montagem-manutencao/index.html">
+    <rect x="585" y="430" width="200" height="70" rx="14"/>
+    <text x="685" y="458">MONTAGEM/MANUT.</text>
+    <text x="685" y="480" class="sub">montar · diagnosticar</text>
+  </g>
+  <g class="node alim" data-bloco="alim">
+    <rect x="340" y="540" width="220" height="60" rx="14"/>
+    <text x="450" y="564">FONTE ⚡</text>
+    <text x="450" y="586" class="sub">12 V · 5 V · 3,3 V</text>
+  </g>
+  <text x="30" y="600" class="hint">💡 No diagnóstico: siga o caminho dos dados</text>
+</svg>
+
+<style>
+body { font-family: system-ui, sans-serif; margin: 0; padding: .3rem; }
+#mm-controls { display:flex; flex-wrap:wrap; gap:.5rem; margin:.4rem 0 .9rem; }
+.mm-btn { border:none; border-radius:8px; padding:.45rem .9rem; cursor:pointer;
+          background:#2563eb; color:#fff; font-size:.85rem; }
+.mm-btn.sec { background:#374151; }
+.mm-btn.off { opacity:.35; }
+#mindmap { width:100%; height:auto; }
+#mindmap .node { cursor:pointer; }
+#mindmap .node rect { fill:#22303c; stroke:#5b7186; stroke-width:2; transition:all .35s; }
+#mindmap .node text { fill:#e8eef4; font-size:17px; font-weight:700; text-anchor:middle;
+                      font-family:system-ui,sans-serif; }
+#mindmap .node text.sub { fill:#9fb2c4; font-size:13px; font-weight:400; }
+#mindmap .links line { stroke:#8aa2b8; stroke-width:1.6; opacity:.25; transition:opacity .35s; }
+#mindmap .lbl { fill:#7d93a8; font-size:11px; text-anchor:middle; }
+#mindmap .hint { fill:#7d93a8; font-size:13px; }
+#mindmap.dim .node:not(.lit):not(.mobo) rect { fill:#161c22; stroke:#333d47; }
+#mindmap.dim .node:not(.lit):not(.mobo) text { fill:#55636f; }
+#mindmap.dim .node:not(.lit):not(.mobo) text.sub { fill:#41505c; }
+#mindmap .node.lit rect { stroke:#f59e0b; filter:drop-shadow(0 0 6px #f59e0b66); }
+#mindmap.lit-all .links line { opacity:.85; }
+</style>
+
+<script>
+(function(){
+  const svg = document.getElementById('mindmap');
+  const btns = document.querySelectorAll('.mm-btn[data-b]');
+  function litBloco(b){
+    svg.classList.add('dim');
+    document.querySelectorAll('#mindmap .node').forEach(n=>{
+      n.classList.toggle('lit', n.dataset.bloco===b);
+    });
+    btns.forEach(x=>x.classList.toggle('off', x.dataset.b!==b));
+  }
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    if(b.dataset.b==='all'){
+      svg.classList.remove('dim'); svg.classList.add('lit-all');
+      document.querySelectorAll('#mindmap .node').forEach(n=>n.classList.add('lit'));
+      btns.forEach(x=>x.classList.remove('off'));
+    } else { svg.classList.remove('lit-all'); litBloco(b.dataset.b); }
+  }));
+  document.getElementById('mm-reset').addEventListener('click',()=>{
+    svg.classList.remove('dim','lit-all');
+    document.querySelectorAll('#mindmap .node').forEach(n=>n.classList.remove('lit'));
+    btns.forEach(x=>x.classList.add('off'));
+  });
+  btns.forEach(x=>x.classList.add('off'));
+  document.querySelectorAll('#mindmap .node[data-href]').forEach(n=>{
+    n.addEventListener('click',()=>{ window.top.location.href = n.dataset.href; });
+  });
+})();
+</script>
+</body>
+</html>

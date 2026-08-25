@@ -1,60 +1,64 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://maxwellamaral.github.io/aula-mm/docs/index.html</loc>
-    <lastmod>2026-08-25T16:34:10.426Z</lastmod>
+    <loc>https://maxwellamaral.github.io/aula-mm/docs/mapa-mental/index.html</loc>
+    <lastmod>2026-08-25T18:56:19.286Z</lastmod>
+  </url>
+  <url>
+    <loc>https://maxwellamaral.github.io/aula-mm/docs/14-diagnostico-casos/index.html</loc>
+    <lastmod>2026-08-25T18:56:19.287Z</lastmod>
   </url>
   <url>
     <loc>https://maxwellamaral.github.io/aula-mm/docs/13-diagnostico-software/index.html</loc>
-    <lastmod>2026-08-25T16:32:10.571Z</lastmod>
+    <lastmod>2026-08-25T18:56:19.286Z</lastmod>
   </url>
   <url>
     <loc>https://maxwellamaral.github.io/aula-mm/docs/12-drivers-aplicativos/index.html</loc>
-    <lastmod>2026-08-25T16:08:20.584Z</lastmod>
+    <lastmod>2026-08-25T18:56:19.285Z</lastmod>
   </url>
   <url>
     <loc>https://maxwellamaral.github.io/aula-mm/docs/11-instalacao-windows/index.html</loc>
-    <lastmod>2026-08-25T16:02:33.768Z</lastmod>
+    <lastmod>2026-08-25T18:56:19.285Z</lastmod>
   </url>
   <url>
     <loc>https://maxwellamaral.github.io/aula-mm/docs/10-particionamento/index.html</loc>
-    <lastmod>2026-08-25T16:01:17.592Z</lastmod>
+    <lastmod>2026-08-25T18:56:19.283Z</lastmod>
   </url>
   <url>
     <loc>https://maxwellamaral.github.io/aula-mm/docs/09-funcionamento-basico/index.html</loc>
-    <lastmod>2026-08-25T16:00:34.548Z</lastmod>
+    <lastmod>2026-08-25T18:56:19.280Z</lastmod>
   </url>
   <url>
     <loc>https://maxwellamaral.github.io/aula-mm/docs/08-metodos-estudo/index.html</loc>
-    <lastmod>2026-08-25T15:59:12.653Z</lastmod>
+    <lastmod>2026-08-25T18:56:19.280Z</lastmod>
   </url>
   <url>
     <loc>https://maxwellamaral.github.io/aula-mm/docs/07-setup/index.html</loc>
-    <lastmod>2026-08-25T15:33:42.845Z</lastmod>
+    <lastmod>2026-08-25T18:56:19.284Z</lastmod>
   </url>
   <url>
     <loc>https://maxwellamaral.github.io/aula-mm/docs/06-montagem-manutencao/index.html</loc>
-    <lastmod>2026-08-25T15:32:10.418Z</lastmod>
+    <lastmod>2026-08-25T18:56:19.284Z</lastmod>
   </url>
   <url>
     <loc>https://maxwellamaral.github.io/aula-mm/docs/05-barramentos/index.html</loc>
-    <lastmod>2026-08-25T13:04:16.059Z</lastmod>
+    <lastmod>2026-08-25T18:56:19.282Z</lastmod>
   </url>
   <url>
     <loc>https://maxwellamaral.github.io/aula-mm/docs/04-memoria-ram/index.html</loc>
-    <lastmod>2026-08-25T13:02:54.045Z</lastmod>
+    <lastmod>2026-08-25T18:56:19.281Z</lastmod>
   </url>
   <url>
     <loc>https://maxwellamaral.github.io/aula-mm/docs/03-discos-secundarios/index.html</loc>
-    <lastmod>2026-08-25T13:01:44.270Z</lastmod>
+    <lastmod>2026-08-25T18:56:19.282Z</lastmod>
   </url>
   <url>
     <loc>https://maxwellamaral.github.io/aula-mm/docs/02-processadores/index.html</loc>
-    <lastmod>2026-08-25T13:01:44.267Z</lastmod>
+    <lastmod>2026-08-25T18:56:19.281Z</lastmod>
   </url>
   <url>
     <loc>https://maxwellamaral.github.io/aula-mm/docs/01-placa-mae/index.html</loc>
-    <lastmod>2026-08-25T12:57:01.057Z</lastmod>
+    <lastmod>2026-08-25T18:56:19.281Z</lastmod>
   </url>
   <url>
     <loc>https://maxwellamaral.github.io/aula-mm/index.html</loc>
@@ -115,5 +119,9 @@
   <url>
     <loc>https://maxwellamaral.github.io/aula-mm/docs/13-diagnostico-software/slides.html</loc>
     <lastmod>2026-08-25T16:33:33.467Z</lastmod>
+  </url>
+  <url>
+    <loc>https://maxwellamaral.github.io/aula-mm/docs/index.html</loc>
+    <lastmod>2026-08-25T18:56:30.520Z</lastmod>
   </url>
 </urlset>
