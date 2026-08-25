@@ -1,0 +1,143 @@
+---
+title: "Memória RAM"
+subtitle: "DRAM, SRAM, gerações DDR e identificação"
+author: "Prof. Me. Maxwell Anderson Ielpo do Amaral"
+institute: "IFPB — Campus João Pessoa"
+lang: pt-BR
+format:
+  revealjs:
+    theme: dark
+    slide-number: true
+    chalkboard: true
+    preview-links: auto
+    css: ../../assets/css/slides.css
+---
+
+## Memória RAM {.section .lead}
+
+Módulo de conhecimento — Manutenção e Montagem de Computadores
+
+[📖 Acessar o conteúdo escrito do módulo](index.qmd){.slide-link}
+
+## Onde o sistema "vive" enquanto liga? {.question}
+
+::: {.chapter}
+Fundamentos
+:::
+
+O disco guarda tudo, mas o processador não executa de lá diretamente.
+
+Quem faz a ponte?
+
+## RAM: a área de trabalho {.concept}
+
+::: {.chapter}
+Fundamentos
+:::
+
+- É na RAM que o **sistema operacional é carregado**;
+- Programas, documentos e jogos precisam estar nela para serem processados;
+- *Random Access Memory* — o processador busca instruções nela o tempo todo.
+
+## Capacitores ou flip-flops? {.question}
+
+::: {.chapter}
+Tipos
+:::
+
+Duas formas de guardar um bit na memória.
+
+Qual é barata e densa? Qual é rápida?
+
+## DRAM × SRAM {.concept}
+
+::: {.chapter}
+Tipos
+:::
+
+| DRAM | SRAM |
+|---|---|
+| Capacitores | Flip-flops |
+| Barata, densa, baixo consumo | Cara, espaçosa, alto consumo |
+| Precisa de **refresh** | Rápida |
+| **Memória principal** | **Caches** L1/L2/L3 |
+
+## "Atualmente estamos no DDR4"? {.question}
+
+::: {.chapter}
+Gerações
+:::
+
+O material original diz isso. Você concorda com essa frase hoje?
+
+## Gerações DDR — com atualização {.concept}
+
+::: {.chapter}
+Gerações
+:::
+
+- **DDR3** — 1.066–1.866 MT/s (legado)
+- **DDR4** — até ~3.200 MT/s (base instalada ampla)
+- **DDR5** — 4.800 MT/s+ (plataformas atuais)
+
+A velocidade real é a do **elo mais fraco**: CPU + placa-mãe + módulo.
+
+## 1.600 MT/s = PC3-12800? {.concept}
+
+::: {.chapter}
+Gerações
+:::
+
+1.600 MT/s × **8 bytes** por transferência = **12.800**
+
+Duas notações, a mesma velocidade (transferência de 64 bits).
+
+## E quando a RAM enche? {.question}
+
+::: {.chapter}
+Memória virtual
+:::
+
+Abriu demais: RAM saturada. O sistema desiste de rodar?
+
+## Memória virtual {.concept}
+
+::: {.chapter}
+Memória virtual
+:::
+
+Conteúdo menos usado migra para o **arquivo de paginação** (*swap*) no disco.
+
+RAM cheia + disco lento = **travadas**. É o sistema "usar o disco como memória".
+
+## Como ler a memória de uma placa-mãe? {.example}
+
+::: {.chapter}
+Especificações
+:::
+
+X570: 4 × DIMM, máx. 128 GB, DDR4 até 4.800 (OC), **Dual Channel**
+
+Tipo · máximo · frequências · canais — tudo definido pela plataforma.
+
+## Trocando um módulo {.activity}
+
+::: {.chapter}
+Prática
+:::
+
+Desligar → desconectar energia → liberar travas → alinhar chave →
+pressionar até o **clique**. Atenção à **ESD**.
+
+Identificação: HWiNFO/CPU-Z (com software) ou rótulo + manual (sem software).
+
+## Resumo {.section .lead}
+
+- RAM = área de trabalho do SO e dos programas
+- DRAM (principal) × SRAM (caches)
+- DDR3 → DDR4 → **DDR5**; elo mais fraco limita a velocidade
+- MT/s × 8 = notação PC
+- Memória virtual quando a RAM satura
+- Dual channel + identificação com/sem software
+
+[📖 Material completo do módulo](index.qmd){.slide-link}

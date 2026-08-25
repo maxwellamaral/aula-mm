@@ -1,7 +1,12 @@
 ---
 title: "Aulas & Materiais"
 listing:
-  contents: 01-placa-mae/index.qmd
+  contents:
+    - 01-placa-mae/index.qmd
+    - 02-processadores/index.qmd
+    - 03-discos-secundarios/index.qmd
+    - 04-memoria-ram/index.qmd
+    - 05-barramentos/index.qmd
   sort: "date desc"
   type: table
   categories: false

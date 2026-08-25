@@ -1,0 +1,120 @@
+## O que é um processador {.unnumbered}
+
+O processador é um **chip de silício**, pouco maior que uma unha de bebê,
+ligado aos pontos de contato por fios de ouro. É um circuito integrado que
+realiza as funções de **cálculo e tomada de decisão** de um computador:
+aceita dados digitais como entrada, processa-os de acordo com as instruções
+armazenadas em sua memória e fornece resultados como saída.
+
+Microprocessadores operam com números e símbolos representados no
+**sistema binário**.
+
+### Fabricação
+
+O microprocessador é formado por uma camada chamada **mesa epitaxial** de
+silício, trabalhada de modo a formar um cristal de extrema pureza, laminado
+até espessura mínima, mascarado por processo fotográfico e **dopado** pela
+exposição a altas temperaturas em fornos com misturas gasosas de impurezas.
+O processo se repete tantas vezes quanto necessário para formar a
+microarquitetura do componente.
+
+### Componentes internos
+
+- **ULA** — Unidade Lógica e Aritmética: cálculos e comparações;
+- **Unidade de controle** — orquestra a execução das instruções;
+- **Registradores** — memória interna de altíssima velocidade;
+- **Unidade de gerenciamento de memória (MMU)**;
+- **Unidade de ponto flutuante (FPU)** — números com casas decimais.
+
+## Evolução: de 1974 aos dias atuais
+
+A evolução dos processadores Intel ilustra a Lei de Moore na prática:
+
+| Nome | Ano | Transistores | Clock | Dados |
+|---|---|---|---|---|
+| 8080 | 1974 | 6.000 | 2 MHz | 8 bits |
+| 8088 | 1979 | 29.000 | 5 MHz | 16/8 bits |
+| 80286 | 1982 | 134.000 | 6 MHz | 16 bits |
+| 80386 | 1985 | 275.000 | 16 MHz | 32 bits |
+| 80486 | 1989 | 1,2 mi | 25 MHz | 32 bits |
+| Pentium | 1993 | 3,1 mi | 60 MHz | 32/64 bits |
+| Pentium II | 1997 | 7,5 mi | 233 MHz | 32/64 bits |
+| Pentium III | 1999 | 9,5 mi | 450 MHz | 32/64 bits |
+| Pentium 4 | 2000 | 42 mi | 1,5 GHz | 32/64 bits |
+| Core 2 Duo | 2007 | 820 mi | 3 GHz | 64 bits |
+| Core i7 | 2008 | 731 mi | 2,66–3,2 GHz | 64 bits |
+
+Fontes: *The Intel Microprocessor Quick Reference Guide*; TechTudo.
+
+::: {.callout-note}
+## Observe a trajetória — e o ponto de virada
+
+De 6.000 para centenas de milhões de transistores em pouco mais de três
+décadas. Note também que, a partir de meados dos anos 2000, o ganho passou a
+vir menos de saltos gigantes de clock (limitados pelo consumo térmico) e mais
+de **múltiplos núcleos**, caches maiores e eficiência por watt.
+:::
+
+## Famílias Intel (visão do material original)
+
+O material original da disciplina descreve as famílias **i3/i5/i7/i9** assim:
+
+| Família | Foco no material original |
+|---|---|
+| **i3** | Tarefas do dia a dia, melhor custo-benefício; hyperthreading |
+| **i5** | Alto desempenho para jogos e edição; TurboBoost |
+| **i7** | Máximo desempenho da família Core; mais cache L3 |
+| **i9** | Workstations, engenharia, edição 4K, entusiastas |
+
+::: {.callout-warning}
+## Contextualização (estado atual)
+
+Essas descrições refletem **gerações específicas** e não devem ser tomadas
+como regras gerais de hoje. Nas gerações recentes a Intel reorganizou as
+linhas: os sufixos mudaram de significado, os Core **Ultra** ( série 1/2/...)
+convivem com Core i3–i9, e a hierarquia de núcleos passou a combinar
+**P-cores** (desempenho) e **E-cores** (eficiência) com *thread director*.
+Ao avaliar um processador hoje, olhe geração, núcleos P/E, TDP, cache e
+plataforma — não apenas a "família".
+:::
+
+### Sufixos de identificação (material original)
+
+`K` unlocked (overclock) · `G` vídeo integrada · `U` ultra baixo consumo ·
+`T` otimizado em energia · `H` gráficos de alto desempenho · `Y` extremamente
+baixo consumo · `Q` quad-core · `M` mobile · `C`/`R` variantes com vídeo
+integrada · `S` otimizado para performance · `X` Extreme Edition.
+
+::: {.callout-note}
+## Contextualização
+
+Alguns sufixos acima pertencem a gerações passadas (M, C, R, Y já não são
+usados). Os que você ainda encontrará em campo: **K** (desbloqueado),
+**F** (sem vídeo integrada), **H/HX** (notebooks de desempenho),
+**U/P** (notebooks eficientes), **T** (desktops de baixo consumo),
+**G** (APUs AMD com gráficos fortes) e **X/XE** (entusiasta AMD).
+:::
+
+## Identificação de especificações
+
+A metodologia é a mesma estudada na aula de placa-mãe, agora aplicada ao
+processador:
+
+**Com software** (sistema funcionando): [HWiNFO](https://www.hwinfo.com/download/)
+e [CPU-Z](https://www.cpuid.com/softwares/cpu-z.html) revelam modelo,
+frequência atual, núcleos/threads, caches e socket.
+
+**Sem software** (sistema não inicia): identificação visual da **serigrafia**
+do processador (quando acessível) ou da placa-mãe — e consulta à página do
+fabricante. No exemplo da GA-945GCM-S2L, a página de especificações informa o
+suporte a Intel Core 2, Pentium D e Pentium 4 com soquete **LGA 775**
+([Gigabyte GA-945GCM-S2L](https://www.gigabyte.com/br/Motherboard/GA-945GCM-S2L-rev-10/sp#sp)).
+
+## Resumo da aula
+
+- O processador executa cálculo e decisão; opera em binário; é fabricado por dopagem de silício;
+- Componentes: ULA, unidade de controle, registradores, MMU, FPU;
+- A evolução Intel mostra a transição de clock para núcleos/eficiência;
+- Famílias i3–i9 do material original precisam ser lidas como contexto histórico;
+- Sufixos modernos: K, F, H, U, T, G, X — significados atuais;
+- Identificação com software (HWiNFO/CPU-Z) ou pela serigrafia + página do fabricante.

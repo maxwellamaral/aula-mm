@@ -1,0 +1,93 @@
+## Para que serve a memória RAM {.unnumbered}
+
+É na memória RAM que o **sistema operacional é carregado**. Programas,
+documentos e jogos precisam estar na RAM para serem processados. RAM significa
+*Random Access Memory* (memória de acesso aleatório) — o processador busca
+nela, constantemente, as instruções a processar.
+
+Você percebe esse movimento no carregamento de arquivos saindo da memória
+secundária (HD, SSD, pendrive) para a memória. As células são construídas com
+**capacitores** ou **flip-flops**.
+
+## Gerações DDR
+
+O material original registra: *"atualmente, estamos no DDR4, que atinge de
+2.133 a 3.000 MT/s (milhões de transferências por segundo); computadores mais
+antigos rodam DDR3, de 1.066 a 1.866 MT/s"*.
+
+::: {.callout-warning}
+## Contextualização (estado atual)
+
+O texto acima descreve o cenário de quando o deck foi escrito. Hoje o padrão
+de mercado é o **DDR5**, presente na maioria das plataformas novas, com o
+DDR4 ainda comum em sistemas existentes:
+
+| Geração | Faixa típica | Observações |
+|---|---|---|
+| DDR3 | 1.066–1.866 MT/s | Ainda encontrado em máquinas antigas |
+| DDR4 | 1.600–3.200 MT/s (até ~5.000 OC) | Ampla base instalada |
+| DDR5 | 4.800–8.000+ MT/s | Plataformas atuais; dois canais por módulo; PMIC integrado |
+
+E a regra do material continua valendo: **a velocidade real é o mínimo entre
+memória, processador e placa-mãe**. Se o sistema suporta apenas 2.000 MT/s,
+módulos mais rápidos rodarão abaixo do potencial (a menos que perfis XMP/EXPO
+sejam habilitados no setup).
+:::
+
+### Duas notações para a mesma velocidade
+
+O DDR de 1.600 MT/s pode aparecer representado em MB/s, e o rótulo
+**PC3-12800** em milhões de bits por segundo: multiplicando 1.600 × 8 obtém-se
+12.800 — são duas maneiras de expressar a mesma coisa (8 bytes por
+transferência de 64 bits).
+
+## Tipos de memória
+
+| | **DRAM (dinâmica)** | **SRAM (estática)** |
+|---|---|---|
+| Célula | Capacitor | Flip-flop |
+| Custo | Barata | Cara |
+| Integração | Alta capacidade em pouco espaço | Pouca capacidade em muito espaço |
+| Consumo | Baixo | Alto |
+| Velocidade | Menor — precisa de **refresh** | Rápida — sem refresh |
+| Uso | Memória principal (módulos DIMM) | **Caches** L1/L2/L3 |
+
+O **refresh** é a recarga periódica dos capacitores para que o dado não se
+perca — é o preço da densidade da DRAM.
+
+## Memória virtual
+
+Se a RAM "acabar" (memória cheia), o sistema transfere conteúdo menos usado
+para um arquivo no disco — o *swap file* ou **arquivo de paginação**. O
+processo é chamado de **memória virtual**. É por isso que pouca RAM +
+disco lento = travadas: o sistema passa a "usar o disco como memória".
+
+## Onde são instaladas
+
+Os módulos (DIMM em desktops, SO-DIMM em notebooks) encaixam nos **slots de
+memória** da placa-mãe, próximos ao processador. As especificações da placa
+(plataforma X570 do exemplo da aula de placa-mãe) definem: tipo (DDR4),
+quantidade máxima (4 × DIMM, 128 GB), frequências suportadas e arquitetura de
+canais (**Dual Channel**).
+
+## Identificação e troca
+
+**Com software**: HWiNFO e CPU-Z mostram tipo, frequência, temporizações e a
+ocupação dos slots.
+
+**Sem software**: rótulo/etiqueta nos próprios módulos e no manual da
+placa-mãe; a página do fabricante informa o suporte (no exemplo da
+GA-945GCM-S2L, DDR2 — mostrando a evolução das gerações).
+
+A troca de módulo é uma das manutenções mais simples: desligue, desconecte da
+energia, libere as travas do slot, alinhe a chave do módulo, pressione até
+ouvir o clique das travas. **Atenção à eletricidade estática (ESD)**.
+
+## Resumo do módulo
+
+- RAM = área de trabalho do sistema; SO e programas precisam dela;
+- DRAM (capacitores, refresh, densa) para memória principal; SRAM (flip-flops, rápida) para caches;
+- Gerações: DDR3 → DDR4 → DDR5; a velocidade efetiva é limitada pelo elo mais fraco;
+- MT/s × 8 = notação PC (PC3-12800 ↔ 1.600 MT/s);
+- Memória virtual usa o disco quando a RAM satura;
+- Dual channel dobra a banda disponível; identificação com HWiNFO/CPU-Z ou rótulos.

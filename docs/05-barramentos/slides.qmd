@@ -1,0 +1,123 @@
+---
+title: "Barramentos"
+subtitle: "Vias de comunicação, ISA a PCIe, USB, SATA e recursos de hardware"
+author: "Prof. Me. Maxwell Anderson Ielpo do Amaral"
+institute: "IFPB — Campus João Pessoa"
+lang: pt-BR
+format:
+  revealjs:
+    theme: dark
+    slide-number: true
+    chalkboard: true
+    preview-links: auto
+    css: ../../assets/css/slides.css
+---
+
+## Barramentos {.section .lead}
+
+Módulo de conhecimento — Manutenção e Montagem de Computadores
+
+[📖 Acessar o conteúdo escrito do módulo](index.qmd){.slide-link}
+
+## Como os componentes "conversam"? {.question}
+
+::: {.chapter}
+Fundamentos
+:::
+
+CPU, RAM, chipset, placas, discos, USB...
+
+Por onde passam esses dados?
+
+## Barramento: a via de comunicação {.concept}
+
+::: {.chapter}
+Fundamentos
+:::
+
+- **Barramento local** conecta processador ↔ RAM ↔ chipset;
+- É o mais rápido;
+- **Não é padronizado** — cada família de CPU exige sua plataforma.
+
+## 8 → 2.500 MB/s: meio século de evolução {.example}
+
+::: {.chapter}
+Evolução
+:::
+
+| Barramento | Banda |
+|---|---|
+| ISA 8-bit | 7,9 MB/s |
+| PCI 32-bit | 127,2 MB/s |
+| AGP ×8 | 2.112 MB/s |
+| **PCIe 3.0** | **2.500 MB/s** |
+
+## Serial vence paralelo {.concept}
+
+::: {.chapter}
+Evolução
+:::
+
+- Paralelo (ISA/PCI/ATA): muitos fios, sincronização difícil em alta frequência;
+- **Serial** (PCIe, SATA, USB): menos fios, clock muito maior, escala por "lanes";
+- ATA 133 → **SATA III 750 MB/s**; USB 2.0 → **USB 3.2**.
+
+## Slots como fósseis {.concept}
+
+::: {.chapter}
+Evolução
+:::
+
+Cada geração deixou um slot: ISA longo preto · PCI branco ·
+AGP marrom com trava · **PCIe** x1/x4/x8/x16.
+
+Identificar slots é "ler a história" da placa.
+
+## Como um periférico chama a atenção da CPU? {.question}
+
+::: {.chapter}
+Recursos de hardware
+:::
+
+O processador está ocupado. Como o teclado avisa que uma tecla foi pressionada?
+
+## E/S, IRQ e Plug and Play {.concept}
+
+::: {.chapter}
+Recursos de hardware
+:::
+
+- **Intervalos de E/S** — endereços para a CPU conversar com o hardware;
+- **IRQ** — pedido de interrupção: *"Processador, olha pra mim!"*;
+- **Plug and Play** — automatizou a atribuição, acabaram os conflitos manuais.
+
+## O que a especificação revela? {.example}
+
+::: {.chapter}
+Leitura técnica
+:::
+
+ROG X570: 2× PCIe 4.0 x16 · 2× PCIe 3.0 x16 · 2× **M.2** · 8× SATA 6Gb/s ·
+USB 3.2 Gen 2 com Type-C · RAID 0/1/10
+
+A especificação da placa é um **mapa de barramentos**.
+
+## Por que minha GPU roda a x8? {.activity}
+
+::: {.chapter}
+Prática
+:::
+
+HWiNFO/CPU-Z mostram a árvore PCI e a **negociação real** de cada link.
+
+Slot compartilhado, geração antiga ou lane defeituosa — o link conta.
+
+## Resumo {.section .lead}
+
+- Barramento = via de comunicação; local liga CPU ↔ RAM ↔ chipset
+- ISA → PCI → AGP → **PCIe**; serial venceu paralelo
+- E/S + IRQ = conversa CPU ↔ periférico; PnP automatizou
+- Especificação da placa-mãe = mapa de barramentos
+- HWiNFO/CPU-Z revelam a negociação real
+
+[📖 Material completo do módulo](index.qmd){.slide-link}

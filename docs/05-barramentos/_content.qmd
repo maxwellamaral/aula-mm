@@ -1,0 +1,93 @@
+## O que é um barramento {.unnumbered}
+
+Um **barramento** (*bus*) é uma **via de comunicação**. O principal é o
+**barramento local**, que conecta o processador aos circuitos principais da
+placa-mãe: memória RAM e chipset (onde residem o controlador de memória, o
+controle de cache etc.).
+
+O barramento local é o mais rápido e **não é padronizado** — por isso cada
+família de processador exige placas-mãe compatíveis.
+
+## A evolução dos barramentos
+
+A tabela do material original conta a história da largura de banda:
+
+| Norma | Largura (bits) | Velocidade | Banda |
+|---|---|---|---|
+| ISA 8-bit | 8 | 8,3 MHz | 7,9 MB/s |
+| ISA 16-bit | 16 | 8,3 MHz | 15,9 MB/s |
+| EISA | 32 | 8,3 MHz | 31,8 MB/s |
+| VLB | 32 | 33 MHz | 127,2 MB/s |
+| PCI 32-bit | 32 | 33 MHz | 127,2 MB/s |
+| PCI 64-bit 2.1 | 64 | 66 MHz | 508,6 MB/s |
+| AGP ×1 / ×2 / ×4 / ×8 | 32 | 66 MHz ×modo | 254→2.112 MB/s |
+| PCIe 3.0 | 64 | — | 2.500 MB/s |
+
+E as vias de armazenamento e periféricos:
+
+| Norma | Largura | Banda |
+|---|---|---|
+| ATA33 / ATA100 / ATA133 | 16 bits | 33 / 100 / 133 MB/s |
+| SATA / SATA II / SATA III | serial | 180 / 380 / 750 MB/s |
+| USB 2.0 / 3.0 / 3.1 / 3.2 | serial | 60 / 625 / 1.250 / 2.500 MB/s |
+| Firewire / Firewire 2 | serial | 100 / 200 MB/s |
+| SCSI (Ultra → Ultra 640) | 8–16 bits | 20 → 640 MB/s |
+
+::: {.callout-note}
+## Contextualização
+
+ISA, VLB, AGP, AMR e SCSI são **legado** — você ainda os verá em máquinas
+antigas e em provas de certificação, mas o padrão atual de expansão é o
+**PCI Express**. No USB, as nomenclaturas evoluíram: USB 3.0 = USB 3.2 Gen 1
+(5 Gbps), USB 3.1 = Gen 2 (10 Gbps), USB 3.2 = Gen 2×2 (20 Gbps), e o
+conector Type-C é físico, não uma velocidade.
+:::
+
+## Do slot ao barramento: a leitura física
+
+Cada geração de barramento deixou um "fóssil" na placa-mãe — slots com
+tamanhos e chaves diferentes (ISA longo e preto, PCI curto e branco, AGP
+marrom com trava, PCIe com tamanhos x1/x4/x8/x16). Saber identificar cada um
+é parte do olhar do técnico sobre qualquer placa, antiga ou nova.
+
+## Recursos de hardware: como o processador conversa com os periféricos
+
+- **Intervalos de E/S** (portas de entrada/saída): endereços usados na
+  comunicação do processador com o hardware — o processador usa esse endereço
+  quando quer conversar com um periférico;
+- **IRQ** (pedidos de interrupção): o mecanismo pelo qual o periférico chama
+  a atenção do processador — *"Processador, olha pra mim! Pare o que está
+  fazendo!"*;
+- **Plug and Play**: a evolução que automatizou a atribuição desses recursos,
+  eliminando o conflito manual de IRQ/E/S das eras ISA.
+
+## Barramentos na especificação da placa-mãe
+
+Voltando à ROG Crosshair VIII Formula (aula de placa-mãe), agora lendo-a como
+um mapa de barramentos:
+
+- **Slots**: 2 × PCIe 4.0 x16 (ou dual x8) + 2 × PCIe 3.0 x16 + 1 × PCIe 4.0 x1
+  (via chipset) — quantidade e largura definem quantas placas (vídeo, som,
+  rede) e a que velocidade;
+- **Armazenamento**: 2 × M.2 (PCIe 4.0 x4 e modo SATA) + 8 × SATA 6Gb/s com
+  RAID 0/1/10 — "tipos de HDs suportados; define a velocidade de transmissão";
+- **USB**: mistura de USB 3.2 Gen 2 (10 Gbps, inclui Type-C), Gen 1 (5 Gbps)
+  e USB 2.0, no painel traseiro e em conectores internos;
+- **Painel interno**: conectores de fan, RGB/addressable, EATX 24 pinos,
+  ATX 12V, áudio frontal (AAFP), botões de power/reset e recursos de
+  overclock avançado (Safe Boot, ReTry, LN2 mode) — todos "barramentos" ou
+  vias auxiliares de sinal.
+
+## Identificação prática
+
+Com o sistema funcionando, HWiNFO e CPU-Z listam a árvore PCI: quais slots
+estão ocupados, em que geração/largura cada dispositivo negocia o link —
+útil, por exemplo, para descobrir por que uma GPU roda a x8 em vez de x16.
+
+## Resumo do módulo
+
+- Barramento = via de comunicação; o barramento local liga CPU ↔ RAM ↔ chipset e não é padronizado;
+- Evolução: ISA → EISA → VLB → PCI → AGP → **PCIe**; ATA → **SATA**; USB 2.0 → 3.x;
+- E/S e IRQ são os recursos que permitem CPU ↔ periférico; Plug and Play automatizou isso;
+- A especificação da placa-mãe é um mapa de barramentos: slots, M.2, SATA, USB;
+- Ferramentas como HWiNFO/CPU-Z revelam a negociação real dos links.

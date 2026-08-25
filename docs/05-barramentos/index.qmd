@@ -1,0 +1,27 @@
+---
+title: "Barramentos"
+subtitle: "Módulo de conhecimento: vias de comunicação, ISA a PCIe, USB, SATA e recursos de hardware"
+description: "O que são barramentos, evolução ISA/PCI/AGP/PCIe, tabelas de velocidades, recursos de E/S e IRQ, e leitura das interfaces na especificação da placa-mãe."
+date: 2026-08-25
+lang: pt-BR
+format:
+  html:
+    toc: true
+---
+
+::: {.callout-tip}
+## Material da aula
+
+- 🖥️ [Visualizar apresentação de slides](slides.qmd)
+:::
+
+::: {.callout-note}
+## Como este módulo se encaixa no plano
+
+Assim como RAM e Setup, "Barramentos" não é uma aula autônoma no plano 2025.1
+(o tema aparece nos trabalhos dos alunos) — é um **módulo de conhecimento
+reutilizável** que sustenta as aulas de placa-mãe, processadores,
+armazenamento e expansão.
+:::
+
+{{< include _content.qmd >}}

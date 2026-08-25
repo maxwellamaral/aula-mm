@@ -1,0 +1,27 @@
+---
+title: "Memória RAM"
+subtitle: "Módulo de conhecimento: DRAM, SRAM/cache, gerações DDR e identificação"
+description: "Função da memória RAM, DRAM × SRAM, gerações DDR com atualização para o estado atual, memória virtual e identificação de especificações."
+date: 2026-08-25
+lang: pt-BR
+format:
+  html:
+    toc: true
+---
+
+::: {.callout-tip}
+## Material da aula
+
+- 🖥️ [Visualizar apresentação de slides](slides.qmd)
+:::
+
+::: {.callout-note}
+## Como este módulo se encaixa no plano
+
+O plano 2025.1 não tem uma aula autônoma chamada "Memória RAM" — este é um
+**módulo de conhecimento reutilizável**, que apoia as aulas de funcionamento
+básico, placa-mãe e processadores, e serve de base para as práticas de
+diagnóstico.
+:::
+
+{{< include _content.qmd >}}

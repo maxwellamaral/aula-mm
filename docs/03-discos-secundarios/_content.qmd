@@ -1,0 +1,118 @@
+## Histórico {.unnumbered}
+
+O primeiro disco rígido foi construído pela IBM e lançado em 16/09/1957: o
+**305 RAMAC** (*Random Access Method of Accounting and Control*). Eram 50
+discos magnéticos com 50.000 setores, cada um suportando 100 caracteres —
+**5 MB** de capacidade em um conjunto de 1,5 m de comprimento, 1,7 m de
+largura e 73 cm de altura.
+
+Em 1973, a IBM lançou o modelo **3340 Winchester** (dois pratos de 30 MB,
+tempo de acesso de 30 ms) — origem do termo "30/30 Winchester", usado
+antigamente para designar HDDs de qualquer espécie. No início dos anos 1980,
+discos de 10 MB custavam quase US$ 2.000.
+
+Fonte: Wikipédia — *Unidade de disco rígido*.
+
+## Tipos de armazenamento secundário
+
+- Disco rígido — **HDD** (*Hard Disk Drive*), antigamente "Winchester";
+- **SSD** (*Solid State Drive*);
+- Pen-drive;
+- Cartão de memória (*memory card*).
+
+## Disco rígido (HDD)
+
+É a **memória de massa** do sistema: guarda grandes quantidades de dados de
+forma **não volátil**. Na manutenção de computadores é preciso aprender:
+montagem, manutenção e recuperação de dados.
+
+### Funcionamento interno
+
+- Velocidades de rotação típicas: **5.400 RPM** e **7.200 RPM**;
+- O disco é **lacrado** — não devemos abri-lo. Como resumiu Gabriel Torres
+  (2001): *com uma velocidade tão alta, uma simples partícula de poeira
+  equivaleria a uma grande explosão se em contato com a superfície magnética*;
+- As cabeças de leitura/gravação "voam" sobre uma camada de ar; o contato
+  marcava o disco e causava perda de dados;
+- Ao desligar, as cabeças vão para a posição de **estacionamento** (*parking*),
+  longe dos setores críticos (MBR, setor de boot).
+
+### Geometria do HDD
+
+- **Setor**: menor divisão física, quase sempre **512 bytes** (2.048 em CD-ROMs);
+- **Cluster**: menor parte reconhecida pelo sistema operacional, formada por
+  um ou mais setores; um arquivo maior que o cluster é distribuído em vários,
+  e um cluster não pode pertencer a mais de um arquivo;
+- **Trilha**: conjunto de setores; **cilindro**: conjunto de trilhas "iguais"
+  (o cilindro 0 contém todas as trilhas 0);
+- **Setor de boot / MBR**: no primeiro setor está o *Master Boot Record* —
+  informações da tabela de partição e do carregamento do sistema. É lido pelo
+  BIOS no *bootstrap*; o restante da trilha 0 fica vazio como área de proteção
+  (onde alguns vírus de boot se alojavam).
+
+### Capacidade: por que "546 MB" não são 546 MiB?
+
+Exemplo do material original — HD Maxtor 7546 AV, manual: 1.060 cilindros ×
+16 cabeças × 63 setores × 512 B = **547.061.760 B**. Dividindo por 1.024 duas
+vezes: **521,71 MiB**.
+
+Por isso as medidas em frações de 1.024 são chamadas de **medidas binárias**
+(B, KiB, MiB, GiB) — e explicam a diferença entre o que a embalagem promete
+(decimais) e o que o sistema operacional mostra (binárias).
+
+## SSD (Solid State Drive)
+
+Usa **memória flash** (tecnologia de pendrives e cartões).
+
+**Vantagens** (do material original, com preços de 2023):
+
+- Tempo de acesso muito menor que meios magnéticos/ópticos;
+- Sem partes móveis: silencioso e resistente a choques — crítico em portáteis;
+- Mais leve e com consumo reduzido;
+- Opera em temperaturas maiores (cerca de 70 °C);
+- Largura de banda superior — leituras de até 5.500 MB/s;
+- Preço compatível em capacidades menores (SSD 1 TB ≈ R$ 260 / HDD 1 TB ≈ R$ 280).
+
+**Desvantagens**: vida útil menor que HDDs; mais lentos que DRAM; caros em
+capacidades grandes (SSD 4 TB ≈ R$ 1.600 / HDD 4 TB ≈ R$ 420).
+
+### Formatos e interfaces
+
+| Formato | Característica |
+|---|---|
+| **2,5"** | Forma similar ao HDD, conexão por cabos SATA |
+| **M.2** | Tornou-se o padrão; vários comprimentos (2242/2260/2280...) |
+| **mSATA** | Versão mini do SSD SATA para espaços reduzidos |
+| **U.2** | Aparência de drive 2,5" mais grosso; dados via PCIe |
+
+| Interface | Característica |
+|---|---|
+| **SATA** | Econômica e comum; bom desempenho para uso geral |
+| **NVMe** (via PCIe) | De 3 a 10× mais rápida que o SSD SATA |
+
+## Manutenção preventiva de discos
+
+- **Desfragmentação** (HDDs): reorganiza fragmentos de arquivos; no Windows,
+  o utilitário padrão cuida disso — em SSDs não se desfragmenta (o SO executa
+  otimizações próprias, como o comando TRIM);
+- **Verificação de erros** (*chkdsk* no Windows);
+- **Análise de estado/SMART**: ferramentas como [SmartHDD](https://smarthdd.com)
+  e [HDDScan](https://hddscan.com/download.html) avaliam a condição de cada
+  disco e alertam para pré-emergência, degradação, garantia expirando ou
+  temperatura acima do recomendado.
+
+::: {.callout-note}
+## Em breve (conforme o deck original)
+
+O deck original marca o tópico **Formatação** como "em breve" — ele será
+tratado na aula de particionamento, sistemas de arquivos e formatação
+(Aula 19 do plano).
+:::
+
+## Resumo da aula
+
+- HDD: memória de massa não volátil; lacrado; cabeças voando sobre o disco; parking ao desligar;
+- Geometria: setor (512 B) → cluster → trilha → cilindro; MBR no primeiro setor;
+- Medidas binárias (KiB/MiB/GiB) explicam a diferença de capacidade anunciada × reportada;
+- SSD: flash, sem partes móveis; formatos 2,5"/M.2/mSATA/U.2; interfaces SATA × NVMe;
+- Manutenção preventiva: desfragmentação (só HDD), verificação de erros e análise SMART.

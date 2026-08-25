@@ -1,0 +1,153 @@
+---
+title: "Aula 16 — Armazenamento secundário"
+subtitle: "HDD, SSD, geometria e manutenção preventiva"
+author: "Prof. Me. Maxwell Anderson Ielpo do Amaral"
+institute: "IFPB — Campus João Pessoa"
+lang: pt-BR
+format:
+  revealjs:
+    theme: dark
+    slide-number: true
+    chalkboard: true
+    preview-links: auto
+    css: ../../assets/css/slides.css
+---
+
+## Aula 16 — Armazenamento secundário {.section .lead}
+
+Manutenção e Montagem de Computadores
+
+[📖 Acessar o conteúdo escrito da aula](index.qmd){.slide-link}
+
+## 5 MB do tamanho de um armário? {.question}
+
+::: {.chapter}
+Histórico
+:::
+
+1956: a IBM anuncia um "disco" com 5 MB.
+
+Quanto custava cada megabyte dele — e o que sobrou dessa era?
+
+## Do RAMAC ao Winchester {.concept}
+
+::: {.chapter}
+Histórico
+:::
+
+- **1957 — IBM 305 RAMAC**: 50 discos, 5 MB, 1,5 × 1,7 × 0,73 m
+- **1973 — IBM 3340 Winchester**: 30+30 MB, 30 ms — origem do "30/30"
+- Anos 1980: 10 MB custavam ~US$ 2.000
+
+## O que guarda seus dados quando o PC desliga? {.question}
+
+::: {.chapter}
+Tipos
+:::
+
+RAM perde tudo ao desligar. Quem assume o papel de guardar?
+
+## Tipos de armazenamento secundário {.concept}
+
+::: {.chapter}
+Tipos
+:::
+
+- **HDD** — disco magnético (antigamente "Winchester")
+- **SSD** — estado sólido (flash)
+- Pen-drive e cartões de memória
+
+HDD = **memória de massa**: grandes quantidades, não volátil.
+
+## Por que nunca abrir um HD? {.question}
+
+::: {.chapter}
+HDD
+:::
+
+7.200 rotações por minuto, cabeças a nanômetros da superfície...
+
+O que acontece com uma partícula de poeira lá dentro?
+
+## HDD: funcionamento interno {.concept}
+
+::: {.chapter}
+HDD
+:::
+
+- Lacrado: *"uma partícula de poeira equivaleria a uma grande explosão"* (Torres, 2001)
+- Cabeças **voam** sobre uma camada de ar
+- Ao desligar: **parking** — longe de MBR e setor de boot
+
+## Setor, cluster, trilha, cilindro {.concept}
+
+::: {.chapter}
+Geometria
+:::
+
+- **Setor** — menor divisão física: 512 B
+- **Cluster** — menor unidade do SO; um cluster, um arquivo
+- **Trilha** — anel de setores; **Cilindro** — trilhas "iguais"
+- **MBR** — primeiro setor: tabela de partição + bootstrap (lido pelo BIOS)
+
+## Por que o HD de "500 GB" mostra menos? {.question}
+
+::: {.chapter}
+Capacidade
+:::
+
+1.060 × 16 × 63 × 512 = 547.061.760 bytes = "546 MB"...
+
+Então por que o sistema mostra 521,71 MiB?
+
+## Medidas decimais × binárias {.concept}
+
+::: {.chapter}
+Capacidade
+:::
+
+- Fabricante: potências de **1.000** (GB decimais)
+- Sistema operacional: potências de **1.024** (GiB binários)
+
+547.061.760 B ÷ 1.024² = **521,71 MiB** — daí a "capacidade perdida".
+
+## SSD: o que muda? {.concept}
+
+::: {.chapter}
+SSD
+:::
+
+Memória flash, **sem partes móveis**: silencioso, resistente a choques,
+mais leve, menos energia, até 5.500 MB/s de leitura.
+
+Desvantagens: vida útil menor que HDD; custo alto em capacidades grandes.
+
+## Formatos e interfaces do SSD {.concept}
+
+::: {.chapter}
+SSD
+:::
+
+**Formatos:** 2,5" (SATA) · **M.2** (padrão atual) · mSATA (legado) · U.2
+
+**Interfaces:** SATA — econômico · **NVMe via PCIe** — 3 a 10× mais rápido
+
+## Como manter um disco saudável? {.activity}
+
+::: {.chapter}
+Manutenção preventiva
+:::
+
+- **Desfragmentação** — só HDD! (SSD recebe TRIM/otimização)
+- **Verificação de erros** — chkdsk
+- **Análise SMART** — SmartHDD, HDDScan: pré-emergência, temperatura, degradação
+
+## Resumo {.section .lead}
+
+- HDD: lacrado, cabeças voando, parking; setor→cluster→trilha→cilindro; MBR
+- Capacidade: decimal × binária explica o "GB perdido"
+- SSD: flash, formatos 2,5"/M.2, SATA × NVMe
+- Preventiva: desfragmentar HDD, chkdsk, SMART
+- Formatação fica para a Aula 19 (particionamento)
+
+[📖 Material completo da aula](index.qmd){.slide-link}

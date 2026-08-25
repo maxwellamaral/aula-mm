@@ -1,0 +1,172 @@
+---
+title: "Aula 14–15 — Processadores"
+subtitle: "Fundamentos, fabricação, evolução e identificação"
+author: "Prof. Me. Maxwell Anderson Ielpo do Amaral"
+institute: "IFPB — Campus João Pessoa"
+lang: pt-BR
+format:
+  revealjs:
+    theme: dark
+    slide-number: true
+    chalkboard: true
+    preview-links: auto
+    css: ../../assets/css/slides.css
+---
+
+## Aula 14–15 — Processadores {.section .lead}
+
+Manutenção e Montagem de Computadores
+
+[📖 Acessar o conteúdo escrito da aula](index.qmd){.slide-link}
+
+## O que faz o "cérebro" do computador? {.question}
+
+::: {.chapter}
+Fundamentos
+:::
+
+Um chip de silício menor que seu polegar...
+
+Quais funções ele realiza dentro do sistema?
+
+## Processador: definição {.concept}
+
+::: {.chapter}
+Fundamentos
+:::
+
+- Chip de silício ligado por **fios de ouro**;
+- Circuito integrado de **cálculo e tomada de decisão**;
+- Aceita dados digitais, processa conforme instruções, devolve resultados;
+- Opera no **sistema binário**.
+
+## Como se fabrica um processador? {.concept}
+
+::: {.chapter}
+Fundamentos
+:::
+
+Mesa epitaxial de silício → cristal de pureza extrema → laminação →
+máscara fotográfica → **dopagem** em fornos com gases impuros → repetição
+até formar a microarquitetura.
+
+## O que existe dentro do processador? {.question}
+
+::: {.chapter}
+Componentes
+:::
+
+Cálculos, decisões, memória imediata, números quebrados...
+
+Quais blocos fazem cada papel?
+
+## Componentes internos {.concept}
+
+::: {.chapter}
+Componentes
+:::
+
+- **ULA** — cálculo e lógica
+- **Unidade de controle** — orquestra as instruções
+- **Registradores** — memória interna veloz
+- **MMU** — gerenciamento de memória
+- **FPU** — ponto flutuante (decimais)
+
+## 6.000 → 731 milhões de transistores {.example}
+
+::: {.chapter}
+Evolução
+:::
+
+| Ano | Chip | Transistores |
+|---|---|---|
+| 1974 | 8080 | 6.000 |
+| 1993 | Pentium | 3,1 mi |
+| 2000 | Pentium 4 | 42 mi |
+| 2007 | Core 2 Duo | 820 mi |
+| 2008 | Core i7 | 731 mi |
+
+## O ponto de virada da evolução {.concept}
+
+::: {.chapter}
+Evolução
+:::
+
+Anos 2000: o clock para de crescer livremente (limite térmico).
+
+O ganho passa a vir de **mais núcleos**, **caches maiores** e
+**eficiência por watt** — não só de MHz.
+
+## i3, i5, i7, i9: o que dizia o material? {.example}
+
+::: {.chapter}
+Famílias Intel
+:::
+
+- **i3** — dia a dia, custo-benefício, hyperthreading
+- **i5** — alto desempenho, TurboBoost
+- **i7** — topo da família Core, mais cache L3
+- **i9** — workstations, edição 4K, entusiastas
+
+## Essas regras ainda valem hoje? {.question}
+
+::: {.chapter}
+Famílias Intel
+:::
+
+"i7 é sempre melhor que i5"?
+
+O que mais você precisa olhar antes de responder?
+
+## Contextualização: o mercado atual {.concept}
+
+::: {.chapter}
+Famílias Intel
+:::
+
+- Hierarquia i3–i9 reflete **gerações específicas**;
+- Hoje: linhas **Core Ultra** convivem com Core i;
+- Núcleos **P** (desempenho) + **E** (eficiência) com *thread director*;
+- Avalie: geração, núcleos P/E, TDP, cache, plataforma.
+
+## Decifrando o rótulo: sufixos {.concept}
+
+::: {.chapter}
+Famílias Intel
+:::
+
+**Ainda em campo:** `K` overclock · `F` sem vídeo integrada ·
+`H/HX` notebook desempenho · `U/P` notebook eficiente ·
+`T` baixo consumo · `G` gráficos fortes · `X` entusiasta
+
+**Legado:** `M`, `C`, `R`, `Y` (gerações passadas)
+
+## E quando o sistema não liga? {.question}
+
+::: {.chapter}
+Identificação
+:::
+
+Como descobrir qual processador a máquina aceita sem ligar o computador?
+
+## Identificação com e sem software {.activity}
+
+::: {.chapter}
+Identificação
+:::
+
+**Com software:** HWiNFO / CPU-Z → modelo, clocks, núcleos, socket.
+
+**Sem software:** serigrafia + página do fabricante →
+ex.: GA-945GCM-S2L suporta Core 2/Pentium D/P4, soquete **LGA 775**.
+
+## Resumo {.section .lead}
+
+- Processador = cálculo + decisão, em binário, fabricado por dopagem
+- ULA · controle · registradores · MMU · FPU
+- Evolução: de clock para núcleos e eficiência
+- i3–i9 = contexto histórico; hoje: geração + P/E cores + plataforma
+- Sufixos atuais: K, F, H, U, T, G, X
+- Identificação: HWiNFO/CPU-Z ou serigrafia + fabricante
+
+[📖 Material completo da aula](index.qmd){.slide-link}

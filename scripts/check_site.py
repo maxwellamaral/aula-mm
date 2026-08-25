@@ -13,12 +13,28 @@ import sys
 DEFAULT_CHECKS = {
     "index.html": ["Manutenção e Montagem", "Materiais"],
     "about.html": ["Maxwell Anderson", "IFPB"],
-    "docs/index.html": ["Aula 13"],
+    "docs/index.html": ["Aula 13", "Aula 14", "Aula 16", "Memória RAM", "Barramentos"],
     "docs/01-placa-mae/index.html": [
         "chipset", "Ponte norte", "HWiNFO",
         "Gerenciador de Dispositivos", "GA-945GCM-S2L",
     ],
     "docs/01-placa-mae/slides.html": ["reveal", "chalkboard"],
+    "docs/02-processadores/index.html": [
+        "ULA", "mesa epitaxial", "Core i7", "LGA 775", "thread director",
+    ],
+    "docs/02-processadores/slides.html": ["slideNumber", "chalkboard"],
+    "docs/03-discos-secundarios/index.html": [
+        "RAMAC", "Winchester", "512 bytes", "MiB", "NVMe", "SMART",
+    ],
+    "docs/03-discos-secundarios/slides.html": ["slideNumber", "chalkboard"],
+    "docs/04-memoria-ram/index.html": [
+        "flip-flop", "refresh", "DDR5", "PC3-12800", "Dual Channel", "swap",
+    ],
+    "docs/04-memoria-ram/slides.html": ["slideNumber", "chalkboard"],
+    "docs/05-barramentos/index.html": [
+        "ISA", "AGP", "PCIe", "IRQ", "Plug and Play", "SATA",
+    ],
+    "docs/05-barramentos/slides.html": ["slideNumber", "chalkboard"],
 }
 
 IMG_RE = re.compile(r'(?:src|href)="([^"]+\.(?:png|jpe?g|gif|svg))"', re.I)
