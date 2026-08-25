@@ -2,7 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://maxwellamaral.github.io/aula-mm/docs/index.html</loc>
-    <lastmod>2026-08-25T12:57:01.058Z</lastmod>
+    <lastmod>2026-08-25T15:20:31.743Z</lastmod>
+  </url>
+  <url>
+    <loc>https://maxwellamaral.github.io/aula-mm/docs/05-barramentos/index.html</loc>
+    <lastmod>2026-08-25T13:04:16.059Z</lastmod>
+  </url>
+  <url>
+    <loc>https://maxwellamaral.github.io/aula-mm/docs/04-memoria-ram/index.html</loc>
+    <lastmod>2026-08-25T13:02:54.045Z</lastmod>
+  </url>
+  <url>
+    <loc>https://maxwellamaral.github.io/aula-mm/docs/03-discos-secundarios/index.html</loc>
+    <lastmod>2026-08-25T13:01:44.270Z</lastmod>
+  </url>
+  <url>
+    <loc>https://maxwellamaral.github.io/aula-mm/docs/02-processadores/index.html</loc>
+    <lastmod>2026-08-25T13:01:44.267Z</lastmod>
   </url>
   <url>
     <loc>https://maxwellamaral.github.io/aula-mm/docs/01-placa-mae/index.html</loc>
@@ -19,5 +35,21 @@
   <url>
     <loc>https://maxwellamaral.github.io/aula-mm/docs/01-placa-mae/slides.html</loc>
     <lastmod>2026-08-25T12:57:01.057Z</lastmod>
+  </url>
+  <url>
+    <loc>https://maxwellamaral.github.io/aula-mm/docs/02-processadores/slides.html</loc>
+    <lastmod>2026-08-25T13:06:58.692Z</lastmod>
+  </url>
+  <url>
+    <loc>https://maxwellamaral.github.io/aula-mm/docs/03-discos-secundarios/slides.html</loc>
+    <lastmod>2026-08-25T13:06:58.689Z</lastmod>
+  </url>
+  <url>
+    <loc>https://maxwellamaral.github.io/aula-mm/docs/04-memoria-ram/slides.html</loc>
+    <lastmod>2026-08-25T13:08:22.354Z</lastmod>
+  </url>
+  <url>
+    <loc>https://maxwellamaral.github.io/aula-mm/docs/05-barramentos/slides.html</loc>
+    <lastmod>2026-08-25T13:08:22.353Z</lastmod>
   </url>
 </urlset>

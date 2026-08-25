@@ -4,7 +4,210 @@
     "href": "docs/index.html",
     "title": "Aulas & Materiais",
     "section": "",
-    "text": "Material didático permanente da disciplina, organizado por unidade.\n\n\n\n\n\n\n   \n    \n    \n      Ordenar por\n      Padrão\n      \n        Data - Mais antigo\n      \n      \n        Data - O mais novo\n      \n      \n        Título\n      \n      \n        Autor\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nData\n\n\n\nTítulo\n\n\n\nAutor\n\n\n\n\n\n\n\n\n25 de ago. de 2026\n\n\nAula 13 — Placa-mãe\n\n\n \n\n\n\n\n\n\nSem itens correspondentes"
+    "text": "Material didático permanente da disciplina, organizado por unidade.\n\n\n\n\n\n\n   \n    \n    \n      Ordenar por\n      Padrão\n      \n        Data - Mais antigo\n      \n      \n        Data - O mais novo\n      \n      \n        Título\n      \n      \n        Autor\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nData\n\n\n\nTítulo\n\n\n\nAutor\n\n\n\n\n\n\n\n\n25 de ago. de 2026\n\n\nAula 13 — Placa-mãe\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nAula 14–15 — Processadores\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nAula 16 — Armazenamento secundário\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nMemória RAM\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nBarramentos\n\n\n \n\n\n\n\n\n\nSem itens correspondentes"
+  },
+  {
+    "objectID": "docs/05-barramentos/index.html",
+    "href": "docs/05-barramentos/index.html",
+    "title": "Barramentos",
+    "section": "",
+    "text": "Material da aula\n\n\n\n\n🖥️ Visualizar apresentação de slides"
+  },
+  {
+    "objectID": "docs/05-barramentos/index.html#o-que-é-um-barramento",
+    "href": "docs/05-barramentos/index.html#o-que-é-um-barramento",
+    "title": "Barramentos",
+    "section": "O que é um barramento",
+    "text": "O que é um barramento\nUm barramento (bus) é uma via de comunicação. O principal é o barramento local, que conecta o processador aos circuitos principais da placa-mãe: memória RAM e chipset (onde residem o controlador de memória, o controle de cache etc.).\nO barramento local é o mais rápido e não é padronizado — por isso cada família de processador exige placas-mãe compatíveis."
+  },
+  {
+    "objectID": "docs/05-barramentos/index.html#a-evolução-dos-barramentos",
+    "href": "docs/05-barramentos/index.html#a-evolução-dos-barramentos",
+    "title": "Barramentos",
+    "section": "A evolução dos barramentos",
+    "text": "A evolução dos barramentos\nA tabela do material original conta a história da largura de banda:\n\n\n\nNorma\nLargura (bits)\nVelocidade\nBanda\n\n\n\n\nISA 8-bit\n8\n8,3 MHz\n7,9 MB/s\n\n\nISA 16-bit\n16\n8,3 MHz\n15,9 MB/s\n\n\nEISA\n32\n8,3 MHz\n31,8 MB/s\n\n\nVLB\n32\n33 MHz\n127,2 MB/s\n\n\nPCI 32-bit\n32\n33 MHz\n127,2 MB/s\n\n\nPCI 64-bit 2.1\n64\n66 MHz\n508,6 MB/s\n\n\nAGP ×1 / ×2 / ×4 / ×8\n32\n66 MHz ×modo\n254→2.112 MB/s\n\n\nPCIe 3.0\n64\n—\n2.500 MB/s\n\n\n\nE as vias de armazenamento e periféricos:\n\n\n\nNorma\nLargura\nBanda\n\n\n\n\nATA33 / ATA100 / ATA133\n16 bits\n33 / 100 / 133 MB/s\n\n\nSATA / SATA II / SATA III\nserial\n180 / 380 / 750 MB/s\n\n\nUSB 2.0 / 3.0 / 3.1 / 3.2\nserial\n60 / 625 / 1.250 / 2.500 MB/s\n\n\nFirewire / Firewire 2\nserial\n100 / 200 MB/s\n\n\nSCSI (Ultra → Ultra 640)\n8–16 bits\n20 → 640 MB/s\n\n\n\n\n\n\n\n\n\nContextualização\n\n\n\nISA, VLB, AGP, AMR e SCSI são legado — você ainda os verá em máquinas antigas e em provas de certificação, mas o padrão atual de expansão é o PCI Express. No USB, as nomenclaturas evoluíram: USB 3.0 = USB 3.2 Gen 1 (5 Gbps), USB 3.1 = Gen 2 (10 Gbps), USB 3.2 = Gen 2×2 (20 Gbps), e o conector Type-C é físico, não uma velocidade."
+  },
+  {
+    "objectID": "docs/05-barramentos/index.html#do-slot-ao-barramento-a-leitura-física",
+    "href": "docs/05-barramentos/index.html#do-slot-ao-barramento-a-leitura-física",
+    "title": "Barramentos",
+    "section": "Do slot ao barramento: a leitura física",
+    "text": "Do slot ao barramento: a leitura física\nCada geração de barramento deixou um “fóssil” na placa-mãe — slots com tamanhos e chaves diferentes (ISA longo e preto, PCI curto e branco, AGP marrom com trava, PCIe com tamanhos x1/x4/x8/x16). Saber identificar cada um é parte do olhar do técnico sobre qualquer placa, antiga ou nova."
+  },
+  {
+    "objectID": "docs/05-barramentos/index.html#recursos-de-hardware-como-o-processador-conversa-com-os-periféricos",
+    "href": "docs/05-barramentos/index.html#recursos-de-hardware-como-o-processador-conversa-com-os-periféricos",
+    "title": "Barramentos",
+    "section": "Recursos de hardware: como o processador conversa com os periféricos",
+    "text": "Recursos de hardware: como o processador conversa com os periféricos\n\nIntervalos de E/S (portas de entrada/saída): endereços usados na comunicação do processador com o hardware — o processador usa esse endereço quando quer conversar com um periférico;\nIRQ (pedidos de interrupção): o mecanismo pelo qual o periférico chama a atenção do processador — “Processador, olha pra mim! Pare o que está fazendo!”;\nPlug and Play: a evolução que automatizou a atribuição desses recursos, eliminando o conflito manual de IRQ/E/S das eras ISA."
+  },
+  {
+    "objectID": "docs/05-barramentos/index.html#barramentos-na-especificação-da-placa-mãe",
+    "href": "docs/05-barramentos/index.html#barramentos-na-especificação-da-placa-mãe",
+    "title": "Barramentos",
+    "section": "Barramentos na especificação da placa-mãe",
+    "text": "Barramentos na especificação da placa-mãe\nVoltando à ROG Crosshair VIII Formula (aula de placa-mãe), agora lendo-a como um mapa de barramentos:\n\nSlots: 2 × PCIe 4.0 x16 (ou dual x8) + 2 × PCIe 3.0 x16 + 1 × PCIe 4.0 x1 (via chipset) — quantidade e largura definem quantas placas (vídeo, som, rede) e a que velocidade;\nArmazenamento: 2 × M.2 (PCIe 4.0 x4 e modo SATA) + 8 × SATA 6Gb/s com RAID 0/1/10 — “tipos de HDs suportados; define a velocidade de transmissão”;\nUSB: mistura de USB 3.2 Gen 2 (10 Gbps, inclui Type-C), Gen 1 (5 Gbps) e USB 2.0, no painel traseiro e em conectores internos;\nPainel interno: conectores de fan, RGB/addressable, EATX 24 pinos, ATX 12V, áudio frontal (AAFP), botões de power/reset e recursos de overclock avançado (Safe Boot, ReTry, LN2 mode) — todos “barramentos” ou vias auxiliares de sinal."
+  },
+  {
+    "objectID": "docs/05-barramentos/index.html#identificação-prática",
+    "href": "docs/05-barramentos/index.html#identificação-prática",
+    "title": "Barramentos",
+    "section": "Identificação prática",
+    "text": "Identificação prática\nCom o sistema funcionando, HWiNFO e CPU-Z listam a árvore PCI: quais slots estão ocupados, em que geração/largura cada dispositivo negocia o link — útil, por exemplo, para descobrir por que uma GPU roda a x8 em vez de x16."
+  },
+  {
+    "objectID": "docs/05-barramentos/index.html#resumo-do-módulo",
+    "href": "docs/05-barramentos/index.html#resumo-do-módulo",
+    "title": "Barramentos",
+    "section": "Resumo do módulo",
+    "text": "Resumo do módulo\n\nBarramento = via de comunicação; o barramento local liga CPU ↔︎ RAM ↔︎ chipset e não é padronizado;\nEvolução: ISA → EISA → VLB → PCI → AGP → PCIe; ATA → SATA; USB 2.0 → 3.x;\nE/S e IRQ são os recursos que permitem CPU ↔︎ periférico; Plug and Play automatizou isso;\nA especificação da placa-mãe é um mapa de barramentos: slots, M.2, SATA, USB;\nFerramentas como HWiNFO/CPU-Z revelam a negociação real dos links."
+  },
+  {
+    "objectID": "docs/04-memoria-ram/index.html",
+    "href": "docs/04-memoria-ram/index.html",
+    "title": "Memória RAM",
+    "section": "",
+    "text": "Material da aula\n\n\n\n\n🖥️ Visualizar apresentação de slides"
+  },
+  {
+    "objectID": "docs/04-memoria-ram/index.html#para-que-serve-a-memória-ram",
+    "href": "docs/04-memoria-ram/index.html#para-que-serve-a-memória-ram",
+    "title": "Memória RAM",
+    "section": "Para que serve a memória RAM",
+    "text": "Para que serve a memória RAM\nÉ na memória RAM que o sistema operacional é carregado. Programas, documentos e jogos precisam estar na RAM para serem processados. RAM significa Random Access Memory (memória de acesso aleatório) — o processador busca nela, constantemente, as instruções a processar.\nVocê percebe esse movimento no carregamento de arquivos saindo da memória secundária (HD, SSD, pendrive) para a memória. As células são construídas com capacitores ou flip-flops."
+  },
+  {
+    "objectID": "docs/04-memoria-ram/index.html#gerações-ddr",
+    "href": "docs/04-memoria-ram/index.html#gerações-ddr",
+    "title": "Memória RAM",
+    "section": "Gerações DDR",
+    "text": "Gerações DDR\nO material original registra: “atualmente, estamos no DDR4, que atinge de 2.133 a 3.000 MT/s (milhões de transferências por segundo); computadores mais antigos rodam DDR3, de 1.066 a 1.866 MT/s”.\n\n\n\n\n\n\nContextualização (estado atual)\n\n\n\nO texto acima descreve o cenário de quando o deck foi escrito. Hoje o padrão de mercado é o DDR5, presente na maioria das plataformas novas, com o DDR4 ainda comum em sistemas existentes:\n\n\n\n\n\n\n\n\nGeração\nFaixa típica\nObservações\n\n\n\n\nDDR3\n1.066–1.866 MT/s\nAinda encontrado em máquinas antigas\n\n\nDDR4\n1.600–3.200 MT/s (até ~5.000 OC)\nAmpla base instalada\n\n\nDDR5\n4.800–8.000+ MT/s\nPlataformas atuais; dois canais por módulo; PMIC integrado\n\n\n\nE a regra do material continua valendo: a velocidade real é o mínimo entre memória, processador e placa-mãe. Se o sistema suporta apenas 2.000 MT/s, módulos mais rápidos rodarão abaixo do potencial (a menos que perfis XMP/EXPO sejam habilitados no setup).\n\n\n\nDuas notações para a mesma velocidade\nO DDR de 1.600 MT/s pode aparecer representado em MB/s, e o rótulo PC3-12800 em milhões de bits por segundo: multiplicando 1.600 × 8 obtém-se 12.800 — são duas maneiras de expressar a mesma coisa (8 bytes por transferência de 64 bits)."
+  },
+  {
+    "objectID": "docs/04-memoria-ram/index.html#tipos-de-memória",
+    "href": "docs/04-memoria-ram/index.html#tipos-de-memória",
+    "title": "Memória RAM",
+    "section": "Tipos de memória",
+    "text": "Tipos de memória\n\n\n\n\n\n\n\n\n\nDRAM (dinâmica)\nSRAM (estática)\n\n\n\n\nCélula\nCapacitor\nFlip-flop\n\n\nCusto\nBarata\nCara\n\n\nIntegração\nAlta capacidade em pouco espaço\nPouca capacidade em muito espaço\n\n\nConsumo\nBaixo\nAlto\n\n\nVelocidade\nMenor — precisa de refresh\nRápida — sem refresh\n\n\nUso\nMemória principal (módulos DIMM)\nCaches L1/L2/L3\n\n\n\nO refresh é a recarga periódica dos capacitores para que o dado não se perca — é o preço da densidade da DRAM."
+  },
+  {
+    "objectID": "docs/04-memoria-ram/index.html#memória-virtual",
+    "href": "docs/04-memoria-ram/index.html#memória-virtual",
+    "title": "Memória RAM",
+    "section": "Memória virtual",
+    "text": "Memória virtual\nSe a RAM “acabar” (memória cheia), o sistema transfere conteúdo menos usado para um arquivo no disco — o swap file ou arquivo de paginação. O processo é chamado de memória virtual. É por isso que pouca RAM + disco lento = travadas: o sistema passa a “usar o disco como memória”."
+  },
+  {
+    "objectID": "docs/04-memoria-ram/index.html#onde-são-instaladas",
+    "href": "docs/04-memoria-ram/index.html#onde-são-instaladas",
+    "title": "Memória RAM",
+    "section": "Onde são instaladas",
+    "text": "Onde são instaladas\nOs módulos (DIMM em desktops, SO-DIMM em notebooks) encaixam nos slots de memória da placa-mãe, próximos ao processador. As especificações da placa (plataforma X570 do exemplo da aula de placa-mãe) definem: tipo (DDR4), quantidade máxima (4 × DIMM, 128 GB), frequências suportadas e arquitetura de canais (Dual Channel)."
+  },
+  {
+    "objectID": "docs/04-memoria-ram/index.html#identificação-e-troca",
+    "href": "docs/04-memoria-ram/index.html#identificação-e-troca",
+    "title": "Memória RAM",
+    "section": "Identificação e troca",
+    "text": "Identificação e troca\nCom software: HWiNFO e CPU-Z mostram tipo, frequência, temporizações e a ocupação dos slots.\nSem software: rótulo/etiqueta nos próprios módulos e no manual da placa-mãe; a página do fabricante informa o suporte (no exemplo da GA-945GCM-S2L, DDR2 — mostrando a evolução das gerações).\nA troca de módulo é uma das manutenções mais simples: desligue, desconecte da energia, libere as travas do slot, alinhe a chave do módulo, pressione até ouvir o clique das travas. Atenção à eletricidade estática (ESD)."
+  },
+  {
+    "objectID": "docs/04-memoria-ram/index.html#resumo-do-módulo",
+    "href": "docs/04-memoria-ram/index.html#resumo-do-módulo",
+    "title": "Memória RAM",
+    "section": "Resumo do módulo",
+    "text": "Resumo do módulo\n\nRAM = área de trabalho do sistema; SO e programas precisam dela;\nDRAM (capacitores, refresh, densa) para memória principal; SRAM (flip-flops, rápida) para caches;\nGerações: DDR3 → DDR4 → DDR5; a velocidade efetiva é limitada pelo elo mais fraco;\nMT/s × 8 = notação PC (PC3-12800 ↔︎ 1.600 MT/s);\nMemória virtual usa o disco quando a RAM satura;\nDual channel dobra a banda disponível; identificação com HWiNFO/CPU-Z ou rótulos."
+  },
+  {
+    "objectID": "docs/03-discos-secundarios/index.html",
+    "href": "docs/03-discos-secundarios/index.html",
+    "title": "Aula 16 — Armazenamento secundário",
+    "section": "",
+    "text": "Material da aula\n\n\n\n\n🖥️ Visualizar apresentação de slides"
+  },
+  {
+    "objectID": "docs/03-discos-secundarios/index.html#histórico",
+    "href": "docs/03-discos-secundarios/index.html#histórico",
+    "title": "Aula 16 — Armazenamento secundário",
+    "section": "Histórico",
+    "text": "Histórico\nO primeiro disco rígido foi construído pela IBM e lançado em 16/09/1957: o 305 RAMAC (Random Access Method of Accounting and Control). Eram 50 discos magnéticos com 50.000 setores, cada um suportando 100 caracteres — 5 MB de capacidade em um conjunto de 1,5 m de comprimento, 1,7 m de largura e 73 cm de altura.\nEm 1973, a IBM lançou o modelo 3340 Winchester (dois pratos de 30 MB, tempo de acesso de 30 ms) — origem do termo “30/30 Winchester”, usado antigamente para designar HDDs de qualquer espécie. No início dos anos 1980, discos de 10 MB custavam quase US$ 2.000.\nFonte: Wikipédia — Unidade de disco rígido."
+  },
+  {
+    "objectID": "docs/03-discos-secundarios/index.html#tipos-de-armazenamento-secundário",
+    "href": "docs/03-discos-secundarios/index.html#tipos-de-armazenamento-secundário",
+    "title": "Aula 16 — Armazenamento secundário",
+    "section": "Tipos de armazenamento secundário",
+    "text": "Tipos de armazenamento secundário\n\nDisco rígido — HDD (Hard Disk Drive), antigamente “Winchester”;\nSSD (Solid State Drive);\nPen-drive;\nCartão de memória (memory card)."
+  },
+  {
+    "objectID": "docs/03-discos-secundarios/index.html#disco-rígido-hdd",
+    "href": "docs/03-discos-secundarios/index.html#disco-rígido-hdd",
+    "title": "Aula 16 — Armazenamento secundário",
+    "section": "Disco rígido (HDD)",
+    "text": "Disco rígido (HDD)\nÉ a memória de massa do sistema: guarda grandes quantidades de dados de forma não volátil. Na manutenção de computadores é preciso aprender: montagem, manutenção e recuperação de dados.\n\nFuncionamento interno\n\nVelocidades de rotação típicas: 5.400 RPM e 7.200 RPM;\nO disco é lacrado — não devemos abri-lo. Como resumiu Gabriel Torres (2001): com uma velocidade tão alta, uma simples partícula de poeira equivaleria a uma grande explosão se em contato com a superfície magnética;\nAs cabeças de leitura/gravação “voam” sobre uma camada de ar; o contato marcava o disco e causava perda de dados;\nAo desligar, as cabeças vão para a posição de estacionamento (parking), longe dos setores críticos (MBR, setor de boot).\n\n\n\nGeometria do HDD\n\nSetor: menor divisão física, quase sempre 512 bytes (2.048 em CD-ROMs);\nCluster: menor parte reconhecida pelo sistema operacional, formada por um ou mais setores; um arquivo maior que o cluster é distribuído em vários, e um cluster não pode pertencer a mais de um arquivo;\nTrilha: conjunto de setores; cilindro: conjunto de trilhas “iguais” (o cilindro 0 contém todas as trilhas 0);\nSetor de boot / MBR: no primeiro setor está o Master Boot Record — informações da tabela de partição e do carregamento do sistema. É lido pelo BIOS no bootstrap; o restante da trilha 0 fica vazio como área de proteção (onde alguns vírus de boot se alojavam).\n\n\n\nCapacidade: por que “546 MB” não são 546 MiB?\nExemplo do material original — HD Maxtor 7546 AV, manual: 1.060 cilindros × 16 cabeças × 63 setores × 512 B = 547.061.760 B. Dividindo por 1.024 duas vezes: 521,71 MiB.\nPor isso as medidas em frações de 1.024 são chamadas de medidas binárias (B, KiB, MiB, GiB) — e explicam a diferença entre o que a embalagem promete (decimais) e o que o sistema operacional mostra (binárias)."
+  },
+  {
+    "objectID": "docs/03-discos-secundarios/index.html#ssd-solid-state-drive",
+    "href": "docs/03-discos-secundarios/index.html#ssd-solid-state-drive",
+    "title": "Aula 16 — Armazenamento secundário",
+    "section": "SSD (Solid State Drive)",
+    "text": "SSD (Solid State Drive)\nUsa memória flash (tecnologia de pendrives e cartões).\nVantagens (do material original, com preços de 2023):\n\nTempo de acesso muito menor que meios magnéticos/ópticos;\nSem partes móveis: silencioso e resistente a choques — crítico em portáteis;\nMais leve e com consumo reduzido;\nOpera em temperaturas maiores (cerca de 70 °C);\nLargura de banda superior — leituras de até 5.500 MB/s;\nPreço compatível em capacidades menores (SSD 1 TB ≈ R$ 260 / HDD 1 TB ≈ R$ 280).\n\nDesvantagens: vida útil menor que HDDs; mais lentos que DRAM; caros em capacidades grandes (SSD 4 TB ≈ R$ 1.600 / HDD 4 TB ≈ R$ 420).\n\nFormatos e interfaces\n\n\n\n\n\n\n\nFormato\nCaracterística\n\n\n\n\n2,5”\nForma similar ao HDD, conexão por cabos SATA\n\n\nM.2\nTornou-se o padrão; vários comprimentos (2242/2260/2280…)\n\n\nmSATA\nVersão mini do SSD SATA para espaços reduzidos\n\n\nU.2\nAparência de drive 2,5” mais grosso; dados via PCIe\n\n\n\n\n\n\nInterface\nCaracterística\n\n\n\n\nSATA\nEconômica e comum; bom desempenho para uso geral\n\n\nNVMe (via PCIe)\nDe 3 a 10× mais rápida que o SSD SATA"
+  },
+  {
+    "objectID": "docs/03-discos-secundarios/index.html#manutenção-preventiva-de-discos",
+    "href": "docs/03-discos-secundarios/index.html#manutenção-preventiva-de-discos",
+    "title": "Aula 16 — Armazenamento secundário",
+    "section": "Manutenção preventiva de discos",
+    "text": "Manutenção preventiva de discos\n\nDesfragmentação (HDDs): reorganiza fragmentos de arquivos; no Windows, o utilitário padrão cuida disso — em SSDs não se desfragmenta (o SO executa otimizações próprias, como o comando TRIM);\nVerificação de erros (chkdsk no Windows);\nAnálise de estado/SMART: ferramentas como SmartHDD e HDDScan avaliam a condição de cada disco e alertam para pré-emergência, degradação, garantia expirando ou temperatura acima do recomendado.\n\n\n\n\n\n\n\nEm breve (conforme o deck original)\n\n\n\nO deck original marca o tópico Formatação como “em breve” — ele será tratado na aula de particionamento, sistemas de arquivos e formatação (Aula 19 do plano)."
+  },
+  {
+    "objectID": "docs/03-discos-secundarios/index.html#resumo-da-aula",
+    "href": "docs/03-discos-secundarios/index.html#resumo-da-aula",
+    "title": "Aula 16 — Armazenamento secundário",
+    "section": "Resumo da aula",
+    "text": "Resumo da aula\n\nHDD: memória de massa não volátil; lacrado; cabeças voando sobre o disco; parking ao desligar;\nGeometria: setor (512 B) → cluster → trilha → cilindro; MBR no primeiro setor;\nMedidas binárias (KiB/MiB/GiB) explicam a diferença de capacidade anunciada × reportada;\nSSD: flash, sem partes móveis; formatos 2,5”/M.2/mSATA/U.2; interfaces SATA × NVMe;\nManutenção preventiva: desfragmentação (só HDD), verificação de erros e análise SMART."
+  },
+  {
+    "objectID": "docs/02-processadores/index.html",
+    "href": "docs/02-processadores/index.html",
+    "title": "Aula 14–15 — Processadores",
+    "section": "",
+    "text": "Material da aula\n\n\n\n\n🖥️ Visualizar apresentação de slides"
+  },
+  {
+    "objectID": "docs/02-processadores/index.html#o-que-é-um-processador",
+    "href": "docs/02-processadores/index.html#o-que-é-um-processador",
+    "title": "Aula 14–15 — Processadores",
+    "section": "O que é um processador",
+    "text": "O que é um processador\nO processador é um chip de silício, pouco maior que uma unha de bebê, ligado aos pontos de contato por fios de ouro. É um circuito integrado que realiza as funções de cálculo e tomada de decisão de um computador: aceita dados digitais como entrada, processa-os de acordo com as instruções armazenadas em sua memória e fornece resultados como saída.\nMicroprocessadores operam com números e símbolos representados no sistema binário.\n\nFabricação\nO microprocessador é formado por uma camada chamada mesa epitaxial de silício, trabalhada de modo a formar um cristal de extrema pureza, laminado até espessura mínima, mascarado por processo fotográfico e dopado pela exposição a altas temperaturas em fornos com misturas gasosas de impurezas. O processo se repete tantas vezes quanto necessário para formar a microarquitetura do componente.\n\n\nComponentes internos\n\nULA — Unidade Lógica e Aritmética: cálculos e comparações;\nUnidade de controle — orquestra a execução das instruções;\nRegistradores — memória interna de altíssima velocidade;\nUnidade de gerenciamento de memória (MMU);\nUnidade de ponto flutuante (FPU) — números com casas decimais."
+  },
+  {
+    "objectID": "docs/02-processadores/index.html#evolução-de-1974-aos-dias-atuais",
+    "href": "docs/02-processadores/index.html#evolução-de-1974-aos-dias-atuais",
+    "title": "Aula 14–15 — Processadores",
+    "section": "Evolução: de 1974 aos dias atuais",
+    "text": "Evolução: de 1974 aos dias atuais\nA evolução dos processadores Intel ilustra a Lei de Moore na prática:\n\n\n\nNome\nAno\nTransistores\nClock\nDados\n\n\n\n\n8080\n1974\n6.000\n2 MHz\n8 bits\n\n\n8088\n1979\n29.000\n5 MHz\n16/8 bits\n\n\n80286\n1982\n134.000\n6 MHz\n16 bits\n\n\n80386\n1985\n275.000\n16 MHz\n32 bits\n\n\n80486\n1989\n1,2 mi\n25 MHz\n32 bits\n\n\nPentium\n1993\n3,1 mi\n60 MHz\n32/64 bits\n\n\nPentium II\n1997\n7,5 mi\n233 MHz\n32/64 bits\n\n\nPentium III\n1999\n9,5 mi\n450 MHz\n32/64 bits\n\n\nPentium 4\n2000\n42 mi\n1,5 GHz\n32/64 bits\n\n\nCore 2 Duo\n2007\n820 mi\n3 GHz\n64 bits\n\n\nCore i7\n2008\n731 mi\n2,66–3,2 GHz\n64 bits\n\n\n\nFontes: The Intel Microprocessor Quick Reference Guide; TechTudo.\n\n\n\n\n\n\nObserve a trajetória — e o ponto de virada\n\n\n\nDe 6.000 para centenas de milhões de transistores em pouco mais de três décadas. Note também que, a partir de meados dos anos 2000, o ganho passou a vir menos de saltos gigantes de clock (limitados pelo consumo térmico) e mais de múltiplos núcleos, caches maiores e eficiência por watt."
+  },
+  {
+    "objectID": "docs/02-processadores/index.html#famílias-intel-visão-do-material-original",
+    "href": "docs/02-processadores/index.html#famílias-intel-visão-do-material-original",
+    "title": "Aula 14–15 — Processadores",
+    "section": "Famílias Intel (visão do material original)",
+    "text": "Famílias Intel (visão do material original)\nO material original da disciplina descreve as famílias i3/i5/i7/i9 assim:\n\n\n\n\n\n\n\nFamília\nFoco no material original\n\n\n\n\ni3\nTarefas do dia a dia, melhor custo-benefício; hyperthreading\n\n\ni5\nAlto desempenho para jogos e edição; TurboBoost\n\n\ni7\nMáximo desempenho da família Core; mais cache L3\n\n\ni9\nWorkstations, engenharia, edição 4K, entusiastas\n\n\n\n\n\n\n\n\n\nContextualização (estado atual)\n\n\n\nEssas descrições refletem gerações específicas e não devem ser tomadas como regras gerais de hoje. Nas gerações recentes a Intel reorganizou as linhas: os sufixos mudaram de significado, os Core Ultra ( série 1/2/…) convivem com Core i3–i9, e a hierarquia de núcleos passou a combinar P-cores (desempenho) e E-cores (eficiência) com thread director. Ao avaliar um processador hoje, olhe geração, núcleos P/E, TDP, cache e plataforma — não apenas a “família”.\n\n\n\nSufixos de identificação (material original)\nK unlocked (overclock) · G vídeo integrada · U ultra baixo consumo · T otimizado em energia · H gráficos de alto desempenho · Y extremamente baixo consumo · Q quad-core · M mobile · C/R variantes com vídeo integrada · S otimizado para performance · X Extreme Edition.\n\n\n\n\n\n\nContextualização\n\n\n\nAlguns sufixos acima pertencem a gerações passadas (M, C, R, Y já não são usados). Os que você ainda encontrará em campo: K (desbloqueado), F (sem vídeo integrada), H/HX (notebooks de desempenho), U/P (notebooks eficientes), T (desktops de baixo consumo), G (APUs AMD com gráficos fortes) e X/XE (entusiasta AMD)."
+  },
+  {
+    "objectID": "docs/02-processadores/index.html#identificação-de-especificações",
+    "href": "docs/02-processadores/index.html#identificação-de-especificações",
+    "title": "Aula 14–15 — Processadores",
+    "section": "Identificação de especificações",
+    "text": "Identificação de especificações\nA metodologia é a mesma estudada na aula de placa-mãe, agora aplicada ao processador:\nCom software (sistema funcionando): HWiNFO e CPU-Z revelam modelo, frequência atual, núcleos/threads, caches e socket.\nSem software (sistema não inicia): identificação visual da serigrafia do processador (quando acessível) ou da placa-mãe — e consulta à página do fabricante. No exemplo da GA-945GCM-S2L, a página de especificações informa o suporte a Intel Core 2, Pentium D e Pentium 4 com soquete LGA 775 (Gigabyte GA-945GCM-S2L)."
+  },
+  {
+    "objectID": "docs/02-processadores/index.html#resumo-da-aula",
+    "href": "docs/02-processadores/index.html#resumo-da-aula",
+    "title": "Aula 14–15 — Processadores",
+    "section": "Resumo da aula",
+    "text": "Resumo da aula\n\nO processador executa cálculo e decisão; opera em binário; é fabricado por dopagem de silício;\nComponentes: ULA, unidade de controle, registradores, MMU, FPU;\nA evolução Intel mostra a transição de clock para núcleos/eficiência;\nFamílias i3–i9 do material original precisam ser lidas como contexto histórico;\nSufixos modernos: K, F, H, U, T, G, X — significados atuais;\nIdentificação com software (HWiNFO/CPU-Z) ou pela serigrafia + página do fabricante."
   },
   {
     "objectID": "docs/01-placa-mae/index.html",
@@ -229,5 +432,376 @@
     "title": "Aula 13 — Placa-mãe",
     "section": "Resumo",
     "text": "Resumo\n\nPlaca-mãe = base de interligação; influencia todo o sistema\nChipset define processadores, memória, barramentos e portas\nNorte/Sul é histórico; hoje CPU + PCH\nLer especificações é habilidade essencial do técnico\nIdentificação com software (HWiNFO/CPU-Z) ou sem (serigrafia)\nDriver é o tradutor; dois caminhos de instalação\n\n📖 Material completo da aula"
+  },
+  {
+    "objectID": "docs/02-processadores/slides.html#aula-1415-processadores",
+    "href": "docs/02-processadores/slides.html#aula-1415-processadores",
+    "title": "Aula 14–15 — Processadores",
+    "section": "Aula 14–15 — Processadores",
+    "text": "Aula 14–15 — Processadores\nManutenção e Montagem de Computadores\n📖 Acessar o conteúdo escrito da aula"
+  },
+  {
+    "objectID": "docs/02-processadores/slides.html#o-que-faz-o-cérebro-do-computador",
+    "href": "docs/02-processadores/slides.html#o-que-faz-o-cérebro-do-computador",
+    "title": "Aula 14–15 — Processadores",
+    "section": "O que faz o “cérebro” do computador?",
+    "text": "O que faz o “cérebro” do computador?\n\nFundamentos\n\nUm chip de silício menor que seu polegar…\nQuais funções ele realiza dentro do sistema?"
+  },
+  {
+    "objectID": "docs/02-processadores/slides.html#processador-definição",
+    "href": "docs/02-processadores/slides.html#processador-definição",
+    "title": "Aula 14–15 — Processadores",
+    "section": "Processador: definição",
+    "text": "Processador: definição\n\nFundamentos\n\n\nChip de silício ligado por fios de ouro;\nCircuito integrado de cálculo e tomada de decisão;\nAceita dados digitais, processa conforme instruções, devolve resultados;\nOpera no sistema binário."
+  },
+  {
+    "objectID": "docs/02-processadores/slides.html#como-se-fabrica-um-processador",
+    "href": "docs/02-processadores/slides.html#como-se-fabrica-um-processador",
+    "title": "Aula 14–15 — Processadores",
+    "section": "Como se fabrica um processador?",
+    "text": "Como se fabrica um processador?\n\nFundamentos\n\nMesa epitaxial de silício → cristal de pureza extrema → laminação → máscara fotográfica → dopagem em fornos com gases impuros → repetição até formar a microarquitetura."
+  },
+  {
+    "objectID": "docs/02-processadores/slides.html#o-que-existe-dentro-do-processador",
+    "href": "docs/02-processadores/slides.html#o-que-existe-dentro-do-processador",
+    "title": "Aula 14–15 — Processadores",
+    "section": "O que existe dentro do processador?",
+    "text": "O que existe dentro do processador?\n\nComponentes\n\nCálculos, decisões, memória imediata, números quebrados…\nQuais blocos fazem cada papel?"
+  },
+  {
+    "objectID": "docs/02-processadores/slides.html#componentes-internos",
+    "href": "docs/02-processadores/slides.html#componentes-internos",
+    "title": "Aula 14–15 — Processadores",
+    "section": "Componentes internos",
+    "text": "Componentes internos\n\nComponentes\n\n\nULA — cálculo e lógica\nUnidade de controle — orquestra as instruções\nRegistradores — memória interna veloz\nMMU — gerenciamento de memória\nFPU — ponto flutuante (decimais)"
+  },
+  {
+    "objectID": "docs/02-processadores/slides.html#milhões-de-transistores",
+    "href": "docs/02-processadores/slides.html#milhões-de-transistores",
+    "title": "Aula 14–15 — Processadores",
+    "section": "6.000 → 731 milhões de transistores",
+    "text": "6.000 → 731 milhões de transistores\n\nEvolução\n\n\n\n\nAno\nChip\nTransistores\n\n\n\n\n1974\n8080\n6.000\n\n\n1993\nPentium\n3,1 mi\n\n\n2000\nPentium 4\n42 mi\n\n\n2007\nCore 2 Duo\n820 mi\n\n\n2008\nCore i7\n731 mi"
+  },
+  {
+    "objectID": "docs/02-processadores/slides.html#o-ponto-de-virada-da-evolução",
+    "href": "docs/02-processadores/slides.html#o-ponto-de-virada-da-evolução",
+    "title": "Aula 14–15 — Processadores",
+    "section": "O ponto de virada da evolução",
+    "text": "O ponto de virada da evolução\n\nEvolução\n\nAnos 2000: o clock para de crescer livremente (limite térmico).\nO ganho passa a vir de mais núcleos, caches maiores e eficiência por watt — não só de MHz."
+  },
+  {
+    "objectID": "docs/02-processadores/slides.html#i3-i5-i7-i9-o-que-dizia-o-material",
+    "href": "docs/02-processadores/slides.html#i3-i5-i7-i9-o-que-dizia-o-material",
+    "title": "Aula 14–15 — Processadores",
+    "section": "i3, i5, i7, i9: o que dizia o material?",
+    "text": "i3, i5, i7, i9: o que dizia o material?\n\nFamílias Intel\n\n\ni3 — dia a dia, custo-benefício, hyperthreading\ni5 — alto desempenho, TurboBoost\ni7 — topo da família Core, mais cache L3\ni9 — workstations, edição 4K, entusiastas"
+  },
+  {
+    "objectID": "docs/02-processadores/slides.html#essas-regras-ainda-valem-hoje",
+    "href": "docs/02-processadores/slides.html#essas-regras-ainda-valem-hoje",
+    "title": "Aula 14–15 — Processadores",
+    "section": "Essas regras ainda valem hoje?",
+    "text": "Essas regras ainda valem hoje?\n\nFamílias Intel\n\n“i7 é sempre melhor que i5”?\nO que mais você precisa olhar antes de responder?"
+  },
+  {
+    "objectID": "docs/02-processadores/slides.html#contextualização-o-mercado-atual",
+    "href": "docs/02-processadores/slides.html#contextualização-o-mercado-atual",
+    "title": "Aula 14–15 — Processadores",
+    "section": "Contextualização: o mercado atual",
+    "text": "Contextualização: o mercado atual\n\nFamílias Intel\n\n\nHierarquia i3–i9 reflete gerações específicas;\nHoje: linhas Core Ultra convivem com Core i;\nNúcleos P (desempenho) + E (eficiência) com thread director;\nAvalie: geração, núcleos P/E, TDP, cache, plataforma."
+  },
+  {
+    "objectID": "docs/02-processadores/slides.html#decifrando-o-rótulo-sufixos",
+    "href": "docs/02-processadores/slides.html#decifrando-o-rótulo-sufixos",
+    "title": "Aula 14–15 — Processadores",
+    "section": "Decifrando o rótulo: sufixos",
+    "text": "Decifrando o rótulo: sufixos\n\nFamílias Intel\n\nAinda em campo: K overclock · F sem vídeo integrada · H/HX notebook desempenho · U/P notebook eficiente · T baixo consumo · G gráficos fortes · X entusiasta\nLegado: M, C, R, Y (gerações passadas)"
+  },
+  {
+    "objectID": "docs/02-processadores/slides.html#e-quando-o-sistema-não-liga",
+    "href": "docs/02-processadores/slides.html#e-quando-o-sistema-não-liga",
+    "title": "Aula 14–15 — Processadores",
+    "section": "E quando o sistema não liga?",
+    "text": "E quando o sistema não liga?\n\nIdentificação\n\nComo descobrir qual processador a máquina aceita sem ligar o computador?"
+  },
+  {
+    "objectID": "docs/02-processadores/slides.html#identificação-com-e-sem-software",
+    "href": "docs/02-processadores/slides.html#identificação-com-e-sem-software",
+    "title": "Aula 14–15 — Processadores",
+    "section": "Identificação com e sem software",
+    "text": "Identificação com e sem software\n\nIdentificação\n\nCom software: HWiNFO / CPU-Z → modelo, clocks, núcleos, socket.\nSem software: serigrafia + página do fabricante → ex.: GA-945GCM-S2L suporta Core 2/Pentium D/P4, soquete LGA 775."
+  },
+  {
+    "objectID": "docs/02-processadores/slides.html#resumo",
+    "href": "docs/02-processadores/slides.html#resumo",
+    "title": "Aula 14–15 — Processadores",
+    "section": "Resumo",
+    "text": "Resumo\n\nProcessador = cálculo + decisão, em binário, fabricado por dopagem\nULA · controle · registradores · MMU · FPU\nEvolução: de clock para núcleos e eficiência\ni3–i9 = contexto histórico; hoje: geração + P/E cores + plataforma\nSufixos atuais: K, F, H, U, T, G, X\nIdentificação: HWiNFO/CPU-Z ou serigrafia + fabricante\n\n📖 Material completo da aula"
+  },
+  {
+    "objectID": "docs/03-discos-secundarios/slides.html#aula-16-armazenamento-secundário",
+    "href": "docs/03-discos-secundarios/slides.html#aula-16-armazenamento-secundário",
+    "title": "Aula 16 — Armazenamento secundário",
+    "section": "Aula 16 — Armazenamento secundário",
+    "text": "Aula 16 — Armazenamento secundário\nManutenção e Montagem de Computadores\n📖 Acessar o conteúdo escrito da aula"
+  },
+  {
+    "objectID": "docs/03-discos-secundarios/slides.html#mb-do-tamanho-de-um-armário",
+    "href": "docs/03-discos-secundarios/slides.html#mb-do-tamanho-de-um-armário",
+    "title": "Aula 16 — Armazenamento secundário",
+    "section": "5 MB do tamanho de um armário?",
+    "text": "5 MB do tamanho de um armário?\n\nHistórico\n\n1956: a IBM anuncia um “disco” com 5 MB.\nQuanto custava cada megabyte dele — e o que sobrou dessa era?"
+  },
+  {
+    "objectID": "docs/03-discos-secundarios/slides.html#do-ramac-ao-winchester",
+    "href": "docs/03-discos-secundarios/slides.html#do-ramac-ao-winchester",
+    "title": "Aula 16 — Armazenamento secundário",
+    "section": "Do RAMAC ao Winchester",
+    "text": "Do RAMAC ao Winchester\n\nHistórico\n\n\n1957 — IBM 305 RAMAC: 50 discos, 5 MB, 1,5 × 1,7 × 0,73 m\n1973 — IBM 3340 Winchester: 30+30 MB, 30 ms — origem do “30/30”\nAnos 1980: 10 MB custavam ~US$ 2.000"
+  },
+  {
+    "objectID": "docs/03-discos-secundarios/slides.html#o-que-guarda-seus-dados-quando-o-pc-desliga",
+    "href": "docs/03-discos-secundarios/slides.html#o-que-guarda-seus-dados-quando-o-pc-desliga",
+    "title": "Aula 16 — Armazenamento secundário",
+    "section": "O que guarda seus dados quando o PC desliga?",
+    "text": "O que guarda seus dados quando o PC desliga?\n\nTipos\n\nRAM perde tudo ao desligar. Quem assume o papel de guardar?"
+  },
+  {
+    "objectID": "docs/03-discos-secundarios/slides.html#tipos-de-armazenamento-secundário",
+    "href": "docs/03-discos-secundarios/slides.html#tipos-de-armazenamento-secundário",
+    "title": "Aula 16 — Armazenamento secundário",
+    "section": "Tipos de armazenamento secundário",
+    "text": "Tipos de armazenamento secundário\n\nTipos\n\n\nHDD — disco magnético (antigamente “Winchester”)\nSSD — estado sólido (flash)\nPen-drive e cartões de memória\n\nHDD = memória de massa: grandes quantidades, não volátil."
+  },
+  {
+    "objectID": "docs/03-discos-secundarios/slides.html#por-que-nunca-abrir-um-hd",
+    "href": "docs/03-discos-secundarios/slides.html#por-que-nunca-abrir-um-hd",
+    "title": "Aula 16 — Armazenamento secundário",
+    "section": "Por que nunca abrir um HD?",
+    "text": "Por que nunca abrir um HD?\n\nHDD\n\n7.200 rotações por minuto, cabeças a nanômetros da superfície…\nO que acontece com uma partícula de poeira lá dentro?"
+  },
+  {
+    "objectID": "docs/03-discos-secundarios/slides.html#hdd-funcionamento-interno",
+    "href": "docs/03-discos-secundarios/slides.html#hdd-funcionamento-interno",
+    "title": "Aula 16 — Armazenamento secundário",
+    "section": "HDD: funcionamento interno",
+    "text": "HDD: funcionamento interno\n\nHDD\n\n\nLacrado: “uma partícula de poeira equivaleria a uma grande explosão” (Torres, 2001)\nCabeças voam sobre uma camada de ar\nAo desligar: parking — longe de MBR e setor de boot"
+  },
+  {
+    "objectID": "docs/03-discos-secundarios/slides.html#setor-cluster-trilha-cilindro",
+    "href": "docs/03-discos-secundarios/slides.html#setor-cluster-trilha-cilindro",
+    "title": "Aula 16 — Armazenamento secundário",
+    "section": "Setor, cluster, trilha, cilindro",
+    "text": "Setor, cluster, trilha, cilindro\n\nGeometria\n\n\nSetor — menor divisão física: 512 B\nCluster — menor unidade do SO; um cluster, um arquivo\nTrilha — anel de setores; Cilindro — trilhas “iguais”\nMBR — primeiro setor: tabela de partição + bootstrap (lido pelo BIOS)"
+  },
+  {
+    "objectID": "docs/03-discos-secundarios/slides.html#por-que-o-hd-de-500-gb-mostra-menos",
+    "href": "docs/03-discos-secundarios/slides.html#por-que-o-hd-de-500-gb-mostra-menos",
+    "title": "Aula 16 — Armazenamento secundário",
+    "section": "Por que o HD de “500 GB” mostra menos?",
+    "text": "Por que o HD de “500 GB” mostra menos?\n\nCapacidade\n\n1.060 × 16 × 63 × 512 = 547.061.760 bytes = “546 MB”…\nEntão por que o sistema mostra 521,71 MiB?"
+  },
+  {
+    "objectID": "docs/03-discos-secundarios/slides.html#medidas-decimais-binárias",
+    "href": "docs/03-discos-secundarios/slides.html#medidas-decimais-binárias",
+    "title": "Aula 16 — Armazenamento secundário",
+    "section": "Medidas decimais × binárias",
+    "text": "Medidas decimais × binárias\n\nCapacidade\n\n\nFabricante: potências de 1.000 (GB decimais)\nSistema operacional: potências de 1.024 (GiB binários)\n\n547.061.760 B ÷ 1.024² = 521,71 MiB — daí a “capacidade perdida”."
+  },
+  {
+    "objectID": "docs/03-discos-secundarios/slides.html#ssd-o-que-muda",
+    "href": "docs/03-discos-secundarios/slides.html#ssd-o-que-muda",
+    "title": "Aula 16 — Armazenamento secundário",
+    "section": "SSD: o que muda?",
+    "text": "SSD: o que muda?\n\nSSD\n\nMemória flash, sem partes móveis: silencioso, resistente a choques, mais leve, menos energia, até 5.500 MB/s de leitura.\nDesvantagens: vida útil menor que HDD; custo alto em capacidades grandes."
+  },
+  {
+    "objectID": "docs/03-discos-secundarios/slides.html#formatos-e-interfaces-do-ssd",
+    "href": "docs/03-discos-secundarios/slides.html#formatos-e-interfaces-do-ssd",
+    "title": "Aula 16 — Armazenamento secundário",
+    "section": "Formatos e interfaces do SSD",
+    "text": "Formatos e interfaces do SSD\n\nSSD\n\nFormatos: 2,5” (SATA) · M.2 (padrão atual) · mSATA (legado) · U.2\nInterfaces: SATA — econômico · NVMe via PCIe — 3 a 10× mais rápido"
+  },
+  {
+    "objectID": "docs/03-discos-secundarios/slides.html#como-manter-um-disco-saudável",
+    "href": "docs/03-discos-secundarios/slides.html#como-manter-um-disco-saudável",
+    "title": "Aula 16 — Armazenamento secundário",
+    "section": "Como manter um disco saudável?",
+    "text": "Como manter um disco saudável?\n\nManutenção preventiva\n\n\nDesfragmentação — só HDD! (SSD recebe TRIM/otimização)\nVerificação de erros — chkdsk\nAnálise SMART — SmartHDD, HDDScan: pré-emergência, temperatura, degradação"
+  },
+  {
+    "objectID": "docs/03-discos-secundarios/slides.html#resumo",
+    "href": "docs/03-discos-secundarios/slides.html#resumo",
+    "title": "Aula 16 — Armazenamento secundário",
+    "section": "Resumo",
+    "text": "Resumo\n\nHDD: lacrado, cabeças voando, parking; setor→cluster→trilha→cilindro; MBR\nCapacidade: decimal × binária explica o “GB perdido”\nSSD: flash, formatos 2,5”/M.2, SATA × NVMe\nPreventiva: desfragmentar HDD, chkdsk, SMART\nFormatação fica para a Aula 19 (particionamento)\n\n📖 Material completo da aula"
+  },
+  {
+    "objectID": "docs/04-memoria-ram/slides.html#memória-ram",
+    "href": "docs/04-memoria-ram/slides.html#memória-ram",
+    "title": "Memória RAM",
+    "section": "Memória RAM",
+    "text": "Memória RAM\nMódulo de conhecimento — Manutenção e Montagem de Computadores\n📖 Acessar o conteúdo escrito do módulo"
+  },
+  {
+    "objectID": "docs/04-memoria-ram/slides.html#onde-o-sistema-vive-enquanto-liga",
+    "href": "docs/04-memoria-ram/slides.html#onde-o-sistema-vive-enquanto-liga",
+    "title": "Memória RAM",
+    "section": "Onde o sistema “vive” enquanto liga?",
+    "text": "Onde o sistema “vive” enquanto liga?\n\nFundamentos\n\nO disco guarda tudo, mas o processador não executa de lá diretamente.\nQuem faz a ponte?"
+  },
+  {
+    "objectID": "docs/04-memoria-ram/slides.html#ram-a-área-de-trabalho",
+    "href": "docs/04-memoria-ram/slides.html#ram-a-área-de-trabalho",
+    "title": "Memória RAM",
+    "section": "RAM: a área de trabalho",
+    "text": "RAM: a área de trabalho\n\nFundamentos\n\n\nÉ na RAM que o sistema operacional é carregado;\nProgramas, documentos e jogos precisam estar nela para serem processados;\nRandom Access Memory — o processador busca instruções nela o tempo todo."
+  },
+  {
+    "objectID": "docs/04-memoria-ram/slides.html#capacitores-ou-flip-flops",
+    "href": "docs/04-memoria-ram/slides.html#capacitores-ou-flip-flops",
+    "title": "Memória RAM",
+    "section": "Capacitores ou flip-flops?",
+    "text": "Capacitores ou flip-flops?\n\nTipos\n\nDuas formas de guardar um bit na memória.\nQual é barata e densa? Qual é rápida?"
+  },
+  {
+    "objectID": "docs/04-memoria-ram/slides.html#dram-sram",
+    "href": "docs/04-memoria-ram/slides.html#dram-sram",
+    "title": "Memória RAM",
+    "section": "DRAM × SRAM",
+    "text": "DRAM × SRAM\n\nTipos\n\n\n\n\nDRAM\nSRAM\n\n\n\n\nCapacitores\nFlip-flops\n\n\nBarata, densa, baixo consumo\nCara, espaçosa, alto consumo\n\n\nPrecisa de refresh\nRápida\n\n\nMemória principal\nCaches L1/L2/L3"
+  },
+  {
+    "objectID": "docs/04-memoria-ram/slides.html#atualmente-estamos-no-ddr4",
+    "href": "docs/04-memoria-ram/slides.html#atualmente-estamos-no-ddr4",
+    "title": "Memória RAM",
+    "section": "“Atualmente estamos no DDR4”?",
+    "text": "“Atualmente estamos no DDR4”?\n\nGerações\n\nO material original diz isso. Você concorda com essa frase hoje?"
+  },
+  {
+    "objectID": "docs/04-memoria-ram/slides.html#gerações-ddr-com-atualização",
+    "href": "docs/04-memoria-ram/slides.html#gerações-ddr-com-atualização",
+    "title": "Memória RAM",
+    "section": "Gerações DDR — com atualização",
+    "text": "Gerações DDR — com atualização\n\nGerações\n\n\nDDR3 — 1.066–1.866 MT/s (legado)\nDDR4 — até ~3.200 MT/s (base instalada ampla)\nDDR5 — 4.800 MT/s+ (plataformas atuais)\n\nA velocidade real é a do elo mais fraco: CPU + placa-mãe + módulo."
+  },
+  {
+    "objectID": "docs/04-memoria-ram/slides.html#mts-pc3-12800",
+    "href": "docs/04-memoria-ram/slides.html#mts-pc3-12800",
+    "title": "Memória RAM",
+    "section": "1.600 MT/s = PC3-12800?",
+    "text": "1.600 MT/s = PC3-12800?\n\nGerações\n\n1.600 MT/s × 8 bytes por transferência = 12.800\nDuas notações, a mesma velocidade (transferência de 64 bits)."
+  },
+  {
+    "objectID": "docs/04-memoria-ram/slides.html#e-quando-a-ram-enche",
+    "href": "docs/04-memoria-ram/slides.html#e-quando-a-ram-enche",
+    "title": "Memória RAM",
+    "section": "E quando a RAM enche?",
+    "text": "E quando a RAM enche?\n\nMemória virtual\n\nAbriu demais: RAM saturada. O sistema desiste de rodar?"
+  },
+  {
+    "objectID": "docs/04-memoria-ram/slides.html#memória-virtual",
+    "href": "docs/04-memoria-ram/slides.html#memória-virtual",
+    "title": "Memória RAM",
+    "section": "Memória virtual",
+    "text": "Memória virtual\n\nMemória virtual\n\nConteúdo menos usado migra para o arquivo de paginação (swap) no disco.\nRAM cheia + disco lento = travadas. É o sistema “usar o disco como memória”."
+  },
+  {
+    "objectID": "docs/04-memoria-ram/slides.html#como-ler-a-memória-de-uma-placa-mãe",
+    "href": "docs/04-memoria-ram/slides.html#como-ler-a-memória-de-uma-placa-mãe",
+    "title": "Memória RAM",
+    "section": "Como ler a memória de uma placa-mãe?",
+    "text": "Como ler a memória de uma placa-mãe?\n\nEspecificações\n\nX570: 4 × DIMM, máx. 128 GB, DDR4 até 4.800 (OC), Dual Channel\nTipo · máximo · frequências · canais — tudo definido pela plataforma."
+  },
+  {
+    "objectID": "docs/04-memoria-ram/slides.html#trocando-um-módulo",
+    "href": "docs/04-memoria-ram/slides.html#trocando-um-módulo",
+    "title": "Memória RAM",
+    "section": "Trocando um módulo",
+    "text": "Trocando um módulo\n\nPrática\n\nDesligar → desconectar energia → liberar travas → alinhar chave → pressionar até o clique. Atenção à ESD.\nIdentificação: HWiNFO/CPU-Z (com software) ou rótulo + manual (sem software)."
+  },
+  {
+    "objectID": "docs/04-memoria-ram/slides.html#resumo",
+    "href": "docs/04-memoria-ram/slides.html#resumo",
+    "title": "Memória RAM",
+    "section": "Resumo",
+    "text": "Resumo\n\nRAM = área de trabalho do SO e dos programas\nDRAM (principal) × SRAM (caches)\nDDR3 → DDR4 → DDR5; elo mais fraco limita a velocidade\nMT/s × 8 = notação PC\nMemória virtual quando a RAM satura\nDual channel + identificação com/sem software\n\n📖 Material completo do módulo"
+  },
+  {
+    "objectID": "docs/05-barramentos/slides.html#barramentos",
+    "href": "docs/05-barramentos/slides.html#barramentos",
+    "title": "Barramentos",
+    "section": "Barramentos",
+    "text": "Barramentos\nMódulo de conhecimento — Manutenção e Montagem de Computadores\n📖 Acessar o conteúdo escrito do módulo"
+  },
+  {
+    "objectID": "docs/05-barramentos/slides.html#como-os-componentes-conversam",
+    "href": "docs/05-barramentos/slides.html#como-os-componentes-conversam",
+    "title": "Barramentos",
+    "section": "Como os componentes “conversam”?",
+    "text": "Como os componentes “conversam”?\n\nFundamentos\n\nCPU, RAM, chipset, placas, discos, USB…\nPor onde passam esses dados?"
+  },
+  {
+    "objectID": "docs/05-barramentos/slides.html#barramento-a-via-de-comunicação",
+    "href": "docs/05-barramentos/slides.html#barramento-a-via-de-comunicação",
+    "title": "Barramentos",
+    "section": "Barramento: a via de comunicação",
+    "text": "Barramento: a via de comunicação\n\nFundamentos\n\n\nBarramento local conecta processador ↔︎ RAM ↔︎ chipset;\nÉ o mais rápido;\nNão é padronizado — cada família de CPU exige sua plataforma."
+  },
+  {
+    "objectID": "docs/05-barramentos/slides.html#mbs-meio-século-de-evolução",
+    "href": "docs/05-barramentos/slides.html#mbs-meio-século-de-evolução",
+    "title": "Barramentos",
+    "section": "8 → 2.500 MB/s: meio século de evolução",
+    "text": "8 → 2.500 MB/s: meio século de evolução\n\nEvolução\n\n\n\n\nBarramento\nBanda\n\n\n\n\nISA 8-bit\n7,9 MB/s\n\n\nPCI 32-bit\n127,2 MB/s\n\n\nAGP ×8\n2.112 MB/s\n\n\nPCIe 3.0\n2.500 MB/s"
+  },
+  {
+    "objectID": "docs/05-barramentos/slides.html#serial-vence-paralelo",
+    "href": "docs/05-barramentos/slides.html#serial-vence-paralelo",
+    "title": "Barramentos",
+    "section": "Serial vence paralelo",
+    "text": "Serial vence paralelo\n\nEvolução\n\n\nParalelo (ISA/PCI/ATA): muitos fios, sincronização difícil em alta frequência;\nSerial (PCIe, SATA, USB): menos fios, clock muito maior, escala por “lanes”;\nATA 133 → SATA III 750 MB/s; USB 2.0 → USB 3.2."
+  },
+  {
+    "objectID": "docs/05-barramentos/slides.html#slots-como-fósseis",
+    "href": "docs/05-barramentos/slides.html#slots-como-fósseis",
+    "title": "Barramentos",
+    "section": "Slots como fósseis",
+    "text": "Slots como fósseis\n\nEvolução\n\nCada geração deixou um slot: ISA longo preto · PCI branco · AGP marrom com trava · PCIe x1/x4/x8/x16.\nIdentificar slots é “ler a história” da placa."
+  },
+  {
+    "objectID": "docs/05-barramentos/slides.html#como-um-periférico-chama-a-atenção-da-cpu",
+    "href": "docs/05-barramentos/slides.html#como-um-periférico-chama-a-atenção-da-cpu",
+    "title": "Barramentos",
+    "section": "Como um periférico chama a atenção da CPU?",
+    "text": "Como um periférico chama a atenção da CPU?\n\nRecursos de hardware\n\nO processador está ocupado. Como o teclado avisa que uma tecla foi pressionada?"
+  },
+  {
+    "objectID": "docs/05-barramentos/slides.html#es-irq-e-plug-and-play",
+    "href": "docs/05-barramentos/slides.html#es-irq-e-plug-and-play",
+    "title": "Barramentos",
+    "section": "E/S, IRQ e Plug and Play",
+    "text": "E/S, IRQ e Plug and Play\n\nRecursos de hardware\n\n\nIntervalos de E/S — endereços para a CPU conversar com o hardware;\nIRQ — pedido de interrupção: “Processador, olha pra mim!”;\nPlug and Play — automatizou a atribuição, acabaram os conflitos manuais."
+  },
+  {
+    "objectID": "docs/05-barramentos/slides.html#o-que-a-especificação-revela",
+    "href": "docs/05-barramentos/slides.html#o-que-a-especificação-revela",
+    "title": "Barramentos",
+    "section": "O que a especificação revela?",
+    "text": "O que a especificação revela?\n\nLeitura técnica\n\nROG X570: 2× PCIe 4.0 x16 · 2× PCIe 3.0 x16 · 2× M.2 · 8× SATA 6Gb/s · USB 3.2 Gen 2 com Type-C · RAID 0/1/10\nA especificação da placa é um mapa de barramentos."
+  },
+  {
+    "objectID": "docs/05-barramentos/slides.html#por-que-minha-gpu-roda-a-x8",
+    "href": "docs/05-barramentos/slides.html#por-que-minha-gpu-roda-a-x8",
+    "title": "Barramentos",
+    "section": "Por que minha GPU roda a x8?",
+    "text": "Por que minha GPU roda a x8?\n\nPrática\n\nHWiNFO/CPU-Z mostram a árvore PCI e a negociação real de cada link.\nSlot compartilhado, geração antiga ou lane defeituosa — o link conta."
+  },
+  {
+    "objectID": "docs/05-barramentos/slides.html#resumo",
+    "href": "docs/05-barramentos/slides.html#resumo",
+    "title": "Barramentos",
+    "section": "Resumo",
+    "text": "Resumo\n\nBarramento = via de comunicação; local liga CPU ↔︎ RAM ↔︎ chipset\nISA → PCI → AGP → PCIe; serial venceu paralelo\nE/S + IRQ = conversa CPU ↔︎ periférico; PnP automatizou\nEspecificação da placa-mãe = mapa de barramentos\nHWiNFO/CPU-Z revelam a negociação real\n\n📖 Material completo do módulo"
   }
 ]
