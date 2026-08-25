@@ -1,0 +1,233 @@
+[
+  {
+    "objectID": "docs/index.html",
+    "href": "docs/index.html",
+    "title": "Aulas & Materiais",
+    "section": "",
+    "text": "Material didático permanente da disciplina, organizado por unidade.\n\n\n\n\n\n\n   \n    \n    \n      Ordenar por\n      Padrão\n      \n        Data - Mais antigo\n      \n      \n        Data - O mais novo\n      \n      \n        Título\n      \n      \n        Autor\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nData\n\n\n\nTítulo\n\n\n\nAutor\n\n\n\n\n\n\n\n\n25 de ago. de 2026\n\n\nAula 13 — Placa-mãe\n\n\n \n\n\n\n\n\n\nSem itens correspondentes"
+  },
+  {
+    "objectID": "docs/01-placa-mae/index.html",
+    "href": "docs/01-placa-mae/index.html",
+    "title": "Aula 13 — Placa-mãe",
+    "section": "",
+    "text": "Material da aula\n\n\n\n\n🖥️ Visualizar apresentação de slides"
+  },
+  {
+    "objectID": "docs/01-placa-mae/index.html#fundamentos",
+    "href": "docs/01-placa-mae/index.html#fundamentos",
+    "title": "Aula 13 — Placa-mãe",
+    "section": "Fundamentos",
+    "text": "Fundamentos\nO processador, as memórias RAM, a placa de vídeo e os demais componentes são conectados na placa-mãe. Por concentrar as interligações entre todos eles, ela influencia o desempenho do sistema como um todo.\nTodos os dispositivos computacionais possuem placa-mãe: PCs, smartphones, consoles de jogos, smartwatches, smart TVs e tablets. Nelas existem espaços reservados para processador(es), slots de expansão (PCI, AGP e PCIe), memória e conectores.\n\n\n\n\n\n\n\nPlaca-mãe de um PC, sem componentes instalados\n\n\n\nArquitetura em outros dispositivos\nO mesmo conceito aparece em plataformas muito diferentes. Compare a integração de uma placa de smartphone com a de um Raspberry Pi:\n\n\n\n\n\n\n\nPlaca de smartphone (Galaxy S8)\nPlaca Raspberry Pi 3B\n\n\n\n\nComponentes soldados, altíssima integração\nSoC com periféricos integrados, GPIO exposto"
+  },
+  {
+    "objectID": "docs/01-placa-mae/index.html#o-chipset",
+    "href": "docs/01-placa-mae/index.html#o-chipset",
+    "title": "Aula 13 — Placa-mãe",
+    "section": "O chipset",
+    "text": "O chipset\nO principal componente da placa-mãe é o chipset. Ele apoia e provê suporte ao conjunto de componentes da placa e define suas características: os tipos de componentes que podem ser instalados, a velocidade dos barramentos, o tipo de memória RAM suportada etc.\nPlacas-mãe com chipsets diferentes podem apresentar desempenhos diferentes mesmo com a mesma configuração de demais peças.\nHistoricamente o chipset era dividido em duas pontes:\n\nPonte norte (northbridge): comunicação rápida entre processador, memória RAM e gráficos;\nPonte sul (southbridge): dispositivos de E/S mais lentos — SATA, USB, áudio, rede.\n\n\n\n\n\n\n\nEvolução: onde está a ponte norte hoje?\n\n\n\nNas arquiteturas modernas, as funções da ponte norte foram absorvidas pelo próprio processador (controladora de memória e PCI Express integrados), e a ponte sul sobrou como um único hub — como o PCH da Intel ou o chipset da série AMD. As placas atuais continuam “definidas” por esse chip, mas ele não é mais dividido em duas pontes físicas."
+  },
+  {
+    "objectID": "docs/01-placa-mae/index.html#especificações-técnicas-no-mercado",
+    "href": "docs/01-placa-mae/index.html#especificações-técnicas-no-mercado",
+    "title": "Aula 13 — Placa-mãe",
+    "section": "Especificações técnicas no mercado",
+    "text": "Especificações técnicas no mercado\nSaber ler as especificações é parte central do trabalho do técnico. Como exemplo, a ASUS ROG Crosshair VIII Formula (chipset X570), comercializada em 2020 por R$ 4.995,00:\n\n\n\n\n\nPontos que merecem atenção na leitura das especificações de fabricante:\n\nProcessadores suportados (socket e gerações);\nChipset — define barramentos, portas e recursos disponíveis;\nMemória — tipo, quantidade máxima e canais;\nSlots de expansão — quantos, qual geração de PCIe e largura;\nArmazenamento — portas M.2 (modos SATA/NVMe) e SATA;\nRede, áudio e USB.\n\nUm contraste útil para a prática: a Biostar A320MH usa socket AM4 como a ROG acima, mas com chipset A320 de entrada — mesmo processador, recursos e desempenho bem distintos.\n\nÉ muito importante que o técnico conheça as principais especificações da placa-mãe, principalmente as relacionadas ao desempenho e à possibilidade de configuração. Na dúvida, consulte os buscadores e o site do fabricante."
+  },
+  {
+    "objectID": "docs/01-placa-mae/index.html#identificação-de-hardware",
+    "href": "docs/01-placa-mae/index.html#identificação-de-hardware",
+    "title": "Aula 13 — Placa-mãe",
+    "section": "Identificação de hardware",
+    "text": "Identificação de hardware\nA maior parte das demandas que chega a um técnico está relacionada ao mau funcionamento do software instalado — e frequentemente à falta de drivers. Por isso, antes de suspeitar do hardware, verifique se os drivers estão instalados e atualizados.\nO driver é o “tradutor” que permite ao sistema operacional entender o dispositivo e conversar com ele enviando comandos específicos. Cada sistema operacional tem seu próprio conjunto de drivers.\n\nCom auxílio de software\nQuando o sistema funciona normalmente, extraia as informações com ferramentas dedicadas:\n\nHWiNFO\nCPU-Z\n\nElas revelam marca, modelo e chipset da placa-mãe, além de detalhes de processador e memória — sem abrir o gabinete.\n \n\n\nSem auxílio de software\nQuando o sistema não inicializa, resta a identificação visual: abra o gabinete e localize a serigrafia da placa. Em PCs de marca, o modelo também está no rótulo externo do equipamento.\nNo exemplo abaixo, a serigrafia indica GA-945GCM-S2L — placa da Gigabyte (não confunda com a Intel, cujo logo também pode aparecer nos chips):\n \nCom marca e modelo em mãos, chegue à página de especificações e downloads do fabricante (exemplo real da GA-945GCM-S2L) — é ali que precisamos chegar para baixar o driver correto:"
+  },
+  {
+    "objectID": "docs/01-placa-mae/index.html#instalando-e-atualizando-drivers",
+    "href": "docs/01-placa-mae/index.html#instalando-e-atualizando-drivers",
+    "title": "Aula 13 — Placa-mãe",
+    "section": "Instalando e atualizando drivers",
+    "text": "Instalando e atualizando drivers\n\nCaminho 1 — Instalador do fabricante\n\nCertifique-se de ter encontrado marca e modelo corretos;\nBusque na internet pelas duas informações;\nNa página do fabricante, procure as seções support, drivers;\nIdentifique o sistema operacional de destino e a versão correta do driver;\nBaixe, execute o instalador e reinicie quando solicitado.\n\n\n\nCaminho 2 — Gerenciador de Dispositivos do Windows\nModo automático: botão direito sobre o dispositivo → Atualizar driver → pesquisa automática (requer internet).\nModo manual (quando você já baixou o driver): botão direito → Atualizar driver → Procurar drivers no computador → selecione a pasta dos arquivos extraídos e siga o assistente. Se um candidato não resolver, teste outro da lista até confirmar o funcionamento.\n\n\nUm dispositivo não funciona… e agora?\n\nAbra o Gerenciador de Dispositivos;\nLocalize o dispositivo na árvore e abra Propriedades;\nLeia o status do dispositivo: mensagens como “o sistema interrompeu este dispositivo porque encontrou problemas” indicam falha física ou de driver;\nPrimeiro tente atualizar/reinstalar o driver; persistindo o erro, investigue o hardware (outro slot, outro cabo, outro equipamento equivalente)."
+  },
+  {
+    "objectID": "docs/01-placa-mae/index.html#resumo-da-aula",
+    "href": "docs/01-placa-mae/index.html#resumo-da-aula",
+    "title": "Aula 13 — Placa-mãe",
+    "section": "Resumo da aula",
+    "text": "Resumo da aula\n\nA placa-mãe concentra as interligações do sistema e influencia o desempenho global;\nO chipset define o que a placa aceita: processadores, memória, barramentos e portas;\nNorte/sul descreve a arquitetura histórica; nas placas atuais as funções migram para CPU + PCH;\nLer especificações do fabricante é habilidade essencial do técnico;\nIdentificação de hardware com software (HWiNFO, CPU-Z) ou sem (serigrafia, rótulos);\nDriver é o tradutor entre SO e dispositivo; saiba instalar pelos dois caminhos."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Manutenção e Montagem de Computadores",
+    "section": "",
+    "text": "Site em construção — a disciplina está sendo migrada para este novo formato. As aulas já disponíveis estão em Aulas & Materiais."
+  },
+  {
+    "objectID": "index.html#sobre-a-disciplina",
+    "href": "index.html#sobre-a-disciplina",
+    "title": "Manutenção e Montagem de Computadores",
+    "section": "Sobre a disciplina",
+    "text": "Sobre a disciplina\nA disciplina Manutenção e Montagem de Computadores capacita o estudante a compreender a arquitetura de um computador, identificar seus componentes, montar e desmontar microcomputadores, instalar sistemas operacionais e aplicativos, e diagnosticar defeitos de hardware e de software."
+  },
+  {
+    "objectID": "index.html#o-caminho-da-disciplina",
+    "href": "index.html#o-caminho-da-disciplina",
+    "title": "Manutenção e Montagem de Computadores",
+    "section": "O caminho da disciplina",
+    "text": "O caminho da disciplina\n\n\n\n\n\n\n\nBloco\nTemas centrais\n\n\n\n\nFundamentos e alimentação\nIntrodução · métodos de estudo · origem do computador · funcionamento básico · sistema elétrico e fontes\n\n\nArquitetura de hardware\nPlaca-mãe · processadores · memória RAM · barramentos · armazenamento secundário\n\n\nMontagem e diagnóstico\nParticionamento e formatação · montagem de desktop · diagnóstico e manutenção de hardware\n\n\nSoftware e manutenção\nWindows · drivers · aplicativos · diagnóstico de software\n\n\n\nComece por Aulas & Materiais."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "Sobre",
+    "section": "",
+    "text": "Prof. Me. Maxwell Anderson Ielpo do Amaral\nInstituto Federal de Educação, Ciência e Tecnologia da Paraíba (IFPB) — Campus João Pessoa.\n\nSite pessoal: https://maxwellamaral.github.io/\nGitHub: https://github.com/maxwellamaral"
+  },
+  {
+    "objectID": "about.html#professor",
+    "href": "about.html#professor",
+    "title": "Sobre",
+    "section": "",
+    "text": "Prof. Me. Maxwell Anderson Ielpo do Amaral\nInstituto Federal de Educação, Ciência e Tecnologia da Paraíba (IFPB) — Campus João Pessoa.\n\nSite pessoal: https://maxwellamaral.github.io/\nGitHub: https://github.com/maxwellamaral"
+  },
+  {
+    "objectID": "about.html#disciplina",
+    "href": "about.html#disciplina",
+    "title": "Sobre",
+    "section": "Disciplina",
+    "text": "Disciplina\nManutenção e Montagem de Computadores (M&M) — conteúdo permanente da disciplina: aulas, apresentações, atividades e materiais de apoio.\nEste site é o novo ambiente didático da disciplina; o plano de aulas anual define a sequência curricular e o calendário de cada período letivo."
+  },
+  {
+    "objectID": "about.html#créditos-de-conteúdo",
+    "href": "about.html#créditos-de-conteúdo",
+    "title": "Sobre",
+    "section": "Créditos de conteúdo",
+    "text": "Créditos de conteúdo\nO material desta disciplina foi construído a partir das aulas e apresentações originais do professor, preservando sua estrutura pedagógica, com ampliações e atualizações tecnológicas sinalizadas no próprio texto."
+  },
+  {
+    "objectID": "docs/01-placa-mae/slides.html#aula-13-placa-mãe",
+    "href": "docs/01-placa-mae/slides.html#aula-13-placa-mãe",
+    "title": "Aula 13 — Placa-mãe",
+    "section": "Aula 13 — Placa-mãe",
+    "text": "Aula 13 — Placa-mãe\nManutenção e Montagem de Computadores\n\n\n\n\n\n📖 Acessar o conteúdo escrito da aula"
+  },
+  {
+    "objectID": "docs/01-placa-mae/slides.html#o-que-conecta-tudo-dentro-do-computador",
+    "href": "docs/01-placa-mae/slides.html#o-que-conecta-tudo-dentro-do-computador",
+    "title": "Aula 13 — Placa-mãe",
+    "section": "O que conecta tudo dentro do computador?",
+    "text": "O que conecta tudo dentro do computador?\n\nFundamentos\n\nPense no computador como um time: processador, memória, armazenamento…\nQuem concentra as interligações entre todos eles?"
+  },
+  {
+    "objectID": "docs/01-placa-mae/slides.html#placa-mãe-a-base-de-conexão",
+    "href": "docs/01-placa-mae/slides.html#placa-mãe-a-base-de-conexão",
+    "title": "Aula 13 — Placa-mãe",
+    "section": "Placa-mãe: a base de conexão",
+    "text": "Placa-mãe: a base de conexão\n\nFundamentos\n\n\nProcessador, memórias RAM, placa de vídeo e demais componentes conectam-se nela;\nPor concentrar as interligações, influencia o desempenho do sistema inteiro;\nTodo dispositivo computacional tem uma: PCs, smartphones, consoles, smartwatches, smart TVs."
+  },
+  {
+    "objectID": "docs/01-placa-mae/slides.html#arquiteturas-além-do-pc",
+    "href": "docs/01-placa-mae/slides.html#arquiteturas-além-do-pc",
+    "title": "Aula 13 — Placa-mãe",
+    "section": "Arquiteturas além do PC",
+    "text": "Arquiteturas além do PC\n\nFundamentos\n\n \nSmartphone (componentes soldados) · Raspberry Pi 3B (SoC + GPIO)"
+  },
+  {
+    "objectID": "docs/01-placa-mae/slides.html#quem-define-o-que-a-placa-aceita",
+    "href": "docs/01-placa-mae/slides.html#quem-define-o-que-a-placa-aceita",
+    "title": "Aula 13 — Placa-mãe",
+    "section": "Quem define o que a placa aceita?",
+    "text": "Quem define o que a placa aceita?\n\nO chipset\n\nDuas placas com os mesmos componentes podem ter desempenhos diferentes. Qual componente da placa-mãe explica isso?"
+  },
+  {
+    "objectID": "docs/01-placa-mae/slides.html#o-chipset",
+    "href": "docs/01-placa-mae/slides.html#o-chipset",
+    "title": "Aula 13 — Placa-mãe",
+    "section": "O chipset",
+    "text": "O chipset\n\nO chipset\n\n\nPrincipal componente da placa-mãe;\nApoia e provê suporte ao conjunto de componentes;\nDefine: processadores suportados, velocidade dos barramentos, tipo de memória RAM…\n\nPlacas com chipsets diferentes → características e desempenho diferentes."
+  },
+  {
+    "objectID": "docs/01-placa-mae/slides.html#norte-e-sul-a-arquitetura-histórica",
+    "href": "docs/01-placa-mae/slides.html#norte-e-sul-a-arquitetura-histórica",
+    "title": "Aula 13 — Placa-mãe",
+    "section": "Norte e sul: a arquitetura histórica",
+    "text": "Norte e sul: a arquitetura histórica\n\nO chipset\n\n\nPonte norte: caminho rápido — CPU ↔︎ memória ↔︎ gráficos;\nPonte sul: E/S mais lentas — SATA, USB, áudio, rede.\n\nE hoje? As funções da norte foram absorvidas pelo processador; a sul sobrou como um único hub (PCH da Intel / chipset AMD)."
+  },
+  {
+    "objectID": "docs/01-placa-mae/slides.html#como-ler-uma-placa-antes-de-comprar",
+    "href": "docs/01-placa-mae/slides.html#como-ler-uma-placa-antes-de-comprar",
+    "title": "Aula 13 — Placa-mãe",
+    "section": "Como ler uma placa antes de comprar?",
+    "text": "Como ler uma placa antes de comprar?\n\nEspecificações técnicas\n\nVocê tem R$ 5.000 para uma placa-mãe. O que verificar além do preço?"
+  },
+  {
+    "objectID": "docs/01-placa-mae/slides.html#especificações-asus-rog-crosshair-viii-formula",
+    "href": "docs/01-placa-mae/slides.html#especificações-asus-rog-crosshair-viii-formula",
+    "title": "Aula 13 — Placa-mãe",
+    "section": "Especificações: ASUS ROG Crosshair VIII Formula",
+    "text": "Especificações: ASUS ROG Crosshair VIII Formula\n\nEspecificações técnicas\n\nChipset X570 · AM4 · DDR4 — custo em 2020: R$ 4.995,00"
+  },
+  {
+    "objectID": "docs/01-placa-mae/slides.html#o-que-olhar-nas-especificações",
+    "href": "docs/01-placa-mae/slides.html#o-que-olhar-nas-especificações",
+    "title": "Aula 13 — Placa-mãe",
+    "section": "O que olhar nas especificações",
+    "text": "O que olhar nas especificações\n\nEspecificações técnicas\n\n\nProcessadores suportados (socket + gerações)\nChipset → barramentos, portas e recursos\nMemória: tipo, máximo, canais\nSlots PCIe (quantidade, geração, largura)\nArmazenamento: M.2 (SATA/NVMe) e SATA\nRede, áudio, USB\n\nMesmo socket, outra realidade: Biostar A320MH"
+  },
+  {
+    "objectID": "docs/01-placa-mae/slides.html#e-quando-o-problema-é-um-dispositivo-que-não-funciona",
+    "href": "docs/01-placa-mae/slides.html#e-quando-o-problema-é-um-dispositivo-que-não-funciona",
+    "title": "Aula 13 — Placa-mãe",
+    "section": "E quando o problema é um dispositivo que não funciona?",
+    "text": "E quando o problema é um dispositivo que não funciona?\n\nIdentificação e drivers\n\nA maior parte dos chamados de manutenção envolve… hardware ou software?"
+  },
+  {
+    "objectID": "docs/01-placa-mae/slides.html#driver-o-tradutor",
+    "href": "docs/01-placa-mae/slides.html#driver-o-tradutor",
+    "title": "Aula 13 — Placa-mãe",
+    "section": "Driver: o tradutor",
+    "text": "Driver: o tradutor\n\nIdentificação e drivers\n\nA maioria das demandas do técnico envolve mau funcionamento de software — muitas vezes por falta de drivers.\nDriver = tradutor entre sistema operacional e dispositivo.\nCada SO tem seu próprio conjunto de drivers."
+  },
+  {
+    "objectID": "docs/01-placa-mae/slides.html#identificação-com-software",
+    "href": "docs/01-placa-mae/slides.html#identificação-com-software",
+    "title": "Aula 13 — Placa-mãe",
+    "section": "Identificação COM software",
+    "text": "Identificação COM software\n\nIdentificação e drivers\n\nSistema funcionando? Use ferramentas dedicadas:\n\nHWiNFO · CPU-Z\n\nMarca, modelo, chipset — sem abrir o gabinete."
+  },
+  {
+    "objectID": "docs/01-placa-mae/slides.html#identificação-sem-software",
+    "href": "docs/01-placa-mae/slides.html#identificação-sem-software",
+    "title": "Aula 13 — Placa-mãe",
+    "section": "Identificação SEM software",
+    "text": "Identificação SEM software\n\nIdentificação e drivers\n\nSistema não inicia? Identificação visual: abra o gabinete e leia a serigrafia.\n\n\n\n\n\nGA-945GCM-S2L → placa da Gigabyte (não confunda com Intel!)"
+  },
+  {
+    "objectID": "docs/01-placa-mae/slides.html#do-rótulo-ao-driver-correto",
+    "href": "docs/01-placa-mae/slides.html#do-rótulo-ao-driver-correto",
+    "title": "Aula 13 — Placa-mãe",
+    "section": "Do rótulo ao driver correto",
+    "text": "Do rótulo ao driver correto\n\nIdentificação e drivers\n\nSerigrafia → página do fabricante → seção de suporte/downloads"
+  },
+  {
+    "objectID": "docs/01-placa-mae/slides.html#instalandoatualizando-drivers",
+    "href": "docs/01-placa-mae/slides.html#instalandoatualizando-drivers",
+    "title": "Aula 13 — Placa-mãe",
+    "section": "Instalando/atualizando drivers",
+    "text": "Instalando/atualizando drivers\n\nIdentificação e drivers\n\nInstalador do fabricante: identificar marca/modelo → site do fabricante → SO de destino → baixar → instalar → reiniciar.\nGerenciador de Dispositivos: automático (pesquisa online) ou manual (procurar no computador → pasta extraída)."
+  },
+  {
+    "objectID": "docs/01-placa-mae/slides.html#dispositivo-com-problemas-o-método",
+    "href": "docs/01-placa-mae/slides.html#dispositivo-com-problemas-o-método",
+    "title": "Aula 13 — Placa-mãe",
+    "section": "Dispositivo com problemas: o método",
+    "text": "Dispositivo com problemas: o método\n\nIdentificação e drivers\n\n\nGerenciador de Dispositivos → Propriedades\nLer o status do dispositivo\nAtualizar/reinstalar o driver primeiro\nPersistindo: investigar hardware (outro slot, cabo ou equipamento equivalente)"
+  },
+  {
+    "objectID": "docs/01-placa-mae/slides.html#resumo",
+    "href": "docs/01-placa-mae/slides.html#resumo",
+    "title": "Aula 13 — Placa-mãe",
+    "section": "Resumo",
+    "text": "Resumo\n\nPlaca-mãe = base de interligação; influencia todo o sistema\nChipset define processadores, memória, barramentos e portas\nNorte/Sul é histórico; hoje CPU + PCH\nLer especificações é habilidade essencial do técnico\nIdentificação com software (HWiNFO/CPU-Z) ou sem (serigrafia)\nDriver é o tradutor; dois caminhos de instalação\n\n📖 Material completo da aula"
+  }
+]
