@@ -7,6 +7,8 @@ listing:
     - 03-discos-secundarios/index.qmd
     - 04-memoria-ram/index.qmd
     - 05-barramentos/index.qmd
+    - 06-montagem-manutencao/index.qmd
+    - 07-setup/index.qmd
   sort: "date desc"
   type: table
   categories: false

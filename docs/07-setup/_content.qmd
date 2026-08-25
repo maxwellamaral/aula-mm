@@ -1,0 +1,172 @@
+## O que é o Setup {.unnumbered}
+
+O **Setup** é o programa de configuração armazenado junto ao firmware (a
+BIOS) que define como a placa-mãe enxerga e organiza seus componentes. As
+alterações ficam numa memória volátil especial — o **CMOS** — mantida viva
+por uma **bateria** (hoje, quase sempre uma célula CR2032).
+
+Por isso o sintoma clássico de bateria fraca é o relógio zerando e as
+configurações se perdendo a cada desligamento.
+
+## Acessando o Setup
+
+Normalmente **`Del`** durante o teste de memória ou logo após ligar. Em
+máquinas de fabricantes (Compaq, IBM, HP, Acer...) podem ser `F1`, `F10` ou
+outra tecla indicada na tela de iniciação.
+
+Navegação clássica: setas para mover, `Enter` seleciona, `Esc` volta,
+`Page Up/Page Down` alteram opções. Nos firmwares atuais há suporte a mouse,
+mas o teclado segue universal.
+
+**Importante:** as alterações não são gravadas automaticamente no CMOS —
+é preciso sair salvando (opção *Write to CMOS and Exit* ou equivalente).
+
+Os principais desenvolvedores de BIOS: **AMI** e **Phoenix**
+(que comprou a Award em 1998). As opções variam com fabricante e época, mas
+têm "o mesmo jeitão".
+
+## Os menus clássicos
+
+### Standard CMOS Setup
+
+Configuração básica: **Date/Time**, unidades de disquete (*Floppy/Drive A:*),
+tipo de vídeo, teclado instalado e os discos rígidos — configurados pelo
+manual, pela etiqueta da unidade ou pelo **Auto Detect** (recomendado).
+
+Os parâmetros antigos de disco contavam a geometria física:
+*Cyln* (cilindros), *Head* (cabeças), *Sect* (setores), *Wpcom*
+(pré-compensação), *Lzone* (estacionamento das cabeças) e *Size*. Conecte com
+a [geometria do HDD](../03-discos-secundarios/index.qmd) estudada na aula de
+armazenamento.
+
+### Advanced CMOS Setup
+
+Parâmetros avançados de inicialização: testes de memória, comportamento do
+teclado (*Typematic Rate*), mensagem inicial, **sequência de boot**
+(*System Boot Up Sequence*), caches interno/externo, senhas em três níveis
+(**SETUP**, **BOOT**, ou ambos), *shadow RAM*, IDE Block Transfer e LBA
+(necessário além dos 504 MB reconhecidos pelo DOS — hoje, mera história).
+
+A técnica de **shadowing** copiava o conteúdo da ROM (lenta) para RAM
+(rápida) nos blocos superiores (UMB, entre 640 KB e 1 MB). Com ROMs atuais
+mapeadas direto na memória, virou curiosidade histórica.
+
+### Advanced Chipset Setup
+
+A mais técnica: temporizações de leitura/escrita de DRAM e SRAM
+(*wait states*), cache de vídeo. Um parâmetro errado aqui travava a máquina.
+Regra de ouro que continua valendo: **na dúvida, use os valores default do
+fabricante**.
+
+### Power Management
+
+Gerenciamento de energia: desligar dispositivos ociosos, prolongar a vida útil
+de monitor e discos. O ancestral das opções modernas de suspensão/hibernação
+e dos perfis de energia do sistema operacional.
+
+### CPU PnP / PCI e Plug and Play
+
+Em placas sem jumpers de clock: velocidade base, multiplicador e frequência da
+memória. O menu **PCI/PnP** reservava IRQs e canais de DMA para dispositivos
+antigos não-PnP (configurados por jumper) evitando conflitos de recursos —
+conecte com [E/S, IRQ e PnP](../05-barramentos/index.qmd) do módulo de
+barramentos.
+
+### Peripheral Setup (Integrated Peripherals)
+
+Periféricos on-board: vídeo integrado (e quanta RAM ela rouba no esquema UMA),
+som, controladora de disquete, portas seriais (COM1/3F8), paralela
+(LPT1/378; modos SPP/EPP/ECP — sugerido ECP) etc.
+
+### Senhas, defaults e saída
+
+- **Change Password**: incluir/alterar/excluir senha;
+- **Auto Configuration with BIOS Defaults**: carrega os padrões do fabricante
+  (ponto de partida seguro para otimizar depois);
+- **Auto Configuration with Power-On Defaults**: recua aos valores pré-Setup
+  (sem otimização);
+- **Write to CMOS and Exit**: grava e reinicia;
+- **Do Not Write to CMOS and Exit**: abandona as alterações.
+
+## O que observar sempre
+
+- SSDs/HDDs e unidades ópticas devidamente reconhecidos;
+- Data e hora corretas;
+- Nenhum equipamento ou porta I/O on-board desabilitada por engano;
+- Opções de velocidade dos barramentos (quando configuráveis);
+- **Ordem de boot** — a configuração mais usada no dia a dia do técnico.
+
+## Mensagens de erro clássicas
+
+| Mensagem | Causa/procedimento |
+|---|---|
+| **CMOS BATTERY STATE LOW** | Bateria fraca: substituir (recarregável: manter ligado algumas horas e retestar) |
+| CMOS SYSTEM OPTIONS NOT SET | Setup não configurado — entrar e configurar |
+| CMOS CHECKSUM FAILURE | Dados do CMOS corrompidos — reconfigurar |
+| CMOS DISPLAY TYPE MISMATCH | Vídeo configurado incorretamente |
+| CMOS TIME AND DATE NOT SET | Ajustar o relógio |
+| CMOS MEMORY SIZE MISMATCH | RAM difere da registrada — entrar e gravar ao sair |
+| Keyboard Error / not present | Mau contato ou defeito do teclado |
+| KB/Interface Error | Defeito no conector do teclado na placa-mãe |
+| FDD/FDC Failure | Drive problemático ou mal configurado |
+| DMA Error | Circuito de DMA da placa-mãe comprometido |
+
+Essas mensagens dialogam com os
+[beep codes e POST codes do acervo](https://maxwellamaral.github.io/lessons/hardware/setup/beep_codes/):
+juntos formam o vocabulário de diagnóstico do firmware.
+
+## Upgrade de BIOS
+
+A BIOS reside em memória **Flash**, o que permite atualizá-la — corrigindo
+bugs, adicionando suporte a novos processadores e recursos. O processo
+regrava toda a BIOS:
+
+::: {.callout-warning}
+## Risco real
+
+Se a gravação for interrompida (falta de energia, reset acidental),
+**a placa-mãe pode ficar inutilizável**. Cerje-se de cuidados: arquivo
+exatamente correspondente ao modelo exato da placa, nobreak, e nunca
+interromper. Placas atuais oferecem **USB BIOS Flashback** — atualização sem
+nem precisar de CPU instalada — e duplicidade de chips de firmware.
+:::
+
+## Do BIOS ao UEFI: o firmware hoje
+
+Tudo acima descreve a BIOS clássica — que você **ainda encontrará em campo**
+em máquinas antigas. Mas desde ~2010 a plataforma PC usa o **UEFI**:
+
+| BIOS clássica | UEFI atual |
+|---|---|
+| Tela azul textual, só teclado | Interface gráfica, mouse |
+| 16 bits, limites de 1 MB/2,2 TB | 64 bits, GPT e discos enormes |
+| MBR + setor de boot | **GPT + partição EFI** |
+| Sem verificação de assinatura | **Secure Boot** (chaves de assinatura) |
+| Beep codes | **LEDs de debug** e displays POST de dois dígitos |
+| Upgrade arriscado via DOS | Atualização dentro do próprio Setup, USB Flashback |
+
+No UEFI, o equivalente da "sequência de boot" inclui o **Boot Manager**, o
+**Secure Boot** valida o carregador do SO, o **XMP/EXPO** ativa os perfis de
+velocidade da RAM, e a virtualização (VT-x/AMD-V) habilita-se num interruptor.
+O modo **CSM/Legacy** existe justamente para dar boot em sistemas antigos.
+
+::: {.callout-note}
+## Atividade do deck original (vale revisitar)
+
+1. Configuração via Setup deixou o micro inoperável, sem nem entrar no Setup — o que fazer? *(dica: clear CMOS por jumper/bateria)*
+2. Como se acessa o Setup na maioria das BIOS?
+3. Mensagem de bateria fraca: quais procedimentos?
+4. Quais níveis de senha existem?
+5. Por que manter os caches ativos?
+6. Qual opção carrega os parâmetros definidos pelo fabricante?
+7. Por que *Power-On Defaults* pode deixar o micro lento?
+:::
+
+## Resumo do módulo
+
+- Setup = configuração do firmware; persiste no CMOS alimentado por bateria (CR2032);
+- `Del`/`F1`/`F10` para acessar; saia sempre **gravando**;
+- Menus clássicos: Standard, Advanced, Chipset, Power Management, PnP, Peripherals;
+- Erros clássicos giram em torno de bateria, CMOS e periféricos — e dialogam com beep/POST codes;
+- Upgrade de BIOS é delicado; hoje existem Flashback e fallbacks;
+- O técnico moderno transita entre BIOS legada e **UEFI** (Secure Boot, GPT, LEDs de debug).

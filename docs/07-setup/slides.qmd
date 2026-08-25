@@ -1,0 +1,190 @@
+---
+title: "Setup: Firmware, POST e UEFI"
+subtitle: "CMOS, menus clássicos, erros e a evolução para UEFI"
+author: "Prof. Me. Maxwell Anderson Ielpo do Amaral"
+institute: "IFPB — Campus João Pessoa"
+lang: pt-BR
+format:
+  revealjs:
+    theme: dark
+    slide-number: true
+    chalkboard: true
+    preview-links: auto
+    css: ../../assets/css/slides.css
+---
+
+## Setup: Firmware, POST e UEFI {.section .lead}
+
+Módulo de conhecimento — Manutenção e Montagem de Computadores
+
+[📖 Acessar o conteúdo escrito do módulo](index.qmd){.slide-link}
+
+## Onde ficam salvas as configurações após desligar? {.question}
+
+::: {.chapter}
+Fundamentos
+:::
+
+O Setup guarda data, hora, boot order...
+
+Que memória é essa — e quem a mantém viva?
+
+## Setup, CMOS e bateria {.concept}
+
+::: {.chapter}
+Fundamentos
+:::
+
+- **Setup**: programa de configuração junto ao firmware;
+- **CMOS**: memória volátil que guarda as alterações;
+- **Bateria CR2032** mantém o CMOS vivo.
+
+Relógio zerando ao desligar = sintoma clássico de bateria fraca.
+
+## Como entrar e sair corretamente? {.concept}
+
+::: {.chapter}
+Acesso
+:::
+
+`Del` (comum), `F1`/`F10` (fabricantes). Setas navegam, `Enter` seleciona.
+
+⚠️ Alterações **não são gravadas automaticamente** — saia salvando!
+
+BIOS de: AMI · Phoenix (comprou a Award, 1998).
+
+## Standard CMOS {.concept}
+
+::: {.chapter}
+Menus clássicos
+:::
+
+Data/hora · disquete · vídeo · teclado · **discos**
+(manual, etiqueta ou **Auto Detect** — recomendado).
+
+Parâmetros antigos = geometria física: Cyln · Head · Sect · Lzone...
+*(você já conhece pela aula de armazenamento)*
+
+## Advanced CMOS {.concept}
+
+::: {.chapter}
+Menus clássicos
+:::
+
+Testes de memória · Typematic Rate · **sequência de boot** ·
+caches interno/externo · senhas em 3 níveis (**SETUP/BOOT/ambos**) ·
+shadow ROM · IDE Block Transfer · LBA (limite dos 504 MB do DOS!).
+
+## Advanced Chipset {.concept}
+
+::: {.chapter}
+Menus clássicos
+:::
+
+Wait states de DRAM/SRAM, cache de vídeo — a rotina mais técnica.
+
+Parâmetro errado = travamento.
+
+**Regra eterna: na dúvida, default do fabricante.**
+
+## Power Management e PnP {.concept}
+
+::: {.chapter}
+Menus clássicos
+:::
+
+**Power Management**: dispositivos ociosos desligados — ancestral da suspensão.
+
+**PCI/PnP**: reservava IRQ/DMA para placas antigas com jumper —
+lembra dos recursos de hardware do módulo de barramentos?
+
+## Peripherals, senhas e defaults {.concept}
+
+::: {.chapter}
+Menus clássicos
+:::
+
+On-board: vídeo (UMA), som, serial COM1, paralela LPT1 (modo ECP).
+
+Senhas: incluir/alterar/excluir.
+
+**BIOS Defaults** = ponto de partida seguro ·
+**Write to CMOS and Exit** grava · **Do Not Write** abandona.
+
+## CMOS BATTERY STATE LOW {.example}
+
+::: {.chapter}
+Erros clássicos
+:::
+
+Bateria fraca → substituir a CR2032.
+
+Outros: CHECKSUM FAILURE · MEMORY SIZE MISMATCH ·
+Keyboard Error · FDD/FDC Failure · DMA Error...
+
+Vocabulário completo com beep codes e POST codes do acervo.
+
+## Upgrade de BIOS: por que assusta? {.question}
+
+::: {.chapter}
+Upgrade
+:::
+
+Regravar todo o firmware num processo de minutos.
+
+O que acontece se faltar energia no meio?
+
+## Upgrade seguro {.concept}
+
+::: {.chapter}
+Upgrade
+:::
+
+Arquivo **exato** para o modelo exato da placa · nobreak · nunca interromper.
+
+Hoje: atualização dentro do próprio Setup · **USB BIOS Flashback**
+(sem CPU!) · chips duplicados.
+
+## E o firmware das máquinas atuais? {.question}
+
+::: {.chapter}
+UEFI
+:::
+
+Tela azul textual virou interface gráfica com mouse.
+
+O que mais mudou do BIOS para cá?
+
+## BIOS → UEFI {.concept}
+
+::: {.chapter}
+UEFI
+:::
+
+| BIOS | UEFI |
+|---|---|
+| Textual, teclado | Gráfica, mouse |
+| MBR + setor de boot | **GPT + partição EFI** |
+| Sem verificação | **Secure Boot** |
+| Beep codes | LEDs de debug + POST display |
+| XMP inexistente | **XMP/EXPO** num clique |
+
+CSM/Legacy existe para dar boot no que é antigo.
+
+## Atividade do deck original {.activity}
+
+Configuração deixou o micro inoperante sem acesso ao Setup — e agora?
+
+*(Clear CMOS: jumper ou retirar a bateria com máquina desenergizada.)*
+
+Mais 6 questões no material escrito — todas respondíveis com este módulo.
+
+## Resumo {.section .lead}
+
+- Setup ↔ CMOS ↔ bateria; saia sempre gravando
+- Menus: Standard · Advanced · Chipset · Power · PnP · Peripherals
+- Erros clássicos: bateria, CMOS, periféricos
+- Upgrade: risco real; Flashback resolve
+- Hoje é UEFI: GPT, Secure Boot, LEDs — mas a BIOS legada ainda aparece
+
+[📖 Material completo](index.qmd){.slide-link} · [Acervo: Setup original](https://maxwellamaral.github.io/lessons/hardware/setup/setup/){.external}

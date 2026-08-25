@@ -1,0 +1,33 @@
+---
+title: "Setup: Firmware, POST e UEFI"
+subtitle: "Módulo de conhecimento: CMOS, menus clássicos, erros comuns e a evolução para UEFI"
+description: "O Setup da BIOS clássica (menus, bateria, erros, upgrade) contextualizado com o firmware atual: UEFI, Secure Boot e diagnóstico por LEDs."
+date: 2026-08-25
+lang: pt-BR
+format:
+  html:
+    toc: true
+---
+
+::: {.callout-tip}
+## Material da unidade
+
+- 🖥️ [Visualizar apresentação de slides](slides.qmd)
+:::
+
+::: {.callout-note}
+## Como esta unidade se encaixa no plano
+
+Assim como RAM e Barramentos, "Setup" não é uma aula autônoma no plano — é um
+**módulo de conhecimento reutilizável**, apoio direto das práticas de montagem,
+diagnóstico e instalação de sistemas.
+
+O acervo completo do site original continua disponível e preservado:
+[BIOS-Setup](https://maxwellamaral.github.io/lessons/hardware/setup/setup/) ·
+[Beep Codes](https://maxwellamaral.github.io/lessons/hardware/setup/beep_codes/) ·
+[POST Codes](https://maxwellamaral.github.io/lessons/hardware/setup/post_codes/) ·
+[Manutenção preventiva](https://maxwellamaral.github.io/lessons/hardware/setup/preventive/) ·
+[Corretiva](https://maxwellamaral.github.io/lessons/hardware/setup/corrective/).
+:::
+
+{{< include _content.qmd >}}

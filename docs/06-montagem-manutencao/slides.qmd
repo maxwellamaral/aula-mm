@@ -1,0 +1,177 @@
+---
+title: "Montagem e Manutenção de Microcomputadores"
+subtitle: "Ferramentas, desmontagem, montagem e roteiro de manutenção"
+author: "Prof. Me. Maxwell Anderson Ielpo do Amaral"
+institute: "IFPB — Campus João Pessoa"
+lang: pt-BR
+format:
+  revealjs:
+    theme: dark
+    slide-number: true
+    chalkboard: true
+    preview-links: auto
+    css: ../../assets/css/slides.css
+---
+
+## Montagem e Manutenção {.section .lead}
+
+Manutenção e Montagem de Computadores
+
+[📖 Acessar o conteúdo escrito da unidade](index.qmd){.slide-link}
+
+## O que pode queimar um chip sem ser ligado? {.question}
+
+::: {.chapter}
+Segurança
+:::
+
+Você toca numa placa, não vê faísca nenhuma...
+
+E o componente morre semanas depois. O que aconteceu?
+
+## ESD: o inimigo invisível {.concept}
+
+::: {.chapter}
+Segurança
+:::
+
+- **Descarga eletrostática** danifica sem sinal visível;
+- Descarregue-se no metal aterrado (ou use pulseira antiestática);
+- Segure placas **pelas bordas** — nunca pelos contatos;
+- Superfície organizada; embalagens antiestáticas até o uso.
+
+## Ferramentas {.concept}
+
+::: {.chapter}
+Ferramentas
+:::
+
+Multímetro · chave teste · fendas 3/16", 1/8" · soquetes 1/4", 3/16" ·
+Philips #0/#1 · **T15** (padrão atual) · extrator de IC · alicate · pinça ·
+pincel.
+
+**Acrescente hoje:** pulseira antiestática, pasta térmica, velcro/abraçadeiras,
+álcool isopropílico.
+
+## Por onde começa a desmontagem? {.question}
+
+::: {.chapter}
+Desmontagem
+:::
+
+Gabinete fechado, máquina funcionando. Qual o primeiro passo — e por quê?
+
+## Desmontando o micro {.concept}
+
+::: {.chapter}
+Desmontagem
+:::
+
+1. Desligar alimentação e cabos de força
+2. Periféricos externos → tampa do gabinete
+3. Placas off-board → conectores do gabinete → cabos *flat*
+4. Alimentação da fonte → cooler do processador
+5. Placa-mãe → RAM → CPU → armazenamento → fonte → limpeza
+
+*"Cabos flat" de hoje: SATA fino... ou nada (M.2 direto na placa).*
+
+## E na remontagem, o que nunca se esquece? {.question}
+
+::: {.chapter}
+Montagem
+:::
+
+CPU no lugar, tudo parafusado... e o micro não dá vídeo. O que falta?
+
+## Montando o micro {.concept}
+
+::: {.chapter}
+Montagem
+:::
+
+Gabinete → CPU (chave alinhada) → RAM (clique!) → placa-mãe →
+**pasta térmica + cooler** → ATX 24 pinos + **EPS da CPU** →
+armazenamento → painel frontal → GPU → periféricos → **conferir tudo**.
+
+Primeira inicialização: fans giram? LEDs de debug? Vídeo?
+
+## Depois do POST: Setup, SO, aplicativos {.concept}
+
+::: {.chapter}
+Montagem
+:::
+
+Setup configurado → sistema operacional instalado → aplicativos →
+**o micro está pronto!**
+
+## Um PC na bancada: por onde começar o diagnóstico? {.question}
+
+::: {.chapter}
+Manutenção
+:::
+
+Cliente diz "tá lento e travando". Antes de abrir o gabinete, o que examinar?
+
+## Roteiro: inspeção externa ❗ {.concept}
+
+::: {.chapter}
+Manutenção
+:::
+
+Cabo fora da tomada! Verificar: cabos firmes, periféricos,
+**aterramento**, tensões corretas, chave **110V/220V**,
+estabilizador/nobreak.
+
+Medir as saídas da fonte com multímetro.
+❗ Isolado e calçado — sempre.
+
+## Roteiro: inspeção interna {.concept}
+
+::: {.chapter}
+Manutenção
+:::
+
+Placas bem encaixadas · disco do sistema na 1ª porta SATA ·
+dissipadores firmes · **pasta térmica boa?** · bateria CMOS ·
+painel frontal correto.
+
+## Roteiro: Setup {.concept}
+
+::: {.chapter}
+Manutenção
+:::
+
+Data/hora erradas? Opções de desempenho ativas? PnP?
+**Sequência de boot**: instalando SO → pendrive primeiro,
+disco de destino em segundo.
+
+## Roteiro: software {.concept}
+
+::: {.chapter}
+Manutenção
+:::
+
+Antivírus atualizado (+ pendrives do cliente!) · temporários
+(`del ~*.* /s`) · drivers no Gerenciador de Dispositivos · resolução ·
+memória virtual (~2× RAM) · programas de inicialização
+(`CTRL+SHIFT+ESC` → Inicializar + Agendador).
+
+## Roteiro: periféricos e discos {.concept}
+
+::: {.chapter}
+Manutenção
+:::
+
+Som (grava e reproduz?) · rede/webcam · teclado ABNT (todas as teclas) ·
+mouse (todos os botões) · varredura nos discos · **desfragmentar só HDD** ·
+atualizar programas · organizar Área de Trabalho e menu Iniciar.
+
+16 passos = conserto **e** prevenção.
+
+## Resumo {.section .lead}
+
+- ESD antes de tudo; T15 é o padrão; documente enquanto desmonta
+- Pasta térmica nova a cada remontagem do cooler
+- Primeiro POST: fans + LEDs de debug + vídeo
+- Roteiro de 16 passos: externa → interna → Setup → software → discos
+- [📖 Unidade completa](index.qmd){.slide-link} · [Acervo: montagem](https://maxwellamaral.github.io/lessons/hardware/repair/disassembly/){.external}

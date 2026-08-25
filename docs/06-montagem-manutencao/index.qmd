@@ -1,0 +1,30 @@
+---
+title: "Montagem e Manutenção de Microcomputadores"
+subtitle: "Ferramentas, desmontagem, montagem e roteiro completo de manutenção"
+description: "Roteiros originais de montagem/desmontagem e o roteiro de manutenção preventiva em 16 passos, com camada moderna de segurança ESD e componentes atuais."
+date: 2026-08-25
+lang: pt-BR
+format:
+  html:
+    toc: true
+---
+
+::: {.callout-tip}
+## Material da unidade
+
+- 🖥️ [Visualizar apresentação de slides](slides.qmd)
+:::
+
+::: {.callout-note}
+## Como esta unidade se encaixa no plano
+
+No plano 2025.1, a montagem prática ocupa as **Aulas 22–24** e o diagnóstico e
+manutenção de hardware as **Aulas 28–30**. Esta unidade consolida os dois
+roteiros originais da disciplina que sustentam essas práticas.
+
+O acervo existente no site permanece como referência complementar:
+[Montagem e desmontagem](https://maxwellamaral.github.io/lessons/hardware/repair/disassembly/)
+e [Diagnóstico de problemas](https://maxwellamaral.github.io/lessons/hardware/repair/problems/).
+:::
+
+{{< include _content.qmd >}}

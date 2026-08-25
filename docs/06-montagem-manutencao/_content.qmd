@@ -1,0 +1,163 @@
+## Antes de qualquer parafuso: ESD {.unnumbered}
+
+::: {.callout-warning}
+## Segurança primeiro
+
+**Descarga eletrostática (ESD)** mata componentes silenciosamente — o dano
+nem sempre é imediato ou visível. Antes de abrir o gabinete:
+
+- Trabalhe sobre uma superfície rígida e organizada;
+- Descarregue-se tocando numa parte metálica aterrada do gabinete (ou use
+  pulseira antiestática);
+- Segure placas pelas bordas, nunca pelos contatos ou chips;
+- Deixe os módulos em embalagem antiestática até o momento do uso.
+:::
+
+## Ferramentas
+
+O kit original da disciplina cobre bem a prática:
+
+- Multímetro; chave teste;
+- Chaves de fenda 3/16" e 1/8"; fendas soquete 1/4" e 3/16";
+- Philips #0 e #1; torque **T15** (padrão atual dos gabinetes);
+- Extrator de IC; alicate de bico longo 5"; pinça;
+- Pincel para limpeza; tubo para acessórios; estojo.
+
+Na prática atual, acrescente: pulseira antiestática, abraçadeiras/velcro para
+* cable management*, pasta térmica de qualidade e um pano sem fiapos com álcool
+isopropílico.
+
+## Desmontando o micro
+
+Sequência original da disciplina:
+
+1. Desligar a alimentação; retirar cabos de força do gabinete e periféricos;
+2. Retirar periféricos externos (mouse, teclado, monitor etc.);
+3. Retirar os parafusos da tampa do gabinete;
+4. Desinstalar placas off-board (vídeo, som, outras);
+5. Desconectar conectores do gabinete na placa-mãe;
+6. Desconectar cabos *flat* (dados);
+7. Desconectar conectores da fonte de alimentação;
+8. Remover dissipador e ventoinha do processador;
+9. Desafixar a placa-mãe do chassi;
+10. Remover memória RAM e processador;
+11. Desafixar unidades de armazenamento (HDDs, SSDs, ópticas);
+12. Retirar a fonte; limpar tudo.
+
+::: {.callout-note}
+## Camada moderna
+
+"Cabos *flat*" hoje são cabos SATA finos e, cada vez mais, **nada**: SSDs
+M.2 ficam direto na placa-mãe, sem cabo de dados nem de energia. O passo 8
+ganhou importância — ao remover o cooler, a pasta térmica antiga precisa ser
+limpa (álcool isopropílico) e reaplicada na remontagem.
+:::
+
+## Montando o micro
+
+A sequência inversa, com pontos de atenção:
+
+1. Preparar o gabinete (espuma/placas, *standoffs* nos furos certos);
+2. Instalar processador na placa-mãe (alinhar marca/chave do socket);
+3. Instalar memória RAM (chave do módulo; travas até o clique);
+4. Fixar a placa-mãe no chassi;
+5. Pasta térmica + dissipador/ventoinha do processador;
+6. Conectar alimentações (ATX 24 pinos, EPS 4/8 pinos **da CPU**);
+7. Conectar dados e energia das unidades de armazenamento;
+8. Conectar periféricos on-board e painel frontal do gabinete
+   (PWR_SW, RESET_SW, HDD_LED, áudio HDA, USB);
+9. Instalar placa de vídeo e demais placas;
+10. Reconectar mouse, teclado, monitor — **e conferir tudo**.
+
+### Primeira inicialização
+
+Ligar pela primeira vez observando: fans giram? LEDs de debug/POST indicam
+algo? Vídeo aparece? Em seguida, configurar o
+[Setup/firmware](../07-setup/index.qmd), instalar o sistema operacional e os
+aplicativos — o micro está pronto.
+
+## Roteiro de manutenção (16 passos)
+
+O roteiro original da disciplina, usado também como **manutenção preventiva**
+para evitar problemas futuros.
+
+### 1–2. Inspeção externa
+
+❗ Retire o cabo de alimentação da tomada antes de mexer. Verifique:
+
+- Todos os cabos firmes e nos devidos lugares; periféricos conectados;
+- ❗ Tomada **com aterramento** e tensões corretas;
+- ❗ Chave 110V/220V da fonte na posição correta (se não for automática);
+- Estabilizador/nobreak na tensão correta;
+
+Recoloque o cabo e meça com multímetro as saídas da fonte e do
+estabilizador/nobreak, verificando cada tensão.
+
+❗ Sempre faça isto com proteção: isolado, calçados adequados.
+
+Confirme também teclado, mouse e monitor funcionando (na dúvida, teste-os em
+outro computador em perfeito estado).
+
+### Inspeção interna
+
+Com o equipamento desenergizado, verifique:
+
+- Instalação física e configuração das placas off-board;
+- Dispositivos de armazenamento corretamente conectados — o disco do sistema
+  na primeira porta SATA (ou equivalente); SSD/M.2 corretamente encaixados;
+- Dissipadores bem fixos; **pasta térmica do processador não ressecada**;
+- Bateria do CMOS em bom estado (multímetro);
+- Cabos do painel frontal corretamente ligados à placa-mãe.
+
+### Edição do Setup
+
+Com o manual da placa-mãe em mãos, procure os erros mais comuns:
+
+- Data e hora erradas (sintoma clássico de bateria fraca);
+- Opções de desempenho desabilitadas (cache, hyperthreading);
+- Configurações PnP, de processador e de barramentos;
+- **Sequência de boot**: instalando SO novo, pendrive/HDD externo primeiro;
+  o disco de destino em segundo.
+
+### Software: antivírus e limpeza
+
+4. Antivírus atualizado; achou vírus? Avise o cliente e desinfete também os
+   pendrives dele;
+5. Arquivos temporários: no Windows (`cmd` como administrador)
+   `dir ~*.* /s /w` e `del ~*.* /s`; no Linux, `cd /var/tmp` seguido de
+   exclusão criteriosa.
+
+### Drivers, vídeo e memória virtual
+
+6. No Gerenciador de Dispositivos: drivers todos instalados, vídeo específico
+   e atualizado, rede funcional, nenhum driver incorreto;
+7. Placa de vídeo configurada; Área de Trabalho na resolução apropriada;
+8. Memória virtual correta (referência prática: cerca do dobro da RAM).
+
+### Inicialização e periféricos
+
+9. Programas carregados na inicialização: `CTRL + SHIFT + ESC` → guia
+   **Inicializar** → desabilite os desnecessários; repita no **Agendador de
+   Tarefas**;
+10. Teste todos os periféricos: som (gravação e reprodução), Internet/rede,
+    webcam, teclado ABNT (todas as teclas!), mouse (velocidade, duplo clique,
+    todos os botões).
+
+### Discos e acabamento
+
+11. Varredura nos discos em busca de problemas;
+12. Desfragmentação — apenas se houver HDD (ver
+    [Armazenamento secundário](../03-discos-secundarios/index.qmd));
+13. Atualize os programas instalados (reduz falhas de segurança);
+14. Organize os atalhos da Área de Trabalho;
+15. Organize o menu Iniciar;
+16. Demais ajustes a gosto do usuário/cliente.
+
+## Resumo da unidade
+
+- ESD e segurança energizada ❗ antes de qualquer procedimento físico;
+- Kit de ferramentas completo; T15 é o padrão atual;
+- Desmontagem e montagem têm sequência lógica — documente enquanto desmonta;
+- Primeiro POST: observe fans, LEDs de debug e vídeo antes de seguir;
+- Roteiro de 16 passos cobre externa → interna → Setup → software → discos → acabamento;
+- Os roteiros servem tanto para conserto quanto para prevenção.

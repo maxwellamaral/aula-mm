@@ -13,7 +13,7 @@ import sys
 DEFAULT_CHECKS = {
     "index.html": ["Manutenção e Montagem", "Materiais"],
     "about.html": ["Maxwell Anderson", "IFPB"],
-    "docs/index.html": ["Aula 13", "Aula 14", "Aula 16", "Memória RAM", "Barramentos"],
+    "docs/index.html": ["Aula 13", "Aula 14", "Aula 16", "Memória RAM", "Barramentos", "Montagem", "Setup"],
     "docs/01-placa-mae/index.html": [
         "chipset", "Ponte norte", "HWiNFO",
         "Gerenciador de Dispositivos", "GA-945GCM-S2L",
@@ -35,6 +35,14 @@ DEFAULT_CHECKS = {
         "ISA", "AGP", "PCIe", "IRQ", "Plug and Play", "SATA",
     ],
     "docs/05-barramentos/slides.html": ["slideNumber", "chalkboard"],
+    "docs/06-montagem-manutencao/index.html": [
+        "ESD", "T15", "pasta térmica", "110V/220V", "Agendador", "desfragmentação",
+    ],
+    "docs/06-montagem-manutencao/slides.html": ["slideNumber", "chalkboard"],
+    "docs/07-setup/index.html": [
+        "CMOS", "CR2032", "AMI", "Phoenix", "Secure Boot", "Flashback",
+    ],
+    "docs/07-setup/slides.html": ["slideNumber", "chalkboard"],
 }
 
 IMG_RE = re.compile(r'(?:src|href)="([^"]+\.(?:png|jpe?g|gif|svg))"', re.I)
