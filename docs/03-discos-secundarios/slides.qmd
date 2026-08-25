@@ -39,6 +39,8 @@ Histórico
 - **1973 — IBM 3340 Winchester**: 30+30 MB, 30 ms — origem do "30/30"
 - Anos 1980: 10 MB custavam ~US$ 2.000
 
+![](/assets/images/03-discos-secundarios/slide03.jpeg){.nostretch fig-align="center" width="42%"}
+
 ## O que guarda seus dados quando o PC desliga? {.question}
 
 ::: {.chapter}
@@ -79,6 +81,8 @@ HDD
 - Cabeças **voam** sobre uma camada de ar
 - Ao desligar: **parking** — longe de MBR e setor de boot
 
+![](/assets/images/03-discos-secundarios/slide08.jpg){.nostretch fig-align="center" width="48%"}
+
 ## Setor, cluster, trilha, cilindro {.concept}
 
 ::: {.chapter}
@@ -89,6 +93,8 @@ Geometria
 - **Cluster** — menor unidade do SO; um cluster, um arquivo
 - **Trilha** — anel de setores; **Cilindro** — trilhas "iguais"
 - **MBR** — primeiro setor: tabela de partição + bootstrap (lido pelo BIOS)
+
+![](/assets/images/03-discos-secundarios/slide13.png){.nostretch fig-align="center" width="42%"}
 
 ## Por que o HD de "500 GB" mostra menos? {.question}
 
@@ -121,6 +127,8 @@ Memória flash, **sem partes móveis**: silencioso, resistente a choques,
 mais leve, menos energia, até 5.500 MB/s de leitura.
 
 Desvantagens: vida útil menor que HDD; custo alto em capacidades grandes.
+
+![](/assets/images/03-discos-secundarios/slide16.jpeg){.nostretch fig-align="center" width="36%"}
 
 ## Formatos e interfaces do SSD {.concept}
 

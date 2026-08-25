@@ -110,11 +110,41 @@ fabricante. No exemplo da GA-945GCM-S2L, a página de especificações informa o
 suporte a Intel Core 2, Pentium D e Pentium 4 com soquete **LGA 775**
 ([Gigabyte GA-945GCM-S2L](https://www.gigabyte.com/br/Motherboard/GA-945GCM-S2L-rev-10/sp#sp)).
 
-## Resumo da aula
+---
 
-- O processador executa cálculo e decisão; opera em binário; é fabricado por dopagem de silício;
-- Componentes: ULA, unidade de controle, registradores, MMU, FPU;
-- A evolução Intel mostra a transição de clock para núcleos/eficiência;
-- Famílias i3–i9 do material original precisam ser lidas como contexto histórico;
-- Sufixos modernos: K, F, H, U, T, G, X — significados atuais;
-- Identificação com software (HWiNFO/CPU-Z) ou pela serigrafia + página do fabricante.
+## Acervo visual do deck original {.unnumbered}
+
+Imagens do deck *Processadores* selecionadas na curadoria. Clique para ampliar.
+
+![slide2](/assets/images/02-processadores/slide02.jpeg){.lightbox width="31%"} ![processador](/assets/images/02-processadores/slide03.png){.lightbox width="31%"} ![slide4](/assets/images/02-processadores/slide04.png){.lightbox width="31%"}
+
+![slide5](/assets/images/02-processadores/slide05.png){.lightbox width="31%"} ![slide6](/assets/images/02-processadores/slide06.png){.lightbox width="31%"} ![memória](/assets/images/02-processadores/slide07.png){.lightbox width="31%"}
+
+![1](/assets/images/02-processadores/slide08.png){.lightbox width="31%"} ![evolução](/assets/images/02-processadores/slide12.jpeg){.lightbox width="31%"} ![arquitetura](/assets/images/02-processadores/slide19.jpeg){.lightbox width="31%"}
+
+![arquitetura](/assets/images/02-processadores/slide20.jpeg){.lightbox width="31%"} ![arquitetura](/assets/images/02-processadores/slide21.jpeg){.lightbox width="31%"} ![especificações](/assets/images/02-processadores/slide22.png){.lightbox width="31%"}
+
+![identificação](/assets/images/02-processadores/slide25.png){.lightbox width="31%"} ![identificação](/assets/images/02-processadores/slide26.png){.lightbox width="31%"} ![identificação](/assets/images/02-processadores/slide27.png){.lightbox width="31%"}
+
+![identificação](/assets/images/02-processadores/slide31.png){.lightbox width="31%"} ![identificação](/assets/images/02-processadores/slide32.png){.lightbox width="31%"} ![preços](/assets/images/02-processadores/slide33.png){.lightbox width="31%"}
+
+### Legendas
+
+- **Slide 2** — imagem do deck original
+- **Slide 3** — Processador Chip de silício, pouco maior que uma unha de bebê, é ligado aos…
+- **Slide 4** — imagem do deck original
+- **Slide 5** — imagem do deck original
+- **Slide 6** — imagem do deck original
+- **Slide 7** — Memória ROM de 1024 bits Memória para leitura e gravação (RAM) Controladora…
+- **Slide 8** — 1 2 3 4 Fonte: Entenda o Computador: microchips e microcomputadores.
+- **Slide 12** — Evolução dos processadores Intel Nome Data Transistores Mícrons Velocidade do…
+- **Slide 19** — Arquitetura básica (PC) Disponível em…
+- **Slide 20** — Arquitetura básica (smartphone) Imagem de placa-mãe Samsung Galaxy S8
+- **Slide 21** — Arquitetura básica (smartphone) Imagem de placa-mãe Raspberry Pi 3B
+- **Slide 22** — Especificações técnicas (mercado) Placa Mae Asus ROG Crosshair VIII Formula, X570…
+- **Slide 25** — Identificação de especificações técnicas com auxílio de software
+- **Slide 26** — Identificação de especificações técnicas com auxílio de software Marca e modelo…
+- **Slide 27** — Identificação de especificações técnicas com auxílio de software
+- **Slide 31** — Identificação de especificações técnicas sem auxílio de software
+- **Slide 32** — Identificação de especificações técnicas sem auxílio de software Suporte ao…
+- **Slide 33** — Preços (2021) Ver mais em processador intel - Google Shopping

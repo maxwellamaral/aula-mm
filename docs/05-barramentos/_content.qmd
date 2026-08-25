@@ -84,10 +84,45 @@ Com o sistema funcionando, HWiNFO e CPU-Z listam a árvore PCI: quais slots
 estão ocupados, em que geração/largura cada dispositivo negocia o link —
 útil, por exemplo, para descobrir por que uma GPU roda a x8 em vez de x16.
 
-## Resumo do módulo
+---
 
-- Barramento = via de comunicação; o barramento local liga CPU ↔ RAM ↔ chipset e não é padronizado;
-- Evolução: ISA → EISA → VLB → PCI → AGP → **PCIe**; ATA → **SATA**; USB 2.0 → 3.x;
-- E/S e IRQ são os recursos que permitem CPU ↔ periférico; Plug and Play automatizou isso;
-- A especificação da placa-mãe é um mapa de barramentos: slots, M.2, SATA, USB;
-- Ferramentas como HWiNFO/CPU-Z revelam a negociação real dos links.
+## Acervo visual do deck original {.unnumbered}
+
+Imagens do deck *Barramentos* selecionadas na curadoria. Clique para ampliar.
+
+![(sem](/assets/images/05-barramentos/slide02.jpeg){.lightbox width="31%"} ![slide3](/assets/images/05-barramentos/slide03.jpeg){.lightbox width="31%"} ![barramentos](/assets/images/05-barramentos/slide04.jpg){.lightbox width="31%"}
+
+![(sem](/assets/images/05-barramentos/slide05.jpeg){.lightbox width="31%"} ![(sem](/assets/images/05-barramentos/slide08.jpeg){.lightbox width="31%"} ![tipos](/assets/images/05-barramentos/slide09.jpeg){.lightbox width="31%"}
+
+![barramento](/assets/images/05-barramentos/slide10.jpg){.lightbox width="31%"} ![barramento](/assets/images/05-barramentos/slide11.jpg){.lightbox width="31%"} ![barramento](/assets/images/05-barramentos/slide12.jpg){.lightbox width="31%"}
+
+![barramento](/assets/images/05-barramentos/slide13.jpeg){.lightbox width="31%"} ![barramento](/assets/images/05-barramentos/slide14.jpg){.lightbox width="31%"} ![barramento](/assets/images/05-barramentos/slide15.jpg){.lightbox width="31%"}
+
+![barramento](/assets/images/05-barramentos/slide16.jpg){.lightbox width="31%"} ![barramento](/assets/images/05-barramentos/slide17.jpg){.lightbox width="31%"} ![barramento](/assets/images/05-barramentos/slide18.jpg){.lightbox width="31%"}
+
+![barramento](/assets/images/05-barramentos/slide19.jpg){.lightbox width="31%"} ![onde](/assets/images/05-barramentos/slide21.png){.lightbox width="31%"} ![placa-mãe](/assets/images/05-barramentos/slide23.jpeg){.lightbox width="31%"}
+
+![especificações](/assets/images/05-barramentos/slide24.png){.lightbox width="31%"} ![identificação](/assets/images/05-barramentos/slide31.png){.lightbox width="31%"}
+
+### Legendas
+
+- **Slide 2** — (sem texto)
+- **Slide 3** — imagem do deck original
+- **Slide 4** — Barramentos O barramento é uma via de comunicação O principal barramento é o…
+- **Slide 5** — (sem texto)
+- **Slide 8** — (sem texto)
+- **Slide 9** — Tipos de barramentos Norma Largura do barramento (bits) Velocidade do barramento…
+- **Slide 10** — Barramento ISA
+- **Slide 11** — Barramento ISA
+- **Slide 12** — Barramento VESA
+- **Slide 13** — Barramento PCI
+- **Slide 14** — Barramento PCI e ISA
+- **Slide 15** — Barramento PCI
+- **Slide 16** — Barramento AGP
+- **Slide 17** — Barramento AMR
+- **Slide 18** — Barramento USB
+- **Slide 19** — Barramento USB
+- **Slide 21** — Onde são instaladas?
+- **Slide 23** — Placa-mãe Silva, R.
+- **Slide 24** — Especificações técnicas (mercado) Placa Mae Asus ROG Crosshair VIII Formula, X570…
+- **Slide 31** — Identificação de especificações técnicas com auxílio de software

@@ -40,7 +40,9 @@ Fundamentos
 - Aceita dados digitais, processa conforme instruções, devolve resultados;
 - Opera no **sistema binário**.
 
-## Como se fabrica um processador? {.concept}
+![](/assets/images/02-processadores/slide03.png){.nostretch fig-align="center" width="38%"}
+
+## Como se fabrica um processador? {.question}
 
 ::: {.chapter}
 Fundamentos
@@ -72,6 +74,8 @@ Componentes
 - **MMU** — gerenciamento de memória
 - **FPU** — ponto flutuante (decimais)
 
+![](/assets/images/02-processadores/slide07.png){.nostretch fig-align="center" width="42%"}
+
 ## 6.000 → 731 milhões de transistores {.example}
 
 ::: {.chapter}
@@ -85,6 +89,8 @@ Evolução
 | 2000 | Pentium 4 | 42 mi |
 | 2007 | Core 2 Duo | 820 mi |
 | 2008 | Core i7 | 731 mi |
+
+![](/assets/images/02-processadores/slide12.jpeg){.nostretch fig-align="center" width="42%"}
 
 ## O ponto de virada da evolução {.concept}
 
@@ -159,6 +165,9 @@ Identificação
 
 **Sem software:** serigrafia + página do fabricante →
 ex.: GA-945GCM-S2L suporta Core 2/Pentium D/P4, soquete **LGA 775**.
+
+![](/assets/images/02-processadores/slide25.png){.nostretch fig-align="center" width="40%"}
+![](/assets/images/02-processadores/slide32.png){.nostretch fig-align="center" width="30%"}
 
 ## Resumo {.section .lead}
 

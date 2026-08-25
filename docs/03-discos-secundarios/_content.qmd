@@ -109,10 +109,44 @@ tratado na aula de particionamento, sistemas de arquivos e formatação
 (Aula 19 do plano).
 :::
 
-## Resumo da aula
+---
 
-- HDD: memória de massa não volátil; lacrado; cabeças voando sobre o disco; parking ao desligar;
-- Geometria: setor (512 B) → cluster → trilha → cilindro; MBR no primeiro setor;
-- Medidas binárias (KiB/MiB/GiB) explicam a diferença de capacidade anunciada × reportada;
-- SSD: flash, sem partes móveis; formatos 2,5"/M.2/mSATA/U.2; interfaces SATA × NVMe;
-- Manutenção preventiva: desfragmentação (só HDD), verificação de erros e análise SMART.
+## Acervo visual do deck original {.unnumbered}
+
+Imagens do deck *Armazenamento secundário* selecionadas na curadoria. Clique para ampliar.
+
+![slide2](/assets/images/03-discos-secundarios/slide02.jpeg){.lightbox width="31%"} ![histórico](/assets/images/03-discos-secundarios/slide03.jpeg){.lightbox width="31%"} ![histórico](/assets/images/03-discos-secundarios/slide04.png){.lightbox width="31%"}
+
+![disco](/assets/images/03-discos-secundarios/slide07.png){.lightbox width="31%"} ![funcionamento](/assets/images/03-discos-secundarios/slide08.jpg){.lightbox width="31%"} ![geometria](/assets/images/03-discos-secundarios/slide13.png){.lightbox width="31%"}
+
+![solid-state](/assets/images/03-discos-secundarios/slide16.jpeg){.lightbox width="31%"} ![solid-state](/assets/images/03-discos-secundarios/slide19.png){.lightbox width="31%"} ![solid-state](/assets/images/03-discos-secundarios/slide20.png){.lightbox width="31%"}
+
+![identificação](/assets/images/03-discos-secundarios/slide22.png){.lightbox width="31%"} ![manutenção](/assets/images/03-discos-secundarios/slide24.jpeg){.lightbox width="31%"} ![manutenção](/assets/images/03-discos-secundarios/slide25.jpeg){.lightbox width="31%"}
+
+![manutenção](/assets/images/03-discos-secundarios/slide26.png){.lightbox width="31%"} ![manutenção](/assets/images/03-discos-secundarios/slide27.png){.lightbox width="31%"} ![manutenção](/assets/images/03-discos-secundarios/slide28.png){.lightbox width="31%"}
+
+![manutenção](/assets/images/03-discos-secundarios/slide30.png){.lightbox width="31%"} ![manutenção](/assets/images/03-discos-secundarios/slide31.png){.lightbox width="31%"} ![manutenção](/assets/images/03-discos-secundarios/slide32.png){.lightbox width="31%"}
+
+![manutenção](/assets/images/03-discos-secundarios/slide33.png){.lightbox width="31%"}
+
+### Legendas
+
+- **Slide 2** — imagem do deck original
+- **Slide 3** — Histórico O primeiro disco rígido foi construído pela IBM em 1956 , e foi lançado…
+- **Slide 4** — Histórico
+- **Slide 7** — Disco Rígido (HDD) É o componente mais importante de um sistema computacional!!!
+- **Slide 8** — Funcionamento interno de um HDD
+- **Slide 13** — Geometria do HDD No setor de boot é registrado onde o sistema operacional está…
+- **Slide 16** — Solid-state Drive ( SSD ) Parte interna do SSD 840 EVO (Foto: Divulgação/Samsung)
+- **Slide 19** — Solid-state Drive (SSD) Tipos conforme o formato 2,5 polegadas Forma similar aos…
+- **Slide 20** — Solid-state Drive (SSD) Tipos conforme o formato mSATA mSATA ou mini-SATA , se…
+- **Slide 22** — Identificação de especificações técnicas com auxílio de software
+- **Slide 24** — Manutenção preventiva
+- **Slide 25** — Manutenção preventiva
+- **Slide 26** — Manutenção preventiva Desfragmentação de arquivos
+- **Slide 27** — Manutenção preventive Desfragmentação no Windows
+- **Slide 28** — Manutenção preventiva Verificação de erros de disco
+- **Slide 30** — Manutenção preventiva Análise de estado Analisa a condição de cada disco no sistema.
+- **Slide 31** — Manutenção preventiva Análise de estado Analisa a condição de cada disco no sistema.
+- **Slide 32** — Manutenção preventiva Análise de estado Analisa a condição de cada disco no sistema.
+- **Slide 33** — Manutenção preventiva Análise de estado Analisa a condição de cada disco no sistema.

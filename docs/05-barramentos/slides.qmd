@@ -73,6 +73,8 @@ AGP marrom com trava · **PCIe** x1/x4/x8/x16.
 
 Identificar slots é "ler a história" da placa.
 
+![](/assets/images/05-barramentos/slide10.jpg){.nostretch width="21%"} ![](/assets/images/05-barramentos/slide15.jpg){.nostretch width="21%"} ![](/assets/images/05-barramentos/slide16.jpg){.nostretch width="21%"} ![](/assets/images/05-barramentos/slide18.jpg){.nostretch width="21%"}
+
 ## Como um periférico chama a atenção da CPU? {.question}
 
 ::: {.chapter}
@@ -111,6 +113,8 @@ Prática
 HWiNFO/CPU-Z mostram a árvore PCI e a **negociação real** de cada link.
 
 Slot compartilhado, geração antiga ou lane defeituosa — o link conta.
+
+![](/assets/images/05-barramentos/slide31.png){.nostretch fig-align="center" width="42%"}
 
 ## Resumo {.section .lead}
 

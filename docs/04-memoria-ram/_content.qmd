@@ -83,11 +83,40 @@ A troca de módulo é uma das manutenções mais simples: desligue, desconecte d
 energia, libere as travas do slot, alinhe a chave do módulo, pressione até
 ouvir o clique das travas. **Atenção à eletricidade estática (ESD)**.
 
-## Resumo do módulo
+---
 
-- RAM = área de trabalho do sistema; SO e programas precisam dela;
-- DRAM (capacitores, refresh, densa) para memória principal; SRAM (flip-flops, rápida) para caches;
-- Gerações: DDR3 → DDR4 → DDR5; a velocidade efetiva é limitada pelo elo mais fraco;
-- MT/s × 8 = notação PC (PC3-12800 ↔ 1.600 MT/s);
-- Memória virtual usa o disco quando a RAM satura;
-- Dual channel dobra a banda disponível; identificação com HWiNFO/CPU-Z ou rótulos.
+## Acervo visual do deck original {.unnumbered}
+
+Imagens do deck *Memória RAM* selecionadas na curadoria. Clique para ampliar.
+
+![slide2](/assets/images/04-memoria-ram/slide02.png){.lightbox width="31%"} ![slide3](/assets/images/04-memoria-ram/slide03.jpeg){.lightbox width="31%"} ![memória](/assets/images/04-memoria-ram/slide04.jpeg){.lightbox width="31%"}
+
+![memória](/assets/images/04-memoria-ram/slide06.jpeg){.lightbox width="31%"} ![memória](/assets/images/04-memoria-ram/slide07.png){.lightbox width="31%"} ![(sem](/assets/images/04-memoria-ram/slide08.png){.lightbox width="31%"}
+
+![tipos](/assets/images/04-memoria-ram/slide10.png){.lightbox width="31%"} ![conheça](/assets/images/04-memoria-ram/slide11.jpeg){.lightbox width="31%"} ![onde](/assets/images/04-memoria-ram/slide13.png){.lightbox width="31%"}
+
+![placa-mãe](/assets/images/04-memoria-ram/slide14.jpeg){.lightbox width="31%"} ![especificações](/assets/images/04-memoria-ram/slide15.png){.lightbox width="31%"} ![identificação](/assets/images/04-memoria-ram/slide18.png){.lightbox width="31%"}
+
+![(sem](/assets/images/04-memoria-ram/slide19.png){.lightbox width="31%"} ![identificação](/assets/images/04-memoria-ram/slide22.jpeg){.lightbox width="31%"} ![identificação](/assets/images/04-memoria-ram/slide24.png){.lightbox width="31%"}
+
+![identificação](/assets/images/04-memoria-ram/slide25.png){.lightbox width="31%"} ![preços](/assets/images/04-memoria-ram/slide26.png){.lightbox width="31%"}
+
+### Legendas
+
+- **Slide 2** — imagem do deck original
+- **Slide 3** — imagem do deck original
+- **Slide 4** — Memória RAM É na memória RAM que o sistema operacional é carregado .
+- **Slide 6** — Memória RAM Atualmente , estamos no DDR4 que atinge uma velocidade que varia de…
+- **Slide 7** — Memória RAM O DDR de 1.600 MT/s está representado em milhões de bytes por segundo.
+- **Slide 8** — (sem texto)
+- **Slide 10** — Tipos de memórias RAM Memória Dinâmica Feita com capacitores Barata Fácil…
+- **Slide 11** — Conheça a evolução das memórias RAM (sapo.pt)
+- **Slide 13** — Onde são instaladas?
+- **Slide 14** — Placa-mãe Silva, R.
+- **Slide 15** — Especificações técnicas (mercado) Placa Mae Asus ROG Crosshair VIII Formula, X570…
+- **Slide 18** — Identificação de especificações técnicas com auxílio de software
+- **Slide 19** — (sem texto)
+- **Slide 22** — Identificação de especificações técnicas sem auxílio de software
+- **Slide 24** — Identificação de especificações técnicas sem auxílio de software
+- **Slide 25** — Identificação de especificações técnicas sem auxílio de software Suporte a…
+- **Slide 26** — Preços (2021) Ver mais em memoria ram preços - Google Shopping
