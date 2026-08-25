@@ -49,8 +49,8 @@ Fundamentos
 Fundamentos
 :::
 
-![](/assets/images/01-placa-mae/slide07.jpeg){.nostretch fig-align="center" width="30%"}
-![](/assets/images/01-placa-mae/slide08.jpeg){.nostretch fig-align="center" width="35%"}
+![](/assets/images/01-placa-mae/slide07.jpeg){.nostretch fig-align="center" width="24%"}
+![](/assets/images/01-placa-mae/slide08.jpeg){.nostretch fig-align="center" width="30%"}
 
 Smartphone (componentes soldados) · Raspberry Pi 3B (SoC + GPIO)
 
