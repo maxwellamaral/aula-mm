@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.33">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="História da computação para o técnico: do ábaco à Máquina Analítica, ENIAC, Von Neumann, transistores e o estado sólido.">
+
+<title>Origem do Computador – Manutenção e Montagem de Computadores</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-71749a6f3489db907084b58b23eaad11.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-8baeb954ebdb4ed398b601a160f74a25.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../assets/css/styles.css">
+</head>
+
+<body class="nav-fixed quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Manutenção e Montagem de Computadores</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Procurar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Alternar de navegação" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Início</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../docs/index.html"> 
+<span class="menu-text">Aulas &amp; Materiais</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">Sobre</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/maxwellamaral/aula-mm"> <i class="bi bi-github" role="img" aria-label="Repositório no GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Nesta página</h2>
+   
+  <ul>
+  <li><a href="#guia-de-introdução-ao-hardware-da-mecânica-ao-nvme-edição-2026" id="toc-guia-de-introdução-ao-hardware-da-mecânica-ao-nvme-edição-2026" class="nav-link active" data-scroll-target="#guia-de-introdução-ao-hardware-da-mecânica-ao-nvme-edição-2026">Guia de Introdução ao Hardware: Da Mecânica ao NVMe (Edição 2026)</a>
+  <ul class="collapse">
+  <li><a href="#sumário" id="toc-sumário" class="nav-link" data-scroll-target="#sumário">Sumário</a></li>
+  <li><a href="#conceitos-básicos-para-o-técnico" id="toc-conceitos-básicos-para-o-técnico" class="nav-link" data-scroll-target="#conceitos-básicos-para-o-técnico">1. Conceitos Básicos para o Técnico</a></li>
+  <li><a href="#a-evolução-do-hardware-onde-tudo-começou" id="toc-a-evolução-do-hardware-onde-tudo-começou" class="nav-link" data-scroll-target="#a-evolução-do-hardware-onde-tudo-começou">2. A Evolução do Hardware: Onde Tudo Começou</a>
+  <ul class="collapse">
+  <li><a href="#dos-cálculos-manuais-à-mecânica" id="toc-dos-cálculos-manuais-à-mecânica" class="nav-link" data-scroll-target="#dos-cálculos-manuais-à-mecânica">Dos Cálculos Manuais à Mecânica</a></li>
+  <li><a href="#o-pai-da-computação-e-a-primeira-programadora" id="toc-o-pai-da-computação-e-a-primeira-programadora" class="nav-link" data-scroll-target="#o-pai-da-computação-e-a-primeira-programadora">O Pai da Computação e a Primeira Programadora</a></li>
+  </ul></li>
+  <li><a href="#a-era-eletrônica-válvulas-e-gigantes" id="toc-a-era-eletrônica-válvulas-e-gigantes" class="nav-link" data-scroll-target="#a-era-eletrônica-válvulas-e-gigantes">3. A Era Eletrônica: Válvulas e Gigantes</a>
+  <ul class="collapse">
+  <li><a href="#o-gigante-eniac-1946" id="toc-o-gigante-eniac-1946" class="nav-link" data-scroll-target="#o-gigante-eniac-1946">O Gigante ENIAC (1946)</a></li>
+  <li><a href="#o-univac-i-1951" id="toc-o-univac-i-1951" class="nav-link" data-scroll-target="#o-univac-i-1951">O UNIVAC I (1951)</a></li>
+  </ul></li>
+  <li><a href="#arquiteturas-fundamentais-o-legado-de-von-neumann-e-turing" id="toc-arquiteturas-fundamentais-o-legado-de-von-neumann-e-turing" class="nav-link" data-scroll-target="#arquiteturas-fundamentais-o-legado-de-von-neumann-e-turing">4. Arquiteturas Fundamentais: O Legado de Von Neumann e Turing</a>
+  <ul class="collapse">
+  <li><a href="#componentes-da-arquitetura-de-von-neumann" id="toc-componentes-da-arquitetura-de-von-neumann" class="nav-link" data-scroll-target="#componentes-da-arquitetura-de-von-neumann">Componentes da Arquitetura de Von Neumann</a></li>
+  <li><a href="#alan-turing-e-o-automatic-computing-engine-ace" id="toc-alan-turing-e-o-automatic-computing-engine-ace" class="nav-link" data-scroll-target="#alan-turing-e-o-automatic-computing-engine-ace">Alan Turing e o Automatic Computing Engine (ACE)</a></li>
+  </ul></li>
+  <li><a href="#a-revolução-do-estado-sólido-transistores-e-circuitos-integrados" id="toc-a-revolução-do-estado-sólido-transistores-e-circuitos-integrados" class="nav-link" data-scroll-target="#a-revolução-do-estado-sólido-transistores-e-circuitos-integrados">5. A Revolução do Estado Sólido: Transistores e Circuitos Integrados</a>
+  <ul class="collapse">
+  <li><a href="#do-transistor-ao-microprocessador" id="toc-do-transistor-ao-microprocessador" class="nav-link" data-scroll-target="#do-transistor-ao-microprocessador">Do Transistor ao Microprocessador</a></li>
+  </ul></li>
+  <li><a href="#evolução-tecnológica-do-armazenamento-e-memória" id="toc-evolução-tecnológica-do-armazenamento-e-memória" class="nav-link" data-scroll-target="#evolução-tecnológica-do-armazenamento-e-memória">6. Evolução Tecnológica do Armazenamento e Memória</a>
+  <ul class="collapse">
+  <li><a href="#o-declínio-dos-discos-rígidos-e-a-ascensão-do-nvme" id="toc-o-declínio-dos-discos-rígidos-e-a-ascensão-do-nvme" class="nav-link" data-scroll-target="#o-declínio-dos-discos-rígidos-e-a-ascensão-do-nvme">O Declínio dos Discos Rígidos e a Ascensão do NVMe</a></li>
+  </ul></li>
+  <li><a href="#o-salto-para-o-século-xxi" id="toc-o-salto-para-o-século-xxi" class="nav-link" data-scroll-target="#o-salto-para-o-século-xxi">7. O Salto para o Século XXI</a>
+  <ul class="collapse">
+  <li><a href="#desafios-de-manutenção-atuais" id="toc-desafios-de-manutenção-atuais" class="nav-link" data-scroll-target="#desafios-de-manutenção-atuais">Desafios de Manutenção Atuais:</a></li>
+  </ul></li>
+  <li><a href="#referências-citadas" id="toc-referências-citadas" class="nav-link" data-scroll-target="#referências-citadas">Referências citadas</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Origem do Computador</h1>
+<p class="subtitle lead">Da mecânica ao NVMe — edição 2026</p>
+</div>
+
+<div>
+  <div class="description">
+    História da computação para o técnico: do ábaco à Máquina Analítica, ENIAC, Von Neumann, transistores e o estado sólido.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Material da unidade
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>🖥️ <a href="../../docs/origem-computador/slides.html">Visualizar apresentação de slides</a></li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Proveniência
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Material migrado integralmente do acervo original (“Guia de Introdução ao Hardware: Da Mecânica ao NVMe — Edição 2026”, fev/2026). A versão completa com imagens originais permanece em <a href="https://maxwellamaral.github.io/lessons/hardware/intro/origin/">Origem do computador (site antigo)</a>.</p>
+</div>
+</div>
+<p>Criado em Fevereiro de 2026 por <em>Maxwell Anderson</em></p>
+<section id="guia-de-introdução-ao-hardware-da-mecânica-ao-nvme-edição-2026" class="level1">
+<h1>Guia de Introdução ao Hardware: Da Mecânica ao NVMe (Edição 2026)</h1>
+<p>Este material é destinado a alunos que estão iniciando sua jornada no suporte técnico. Aqui, vamos desmistificar termos como “arquivo”, “RAM” e “sistema operacional”, conectando a história aos componentes modernos que montamos hoje.</p>
+<hr>
+<section id="sumário" class="level2">
+<h2 class="anchored" data-anchor-id="sumário">Sumário</h2>
+<ul>
+<li><a href="#guia-de-introdução-ao-hardware-da-mecânica-ao-nvme-edição-2026">Guia de Introdução ao Hardware: Da Mecânica ao NVMe (Edição 2026)</a>
+<ul>
+<li><a href="#sumário">Sumário</a></li>
+<li><a href="#1-conceitos-básicos-para-o-técnico-conceitos-basicos">1. Conceitos Básicos para o Técnico</a></li>
+<li><a href="#2-a-evolução-do-hardware-onde-tudo-começou-evolucao-hardware">2. A Evolução do Hardware: Onde Tudo Começou</a>
+<ul>
+<li><a href="#dos-cálculos-manuais-à-mecânica-calculos-manuais">Dos Cálculos Manuais à Mecânica</a></li>
+<li><a href="#o-pai-da-computação-e-a-primeira-programadora-pai-computacao">O Pai da Computação e a Primeira Programadora</a></li>
+</ul></li>
+<li><a href="#3-a-era-eletrônica-válvulas-e-gigantes-era-eletronica">3. A Era Eletrônica: Válvulas e Gigantes</a>
+<ul>
+<li><a href="#o-gigante-eniac-1946-eniac">O Gigante ENIAC (1946)</a></li>
+<li><a href="#o-univac-i-1951-univac">O UNIVAC I (1951)</a></li>
+</ul></li>
+<li><a href="#4-arquiteturas-fundamentais-o-legado-de-von-neumann-e-turing-von-neumann">4. Arquiteturas Fundamentais: O Legado de Von Neumann e Turing</a>
+<ul>
+<li><a href="#componentes-da-arquitetura-de-von-neumann-componentes-von-neumann">Componentes da Arquitetura de Von Neumann</a></li>
+<li><a href="#alan-turing-e-o-automatic-computing-engine-ace-alan-turing">Alan Turing e o Automatic Computing Engine (ACE)</a></li>
+</ul></li>
+<li><a href="#5-a-revolução-do-estado-sólido-transistores-e-circuitos-integrados-revolucao-solido">5. A Revolução do Estado Sólido: Transistores e Circuitos Integrados</a>
+<ul>
+<li><a href="#do-transistor-ao-microprocessador">Do Transistor ao Microprocessador</a></li>
+</ul></li>
+<li><a href="#6-evolução-tecnológica-do-armazenamento-e-memória-evolucao-armazenamento">6. Evolução Tecnológica do Armazenamento e Memória</a>
+<ul>
+<li><a href="#o-declínio-dos-discos-rígidos-e-a-ascensão-do-nvme-nvme">O Declínio dos Discos Rígidos e a Ascensão do NVMe</a></li>
+</ul></li>
+<li><a href="#7-o-salto-para-o-século-xxi-seculo-xxi">7. O Salto para o Século XXI</a>
+<ul>
+<li><a href="#desafios-de-manutenção-atuais">Desafios de Manutenção Atuais:</a></li>
+</ul></li>
+<li><a href="#referências-citadas">Referências citadas</a></li>
+</ul></li>
+</ul>
+<hr>
+</section>
+<section id="conceitos-básicos-para-o-técnico" class="level2">
+<h2 class="anchored" data-anchor-id="conceitos-básicos-para-o-técnico">1. Conceitos Básicos para o Técnico</h2>
+<p>Antes de abrirmos um computador, precisamos entender o que acontece “dentro” dos chips:</p>
+<ul>
+<li><strong>Arquivo:</strong> É a unidade básica de armazenamento. Tudo no computador (uma foto, um texto, um programa) é salvo como um arquivo.</li>
+<li><strong>Memória RAM:</strong> É onde o computador “anota” o que está fazendo no momento. É rápida, mas apaga tudo quando você desliga (volátil).</li>
+<li><strong>Sistema Operacional (SO):</strong> É o mestre de obras (ex: Windows 11/12 ou Linux). Ele gerencia o hardware e permite que o usuário use os programas.</li>
+<li><strong>Armazenamento (SSD/NVMe):</strong> É onde seus arquivos moram permanentemente. Em 2026, abandonamos o uso de HDDs para o sistema operacional devido à lentidão.</li>
+</ul>
+<hr>
+</section>
+<section id="a-evolução-do-hardware-onde-tudo-começou" class="level2">
+<h2 class="anchored" data-anchor-id="a-evolução-do-hardware-onde-tudo-começou">2. A Evolução do Hardware: Onde Tudo Começou</h2>
+<section id="dos-cálculos-manuais-à-mecânica" class="level3">
+<h3 class="anchored" data-anchor-id="dos-cálculos-manuais-à-mecânica">Dos Cálculos Manuais à Mecânica</h3>
+<p>A informática nasceu da necessidade de precisão. O <strong>Ábaco</strong> (3000 a.C.) foi o primeiro “hardware” de cálculo. Séculos depois, em 1642, <strong>Blaise Pascal</strong> criou a <strong>Pascalina</strong>, uma calculadora mecânica de engrenagens para somar e subtrair.</p>
+<p><strong>Detalhamento histórico:</strong></p>
+<p>A história da computação é, fundamentalmente, a história da busca pela precisão. O início dessa jornada remonta à Suméria em 4000 a.C., onde o registro de transações comerciais em tabletes de argila estabeleceu a necessidade de persistência de dados.</p>
+<p>A invenção do ábaco na Babilônia, por volta de 3000 a.C., representou a primeira interface de hardware dedicada ao processamento aritmético, utilizando a posição física de objetos para representar valores numéricos.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="https://maxwellamaral.github.io/assets/images/lessons/mm/abaco.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Abaco"><img src="https://maxwellamaral.github.io/assets/images/lessons/mm/abaco.jpg" class="img-fluid figure-img" alt="Abaco"></a></p>
+<figcaption>Abaco</figcaption>
+</figure>
+</div>
+</section>
+<section id="o-pai-da-computação-e-a-primeira-programadora" class="level3">
+<h3 class="anchored" data-anchor-id="o-pai-da-computação-e-a-primeira-programadora">O Pai da Computação e a Primeira Programadora</h3>
+<p>No século XIX, <strong>Charles Babbage</strong> projetou duas máquinas fundamentais:</p>
+<p><strong>Máquina Diferencial:</strong> Focada em calcular tabelas matemáticas sem erros humanos.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="https://maxwellamaral.github.io/assets/images/lessons/mm/maquina_diferencial.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="alt text"><img src="https://maxwellamaral.github.io/assets/images/lessons/mm/maquina_diferencial.jpg" class="img-fluid figure-img" alt="alt text"></a></p>
+<figcaption>alt text</figcaption>
+</figure>
+</div>
+<p><strong>Contexto histórico:</strong></p>
+<blockquote class="blockquote">
+<p>A Máquina Analítica foi o primeiro computador programável de propósito geral jamais concebido, antecedendo os computadores eletrônicos por mais de um século. Seu design separou o conceito de processamento (executar operações) do armazenamento (guardar dados), um princípio que permanece no cerne da arquitetura de Von Neumann e dos computadores modernos.</p>
+</blockquote>
+<p><a href="https://www.youtube.com/watch?v=A41zYYOe4Do">▶ Assistir no YouTube</a></p>
+<p><strong>Máquina Analítica:</strong> O verdadeiro antepassado do PC moderno. Ela já separava o processamento (“moinho”) do armazenamento (“armazém”).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="https://maxwellamaral.github.io/assets/images/lessons/mm/calculadora_pascal.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="alt text"><img src="https://maxwellamaral.github.io/assets/images/lessons/mm/calculadora_pascal.jpg" class="img-fluid figure-img" alt="alt text"></a></p>
+<figcaption>alt text</figcaption>
+</figure>
+</div>
+<p><strong>Ada Lovelace</strong>, colega de Babbage, percebeu que essa máquina poderia processar mais do que números, incluindo música e símbolos, tornando-se a primeira programadora da história ao escrever o primeiro algoritmo.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="https://maxwellamaral.github.io/assets/images/lessons/mm/ada.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="alt text"><img src="https://maxwellamaral.github.io/assets/images/lessons/mm/ada.jpg" class="img-fluid figure-img" alt="alt text"></a></p>
+<figcaption>alt text</figcaption>
+</figure>
+</div>
+<p><strong>Contexto histórico:</strong></p>
+<blockquote class="blockquote">
+<p>No entanto, o salto para a automação real ocorreu apenas no século XVII. Blaise Pascal, em 1642, desenvolveu a Pascalene, um dispositivo de engrenagens projetado para auxiliar seu pai em cálculos fiscais.<a href="#ref-1">[1]</a> Embora a Pascalene fosse limitada a operações de adição e subtração e apresentasse baixa confiabilidade mecânica, ela introduziu o conceito de transporte automático de dígitos, o precursor do “carry” em somadores binários modernos.<a href="#ref-2">[2]</a> Gottfried Wilhelm von Leibniz aprimorou essa visão em 1673 com a invenção da Step Reckoner, que utilizava o princípio do tambor escalonado para realizar as quatro operações aritméticas e extrair raízes quadradas, consolidando a mecânica como um meio viável para a execução de algoritmos complexos.<a href="#ref-2">[2]</a></p>
+<p>Babbage, frequentemente referido como o pai da computação, projetou em 1834 um sistema que separava o processamento (o “moinho”) do armazenamento (o “armazém”).<a href="#ref-1">[1]</a> A colaboração de Ada Lovelace foi fundamental neste período; Lovelace não apenas escreveu o primeiro programa de computador para calcular os números de Bernoulli, mas também discerniu que o hardware poderia processar mais do que apenas valores numéricos, podendo representar qualquer entidade simbólica, de música a gráficos.<a href="#ref-6">[6]</a></p>
+</blockquote>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Marco Histórico</th>
+<th>Inventor</th>
+<th>Inovação Técnica</th>
+<th>Implicação para o Hardware</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1642</td>
+<td>Blaise Pascal</td>
+<td>Pascalene</td>
+<td>Mecanismo de engrenagens para transporte de dígitos <a href="#ref-1">[1]</a></td>
+</tr>
+<tr class="even">
+<td>1673</td>
+<td>Gottfried Leibniz</td>
+<td>Step Reckoner</td>
+<td>Implementação mecânica das quatro operações <a href="#ref-3">[3]</a></td>
+</tr>
+<tr class="odd">
+<td>1804</td>
+<td>Joseph Jacquard</td>
+<td>Cartões Perfurados</td>
+<td>Primeiro sistema de controle programável por hardware <a href="#ref-3">[3]</a></td>
+</tr>
+<tr class="even">
+<td>1834</td>
+<td>Charles Babbage</td>
+<td>Máquina Analítica</td>
+<td>Arquitetura com separação entre CPU e Memória <a href="#ref-1">[1]</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="a-era-eletrônica-válvulas-e-gigantes" class="level2">
+<h2 class="anchored" data-anchor-id="a-era-eletrônica-válvulas-e-gigantes">3. A Era Eletrônica: Válvulas e Gigantes</h2>
+<p>Até a década de 1940, usavam-se <strong>Relés</strong> (interruptores barulhentos e lentos). A revolução veio com as <strong>Válvulas Eletrônicas</strong>: elas não tinham peças móveis e eram muito mais rápidas, mas esquentavam como lâmpadas e queimavam com frequência.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="https://maxwellamaral.github.io/assets/images/lessons/mm/primeira_valvula.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="alt text"><img src="https://maxwellamaral.github.io/assets/images/lessons/mm/primeira_valvula.jpg" class="img-fluid figure-img" alt="alt text"></a></p>
+<figcaption>alt text</figcaption>
+</figure>
+</div>
+<section id="o-gigante-eniac-1946" class="level3">
+<h3 class="anchored" data-anchor-id="o-gigante-eniac-1946">O Gigante ENIAC (1946)</h3>
+<p>O primeiro computador eletrônico de grande escala.</p>
+<p><strong>Peso:</strong> 30 toneladas.</p>
+<p><strong>Componentes:</strong> Mais de 18.000 válvulas.</p>
+<p><strong>Manutenção:</strong> Era um pesadelo técnico. O calor gerado (174.000 watts) exigia ar-condicionado industrial, e as válvulas precisavam ser trocadas quase diariamente.</p>
+<p><strong>Contexto histórico:</strong></p>
+<blockquote class="blockquote">
+<p>Do ponto de vista de manutenção, o ENIAC representava um desafio hercúleo. O sistema ocupava uma área de aproximadamente 180 metros quadrados e pesava 30 toneladas.<a href="#ref-10">[10]</a> Com mais de 18.000 válvulas operando simultaneamente, o calor gerado chegava a 174.000 watts, exigindo sistemas de ventilação industriais e salas especialmente projetadas para evitar o colapso térmico.<a href="#ref-12">[12]</a> A manutenção preventiva consistia na substituição constante de válvulas que queimavam diariamente devido ao estresse térmico. A programação, por sua vez, era uma tarefa física de montagem e desmontagem, exigindo que operadores reorganizassem cabos de conexão e ajustassem milhares de interruptores manuais para configurar cada nova tarefa.<a href="#ref-12">[12]</a> <img src="https://maxwellamaral.github.io/assets/images/lessons/mm/eniac.png" class="img-fluid" alt="alt text"></p>
+</blockquote>
+</section>
+<section id="o-univac-i-1951" class="level3">
+<h3 class="anchored" data-anchor-id="o-univac-i-1951">O UNIVAC I (1951)</h3>
+<p>Foi o primeiro computador comercial. Ele trouxe uma inovação que usamos até hoje para backups: a <strong>Fita Magnética</strong>. Ele operava com um clock de 2,25 MHz e pesava cerca de 7,6 toneladas, bem menos que seu antecessor.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="https://maxwellamaral.github.io/assets/images/lessons/mm/univac.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="alt text"><img src="https://maxwellamaral.github.io/assets/images/lessons/mm/univac.png" class="img-fluid figure-img" alt="alt text"></a></p>
+<figcaption>alt text</figcaption>
+</figure>
+</div>
+<p><strong>Contexto histórico:</strong></p>
+<blockquote class="blockquote">
+<p>O UNIVAC I (Universal Automatic Computer), lançado em 1951, foi o primeiro computador projetado especificamente para aplicações comerciais e administrativas nos Estados Unidos.<a href="#ref-13">[13]</a> Diferente do ENIAC, o UNIVAC utilizava fita magnética para entrada e saída de dados, o que permitia uma densidade de armazenamento muito superior aos cartões perfurados.<a href="#ref-12">[12]</a> Em termos de especificações técnicas, o UNIVAC utilizava 6.103 válvulas e operava com um clock de 2,25 MHz, sendo capaz de realizar cerca de 1.905 operações por segundo.<a href="#ref-13">[13]</a> A memória era baseada em linhas de atraso de mercúrio, que armazenavam dados na forma de ondas acústicas, uma técnica que exigia um controle rigoroso de temperatura para manter a integridade dos bits.<a href="#ref-11">[11]</a></p>
+</blockquote>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Especificação Técnica</th>
+<th>ENIAC (1946)</th>
+<th>UNIVAC I (1951)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Quantidade de Válvulas</td>
+<td>18.000+ <a href="#ref-12">[12]</a></td>
+<td>~6.100 <a href="#ref-13">[13]</a></td>
+</tr>
+<tr class="even">
+<td>Peso Total</td>
+<td>30 toneladas <a href="#ref-11">[11]</a></td>
+<td>~7,6 toneladas <a href="#ref-13">[13]</a></td>
+</tr>
+<tr class="odd">
+<td>Consumo de Potência</td>
+<td>150-174 kW <a href="#ref-11">[11]</a></td>
+<td>125 kW <a href="#ref-11">[11]</a></td>
+</tr>
+<tr class="even">
+<td>Frequência de Clock</td>
+<td>100 kHz <a href="#ref-12">[12]</a></td>
+<td>2,25 MHz <a href="#ref-13">[13]</a></td>
+</tr>
+<tr class="odd">
+<td>Memória Principal</td>
+<td>20 números <a href="#ref-12">[12]</a></td>
+<td>1.000 palavras (12 char cada) <a href="#ref-13">[13]</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="arquiteturas-fundamentais-o-legado-de-von-neumann-e-turing" class="level2">
+<h2 class="anchored" data-anchor-id="arquiteturas-fundamentais-o-legado-de-von-neumann-e-turing">4. Arquiteturas Fundamentais: O Legado de Von Neumann e Turing</h2>
+<p>A montagem e manutenção de computadores modernos baseiam-se quase inteiramente na Arquitetura de Von Neumann, formalizada em 1945. Este modelo introduziu o conceito de “programa armazenado”, onde tanto as instruções do software quanto os dados processados residem na mesma unidade de memória física.<a href="#ref-15">[15]</a> Antes disso, as máquinas tinham funções fixas ou exigiam reconfiguração física total.</p>
+<section id="componentes-da-arquitetura-de-von-neumann" class="level3">
+<h3 class="anchored" data-anchor-id="componentes-da-arquitetura-de-von-neumann">Componentes da Arquitetura de Von Neumann</h3>
+<p>A estrutura lógica de um sistema baseado em Von Neumann é composta por cinco unidades essenciais:</p>
+<ol type="1">
+<li><strong>Unidade de Controle (UC):</strong> Atua como o maestro do sistema, decodificando instruções e gerenciando o fluxo de dados entre os outros componentes.<a href="#ref-15">[15]</a></li>
+<li><strong>Unidade Lógica e Aritmética (ALU):</strong> Responsável por todas as operações matemáticas (soma, subtração) e lógicas (AND, OR, comparações).<a href="#ref-15">[15]</a></li>
+<li><strong>Unidade de Memória:</strong> Armazena dados e programas. Na prática moderna, esta unidade é representada pela RAM e pelos caches.<a href="#ref-17">[17]</a></li>
+<li><strong>Entrada e Saída (I/O):</strong> Interfaces que permitem ao computador interagir com o mundo externo, de teclados a discos rígidos.<a href="#ref-16">[16]</a></li>
+<li><strong>Barramentos (Buses):</strong> Canais de comunicação que interligam os componentes. O barramento de endereços transporta a localização do dado, o de dados transporta a informação propriamente dita e o de controle transporta sinais de comando.<a href="#ref-15">[15]</a></li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="https://maxwellamaral.github.io/assets/images/lessons/mm/von_neuman.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="alt text"><img src="https://maxwellamaral.github.io/assets/images/lessons/mm/von_neuman.png" class="img-fluid figure-img" alt="alt text"></a></p>
+<figcaption>alt text</figcaption>
+</figure>
+</div>
+<p>Um aspecto crítico para o técnico de hardware é o “Gargalo de Von Neumann”. Como as instruções e os dados compartilham o mesmo barramento e memória, a CPU muitas vezes precisa esperar que os dados sejam buscados antes de processar a próxima instrução, o que limita o desempenho máximo do sistema.<a href="#ref-18">[18]</a> A arquitetura Harvard, em contraste, utiliza barramentos e memórias separadas para dados e instruções, sendo comum em caches internos de processadores modernos e microcontroladores para evitar este gargalo.<a href="#ref-18">[18]</a></p>
+</section>
+<section id="alan-turing-e-o-automatic-computing-engine-ace" class="level3">
+<h3 class="anchored" data-anchor-id="alan-turing-e-o-automatic-computing-engine-ace">Alan Turing e o Automatic Computing Engine (ACE)</h3>
+<p>Enquanto Von Neumann focava na estrutura organizacional, Alan Turing concentrou-se na eficiência algorítmica e na flexibilidade lógica. Em 1945, Turing propôs o ACE, que apresentava um design significativamente diferente e, teoricamente, mais rápido que o EDVAC de Von Neumann.<a href="#ref-19">[19]</a> Turing introduziu a “programação ótima”, onde as instruções eram posicionadas na memória de linha de atraso de mercúrio de forma que estivessem prontas para leitura exatamente no momento em que a CPU as solicitava, minimizando a latência de rotação da memória.<a href="#ref-14">[14]</a> Embora o design original de Turing fosse complexo demais para as capacidades de engenharia da época, o Pilot ACE de 1950 tornou-se o computador mais rápido do mundo em seu lançamento, operando a 1 MHz.<a href="#ref-20">[20]</a></p>
+<p><a href="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Alan_Turing_%281951%29.jpg/500px-Alan_Turing_%281951%29.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-8"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Alan_Turing_%281951%29.jpg/500px-Alan_Turing_%281951%29.jpg" class="img-fluid"></a></p>
+</section>
+</section>
+<section id="a-revolução-do-estado-sólido-transistores-e-circuitos-integrados" class="level2">
+<h2 class="anchored" data-anchor-id="a-revolução-do-estado-sólido-transistores-e-circuitos-integrados">5. A Revolução do Estado Sólido: Transistores e Circuitos Integrados</h2>
+<p>A substituição das válvulas pelos transistores em 1947, nos Laboratórios Bell, marcou o início da segunda geração de computadores e transformou radicalmente a manutenção de hardware.<a href="#ref-8">[8]</a> John Bardeen, Walter Brattain e William Shockley desenvolveram o transistor de contato de ponto utilizando germânio, um material semicondutor que podia atuar tanto como condutor quanto como isolante.<a href="#ref-21">[21]</a></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="https://maxwellamaral.github.io/assets/images/lessons/mm/transistor_comparacao.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="alt text"><img src="https://maxwellamaral.github.io/assets/images/lessons/mm/transistor_comparacao.png" class="img-fluid figure-img" alt="alt text"></a></p>
+<figcaption>alt text</figcaption>
+</figure>
+</div>
+<section id="do-transistor-ao-microprocessador" class="level3">
+<h3 class="anchored" data-anchor-id="do-transistor-ao-microprocessador">Do Transistor ao Microprocessador</h3>
+<p>Os transistores trouxeram vantagens decisivas: eram menores, consumiam uma fração da energia das válvulas, não exigiam aquecimento e tinham uma vida útil muito superior.<a href="#ref-5">[5]</a> Isso permitiu que os computadores diminuíssem de tamanho, passando de salas inteiras para gabinetes de tamanho médio. A terceira geração surgiu no final dos anos 1950 com os Circuitos Integrados (ICs), onde múltiplos transistores e outros componentes eram fabricados em uma única pastilha de silício.<a href="#ref-5">[5]</a> Finalmente, a quarta geração consolidou a CPU em um único chip, o microprocessador, permitindo a revolução dos computadores pessoais (PCs) na década de 1970.<a href="#ref-5">[5]</a></p>
+</section>
+</section>
+<section id="evolução-tecnológica-do-armazenamento-e-memória" class="level2">
+<h2 class="anchored" data-anchor-id="evolução-tecnológica-do-armazenamento-e-memória">6. Evolução Tecnológica do Armazenamento e Memória</h2>
+<p>O armazenamento de dados evoluiu de métodos mecânicos e magnéticos rudimentares para soluções de estado sólido de alta densidade. O UNIVAC I iniciou a era da fita magnética, que oferecia velocidades de leitura de aproximadamente 12.800 caracteres por segundo, uma inovação monumental frente aos cartões perfurados.<a href="#ref-13">[13]</a></p>
+<section id="o-declínio-dos-discos-rígidos-e-a-ascensão-do-nvme" class="level3">
+<h3 class="anchored" data-anchor-id="o-declínio-dos-discos-rígidos-e-a-ascensão-do-nvme">O Declínio dos Discos Rígidos e a Ascensão do NVMe</h3>
+<p>Durante décadas, o Disco Rígido (HDD) foi o padrão de armazenamento secundário. Baseado em pratos magnéticos rotativos e cabeças de leitura físicas, o HDD enfrentava limitações térmicas e mecânicas, com velocidades que dificilmente ultrapassavam 200 MB/s.<a href="#ref-23">[23]</a> A introdução dos SSDs (Solid State Drives) baseados em flash NAND eliminou a latência mecânica, mas os modelos iniciais eram limitados pela interface SATA, originalmente projetada para HDDs, com teto de 600 MB/s.<a href="#ref-24">[24]</a></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="https://maxwellamaral.github.io/assets/images/lessons/mm/hdd.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="alt text"><img src="https://maxwellamaral.github.io/assets/images/lessons/mm/hdd.jpg" class="img-fluid figure-img" alt="alt text"></a></p>
+<figcaption>alt text</figcaption>
+</figure>
+</div>
+<p>Em 2026, o protocolo NVMe (Non-Volatile Memory Express) é o padrão absoluto para sistemas de alta performance. Diferente do SATA, o NVMe comunica-se diretamente com o processador através do barramento PCIe (Peripheral Component Interconnect Express), permitindo paralelismo massivo com milhares de filas de comandos simultâneos.<a href="#ref-23">[23]</a></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Interface de Armazenamento</th>
+<th>Protocolo</th>
+<th>Barramento</th>
+<th>Velocidade Máxima Típica (2026)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HDD / SSD SATA</td>
+<td>SATA III</td>
+<td>SATA</td>
+<td>600 MB/s <a href="#ref-24">[24]</a></td>
+</tr>
+<tr class="even">
+<td>NVMe Gen 3</td>
+<td>NVMe</td>
+<td>PCIe 3.0 x4</td>
+<td>~3.500 MB/s <a href="#ref-25">[25]</a></td>
+</tr>
+<tr class="odd">
+<td>NVMe Gen 4</td>
+<td>NVMe</td>
+<td>PCIe 4.0 x4</td>
+<td>~7.500 MB/s <a href="#ref-25">[25]</a></td>
+</tr>
+<tr class="even">
+<td>NVMe Gen 5</td>
+<td>NVMe</td>
+<td>PCIe 5.0 x4</td>
+<td>~14.500 MB/s <a href="#ref-26">[26]</a></td>
+</tr>
+<tr class="odd">
+<td>SD Express 8.0</td>
+<td>NVMe</td>
+<td>PCIe 4.0 x2</td>
+<td>~4.000 MB/s <a href="#ref-28">[28]</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="o-salto-para-o-século-xxi" class="level2">
+<h2 class="anchored" data-anchor-id="o-salto-para-o-século-xxi">7. O Salto para o Século XXI</h2>
+<p>Hoje, não trocamos válvulas, mas lidamos com a <strong>Miniaturização</strong>. O substituto da válvula foi o <strong>Transistor</strong> (1947), que permitiu colocar bilhões de interruptores em um único chip de silício.</p>
+<section id="desafios-de-manutenção-atuais" class="level3">
+<h3 class="anchored" data-anchor-id="desafios-de-manutenção-atuais">Desafios de Manutenção Atuais:</h3>
+<p><strong>Calor e Performance:</strong> Assim como o ENIAC sofria com calor, nossos <strong>SSDs NVMe Gen5</strong> atuais chegam a velocidades de 14.500 MB/s e esquentam tanto que precisam de dissipadores de calor ativos (com ventoinhas) para não travarem.</p>
+<p><strong>A Crise de Componentes de 2026:</strong> Como técnicos, devemos avisar aos clientes que os preços de <strong>Memória RAM (DDR5/DDR6)</strong> e <strong>SSDs</strong> subiram até 60% este ano devido à alta demanda por Inteligência Artificial.</p>
+<p><strong>Upgrade Estratégico:</strong> Em 2026, HDDs mecânicos são usados apenas para “depósito” de arquivos pesados (fotos/vídeos). Para o Windows e programas, o uso de SSDs NVMe é obrigatório para evitar lentidão extrema.</p>
+<hr>
+<p><strong>Dica do Professor:</strong> Entender o passado nos ajuda a diagnosticar o futuro. Um erro de leitura em uma fita magnética de 1951 tem a mesma lógica de um erro de setor em um SSD moderno: a busca pela integridade do dado!</p>
+<hr>
+</section>
+</section>
+<section id="referências-citadas" class="level2">
+<h2 class="anchored" data-anchor-id="referências-citadas">Referências citadas</h2>
+<ol type="1">
+<li>[1] Timeline of Computing History, acessado em fevereiro 22, 2026, &lt;http://clab.math.auth.gr/sites/default/files/2025-03/CS_Timeline.pdf&gt;</li>
+<li>[2] Computer History Timeline, acessado em fevereiro 22, 2026, &lt;http://www.cis.usouthal.edu/faculty/daigle/project1/timeline.htm&gt;</li>
+<li>[3] History of Computers, acessado em fevereiro 22, 2026, &lt;https://www.cs.uah.edu/~rcoleman/Common/History/History.html&gt;</li>
+<li>[4] Computing History Timeline, acessado em fevereiro 22, 2026, &lt;https://www.computinghistory.org.uk/cgi/computing-timeline.pl&gt;</li>
+<li>[5] Electronic Components - From Vacuum Tubes to Integrated Circuits | Viet Thai SupMan, acessado em fevereiro 22, 2026, &lt;https://vietthaisupman.com/electronic-components-from-vacuum-tubes-to-integrated-circuits/&gt;</li>
+<li>[6] John von Neumann and the von Neumann Architecture | Free Essay Example - StudyCorgi, acessado em fevereiro 22, 2026, &lt;https://studycorgi.com/john-von-neumann-and-the-von-neumann-architecture/&gt;</li>
+<li>[7] Computer History: A Timeline of Computer Programming Languages | HP® Tech Takes, acessado em fevereiro 22, 2026, &lt;https://www.hp.com/us-en/shop/tech-takes/computer-history-programming-languages&gt;</li>
+<li>[8] The Dawn of Electronics: From Vacuum Tubes to Transistors, acessado em fevereiro 22, 2026, &lt;https://www.hemargroup.ch/en/blog/the-dawn-of-electronics-from-vacuum-tubes-to-transistors&gt;</li>
+<li>[9] The Evolution of Electronic Computing: From Vacuum Tubes to Transistors, acessado em fevereiro 22, 2026, &lt;https://beaver.my/the-evolution-of-electronic-computing-from-vacuum-tubes-to-transistors/&gt;</li>
+<li>[10] ENIAC - Wikipedia, acessado em fevereiro 22, 2026, &lt;https://en.wikipedia.org/wiki/ENIAC&gt;</li>
+<li>[11] UNIVAC: the first commercial computer that revolutionized data management is 70 years old, acessado em fevereiro 22, 2026, &lt;https://www.primeur.com/blog/univac-the-first-commercial-computer-that-revolutionized-data-management-is-70-years-old&gt;</li>
+<li>[12] Computer History - Computer Science, acessado em fevereiro 22, 2026, &lt;https://www.cs.kent.edu/~rothstei/10051/HistoryPt4.htm&gt;</li>
+<li>[13] UNIVAC I - Wikipedia, acessado em fevereiro 22, 2026, &lt;https://en.wikipedia.org/wiki/UNIVAC_I&gt;</li>
+<li>[14] Alan Turing’s Other Universal Machine - Communications of the ACM, acessado em fevereiro 22, 2026, &lt;https://cacm.acm.org/opinion/alan-turings-other-universal-machine/&gt;</li>
+<li>[15] Von Neumann Architecture - Computer Science GCSE GURU, acessado em fevereiro 22, 2026, &lt;https://www.computerscience.gcse.guru/theory/von-neumann-architecture&gt;</li>
+<li>[16] Von Neumann Architecture - BYJU’S, acessado em fevereiro 22, 2026, &lt;https://byjus.com/gate/von-neumann-architecture-notes/&gt;</li>
+<li>[17] 5.2. The von Neumann Architecture - Dive Into Systems, acessado em fevereiro 22, 2026, &lt;https://diveintosystems.org/book/C5-Arch/von.html&gt;</li>
+<li>[18] Von Neumann architecture - Wikipedia, acessado em fevereiro 22, 2026, &lt;https://en.wikipedia.org/wiki/Von_Neumann_architecture&gt;</li>
+<li>[19] Alan Turing - Computer Designer, Codebreaker, Enigma | Britannica, acessado em fevereiro 22, 2026, &lt;https://www.britannica.com/biography/Alan-Turing/Computer-designer&gt;</li>
+<li>[20] Automatic Computing Engine - Wikipedia, acessado em fevereiro 22, 2026, &lt;https://en.wikipedia.org/wiki/Automatic_Computing_Engine&gt;</li>
+<li>[21] The History of the Transistor - John Bardeen - Walter Brattain - William Shockley, acessado em fevereiro 22, 2026, &lt;https://personal.utdallas.edu/~zhoud/ee6375-2004/lecture_2_introduction_to_VLSI_design/The%20History%20of%20the%20Transistor%20-%20John%20Bardeen%20-%20Walter%20Brattain%20-%20William%20Shockley.htm&gt;</li>
+<li>[22] univac ii, acessado em fevereiro 22, 2026, &lt;https://www.ed-thelen.org/comp-hist///BRL2nd/U2.pdf&gt;</li>
+<li>[23] Primary Storage in 2026: Trends, Priorities and Strategic Shifts - WWT, acessado em fevereiro 22, 2026, &lt;https://www.wwt.com/blog/primary-storage-in-2026-trends-priorities-and-strategic-shifts&gt;</li>
+<li>[24] Please stop using these 5 storage drives in 2026 - How-To Geek, acessado em fevereiro 22, 2026, &lt;https://www.howtogeek.com/please-stop-using-these-storage-drives-in-2026/&gt;</li>
+<li>[25] SSD vs.&nbsp;NVMe: What’s the difference? - IBM, acessado em fevereiro 22, 2026, &lt;https://www.ibm.com/think/topics/ssd-vs-nvme&gt;</li>
+<li>[26] 6 PC Hardware Upgrades That Actually Improve Gaming and Productivity in 2026, acessado em fevereiro 22, 2026, &lt;https://www.techtimes.com/articles/314386/20260130/6-pc-hardware-upgrades-that-actually-improve-gaming-productivity-2026.htm&gt;</li>
+<li>[27] SSD PCIe 5.0 in 2026: is it really worth it? - DropReference, acessado em fevereiro 22, 2026, &lt;https://dropreference.com/en/blog/guide/ssd-pcie6-2026&gt;</li>
+<li>[28] State of Memory Technology and Trends to Watch in 2026 - SD Association, acessado em fevereiro 22, 2026, &lt;https://www.sdcard.org/press/thoughtleadership/state-of-memory-technology-and-trends-to-watch-in-2026/&gt;</li>
+<li>[29] 5 Powerful Computer Hardware Trends in 2026 - ACE Computers, acessado em fevereiro 22, 2026, &lt;https://acecomputers.com/computer-hardware/&gt;</li>
+<li>[30] Hardware Prices Are Surging: What IT Leaders Need to Know About the 2026 Memory Crisis - i-Tech Support, acessado em fevereiro 22, 2026, &lt;https://i-techsupport.com/hardware-prices-are-surging-what-it-leaders-need-to-know-about-the-2026-memory-crisis/&gt;</li>
+<li>[31] The von Neumann Architecture — UndertheCovers - Jonathan Appavoo, acessado em fevereiro 22, 2026, &lt;https://jappavoo.github.io/UndertheCovers/te&gt;</li>
+</ol>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiada");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiada");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/maxwellamaral\.github\.io\/aula-mm\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Manutenção e Montagem de Computadores — Prof.&nbsp;Maxwell Anderson Ielpo do Amaral</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>

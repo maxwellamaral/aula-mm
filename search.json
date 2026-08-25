@@ -1,5 +1,89 @@
 [
   {
+    "objectID": "docs/origem-computador/slides.html#origem-do-computador",
+    "href": "docs/origem-computador/slides.html#origem-do-computador",
+    "title": "Origem do Computador",
+    "section": "Origem do Computador",
+    "text": "Origem do Computador\nDa mecânica ao NVMe\n📖 Acessar o conteúdo escrito da unidade"
+  },
+  {
+    "objectID": "docs/origem-computador/slides.html#onde-começa-a-história-do-computador",
+    "href": "docs/origem-computador/slides.html#onde-começa-a-história-do-computador",
+    "title": "Origem do Computador",
+    "section": "Onde começa a história do computador?",
+    "text": "Onde começa a história do computador?\n\nRaízes\n\nNão é no ENIAC, nem no transistor.\nA necessidade de calcular e registrar é muito mais antiga…"
+  },
+  {
+    "objectID": "docs/origem-computador/slides.html#do-ábaco-à-pascalina",
+    "href": "docs/origem-computador/slides.html#do-ábaco-à-pascalina",
+    "title": "Origem do Computador",
+    "section": "Do ábaco à Pascalina",
+    "text": "Do ábaco à Pascalina\n\nRaízes\n\nÁbaco (3000 a.C.) → Pascalina (1642) → Step Reckoner (1673) → Cartões perfurados (1804).\nPrecisão como motivação desde sempre."
+  },
+  {
+    "objectID": "docs/origem-computador/slides.html#quem-programou-pela-primeira-vez",
+    "href": "docs/origem-computador/slides.html#quem-programou-pela-primeira-vez",
+    "title": "Origem do Computador",
+    "section": "Quem programou pela primeira vez?",
+    "text": "Quem programou pela primeira vez?\n\nBabbage & Lovelace\n\nUma máquina analítica com “moinho” (processamento) e “armazém” (memória), em 1834…\nE quem escreveu o primeiro algoritmo?"
+  },
+  {
+    "objectID": "docs/origem-computador/slides.html#babbage-e-ada-lovelace",
+    "href": "docs/origem-computador/slides.html#babbage-e-ada-lovelace",
+    "title": "Origem do Computador",
+    "section": "Babbage e Ada Lovelace",
+    "text": "Babbage e Ada Lovelace\n\nBabbage & Lovelace\n\nBabbage: pai da computação; Máquina Analítica separa processamento × armazenamento — princípio vivo nos PCs atuais.\nAda Lovelace: primeira programadora; viu que a máquina processaria qualquer símbolo, não só números."
+  },
+  {
+    "objectID": "docs/origem-computador/slides.html#toneladas-e-18.000-válvulas",
+    "href": "docs/origem-computador/slides.html#toneladas-e-18.000-válvulas",
+    "title": "Origem do Computador",
+    "section": "30 toneladas e 18.000 válvulas?",
+    "text": "30 toneladas e 18.000 válvulas?\n\nEra eletrônica\n\n1946: o primeiro computador eletrônico de grande escala.\nQual era o pesadelo de manutenção dele?"
+  },
+  {
+    "objectID": "docs/origem-computador/slides.html#eniac-e-univac",
+    "href": "docs/origem-computador/slides.html#eniac-e-univac",
+    "title": "Origem do Computador",
+    "section": "ENIAC e UNIVAC",
+    "text": "ENIAC e UNIVAC\n\nEra eletrônica\n\nENIAC (1946): 30 t, 18.000+ válvulas, 174 kW — válvulas queimavam sem parar.\nUNIVAC I (1951): primeiro comercial.\nRelés → válvulas → … o que vem depois resolve tudo."
+  },
+  {
+    "objectID": "docs/origem-computador/slides.html#von-neumann-o-desenho-que-usamos-até-hoje",
+    "href": "docs/origem-computador/slides.html#von-neumann-o-desenho-que-usamos-até-hoje",
+    "title": "Origem do Computador",
+    "section": "Von Neumann: o desenho que usamos até hoje",
+    "text": "Von Neumann: o desenho que usamos até hoje\n\nArquitetura\n\nUnidade de controle + ULA + Memória + E/S, com programa e dados na mesma memória.\nSeu PC é um Von Neumann rápido e pequeno."
+  },
+  {
+    "objectID": "docs/origem-computador/slides.html#transistor-ci-microprocessador",
+    "href": "docs/origem-computador/slides.html#transistor-ci-microprocessador",
+    "title": "Origem do Computador",
+    "section": "Transistor → CI → microprocessador",
+    "text": "Transistor → CI → microprocessador\n\nEstado sólido\n\nTransistor (1947) substitui a válvula → circuitos integrados → microprocessador (Intel 4004, 1971) → bilhões de transistores.\nSem partes móveis: a manutenção muda de mecânica para diagnóstico."
+  },
+  {
+    "objectID": "docs/origem-computador/slides.html#hdd-ssd-nvme",
+    "href": "docs/origem-computador/slides.html#hdd-ssd-nvme",
+    "title": "Origem do Computador",
+    "section": "HDD → SSD → NVMe",
+    "text": "HDD → SSD → NVMe\n\nArmazenamento ::&gt;\nDiscos magnéticos dominaram por décadas; flash trouxe silêncio, choque-resistência e velocidade; NVMe via PCIe elimina o gargalo SATA.\n“Abandonamos HDDs para o SO devido à lentidão.”\n\nDesafios atuais do técnico\n\nHoje\n\nDensidade e solda (menos peças substituíveis) · UEFI/GPT · diagnóstico por software · refrigeração eficiente · ESD ainda mata.\n\n\nResumo\n\nPrecisão motiva: ábaco → Pascalina → Máquina Analítica\nAda Lovelace: primeira programadora\nENIAC → Von Neumann → transistor → CI → SoC\nArmazenamento: HDD → SSD → NVMe\nA evolução redefine a manutenção — mas o método permanece\n\n📖 Material completo · Acervo: origem (com imagens)"
+  },
+  {
+    "objectID": "docs/origem-computador/slides.html#desafios-atuais-do-técnico",
+    "href": "docs/origem-computador/slides.html#desafios-atuais-do-técnico",
+    "title": "Origem do Computador",
+    "section": "Desafios atuais do técnico",
+    "text": "Desafios atuais do técnico\n\nHoje\n\nDensidade e solda (menos peças substituíveis) · UEFI/GPT · diagnóstico por software · refrigeração eficiente · ESD ainda mata."
+  },
+  {
+    "objectID": "docs/origem-computador/slides.html#resumo",
+    "href": "docs/origem-computador/slides.html#resumo",
+    "title": "Origem do Computador",
+    "section": "Resumo",
+    "text": "Resumo\n\nPrecisão motiva: ábaco → Pascalina → Máquina Analítica\nAda Lovelace: primeira programadora\nENIAC → Von Neumann → transistor → CI → SoC\nArmazenamento: HDD → SSD → NVMe\nA evolução redefine a manutenção — mas o método permanece\n\n📖 Material completo · Acervo: origem (com imagens)"
+  },
+  {
     "objectID": "docs/mapa-mental/index.html",
     "href": "docs/mapa-mental/index.html",
     "title": "Mapa Mental do Computador",
@@ -12,6 +96,41 @@
     "title": "Mapa Mental do Computador",
     "section": "O mapa como ferramenta de diagnóstico",
     "text": "O mapa como ferramenta de diagnóstico\nO mapa é mais que um índice: ele é a rota que os dados percorrem. Um sintoma sempre mora em algum ponto dessa rota:\n\n\n\nSintoma\nPrimeiro suspeito no mapa\n\n\n\n\nNada acende\nFonte ⚡ (ou botão/cabo)\n\n\nAcende, fans giram, sem vídeo\nFirmware (POST falhou?) → Placa-mãe\n\n\nBeep codes / LEDs de debug\nFirmware aponta: RAM ou GPU\n\n\nLiga, mas não dá boot\nArmazenamento ou ordem de boot\n\n\nInstável sob carga\nAlimentação ou refrigeração\n\n\nComponente X morto\nBarramento/slot onde X está\n\n\n\nUse o mapa antes de abrir o gabinete: formule a hipótese no mapa, depois confirme fisicamente. Depois teste-se com o simulador de casos de diagnóstico."
+  },
+  {
+    "objectID": "docs/introducao/index.html",
+    "href": "docs/introducao/index.html",
+    "title": "Introdução à Disciplina",
+    "section": "",
+    "text": "Material da unidade\n\n\n\n\n🖥️ Visualizar apresentação de slides"
+  },
+  {
+    "objectID": "docs/introducao/index.html#boas-vindas",
+    "href": "docs/introducao/index.html#boas-vindas",
+    "title": "Introdução à Disciplina",
+    "section": "Boas-vindas",
+    "text": "Boas-vindas\nSeja bem-vindo ao curso de Manutenção e Montagem de Computadores. A montagem e a manutenção de um computador são processos relativamente simples, mas que requerem cuidados para que o equipamento funcione corretamente.\nNeste curso você aprenderá os conceitos básicos de montagem e manutenção, bem como a instalação de sistemas operacionais e aplicativos. Use o menu e a sequência de unidades como seu mapa: cada aula se apoia na anterior."
+  },
+  {
+    "objectID": "docs/introducao/index.html#sistemas-de-numeração",
+    "href": "docs/introducao/index.html#sistemas-de-numeração",
+    "title": "Introdução à Disciplina",
+    "section": "Sistemas de numeração",
+    "text": "Sistemas de numeração\nCriado em Março de 2023 por Maxwell Anderson"
+  },
+  {
+    "objectID": "docs/introducao/index.html#sistemas-de-numeração-1",
+    "href": "docs/introducao/index.html#sistemas-de-numeração-1",
+    "title": "Introdução à Disciplina",
+    "section": "Sistemas de numeração",
+    "text": "Sistemas de numeração\nO sistema de numeração mais utilizado é o decimal. Ele é composto por dez símbolos ou dígitos: 0, 1, 2, 3, 4, 5, 6, 7, 8 e 9. Neste sistema, cada dígito representa um valor multiplicado por 10 elevado ao número de casas decimais. Por exemplo, o número 1234 representa:\n1 x 10³ = 1000\n2 x 10² =  200 \n3 x 10¹ =   30\n4 x 10⁰ =    4\n-----------------\n          1234\nO sistema octal é composto por oito símbolos: 0, 1, 2, 3, 4, 5, 6 e 7. Ele é um sistema de numeração em que cada dígito representa um valor multiplicado por 8 elevado ao número de casas decimais. Por exemplo, o número 1234 representa:\n1 x 8³  = 512 \n2 x 8²  = 128 \n3 x 8¹  =  24 \n4 x 8⁰  =   4\n-----------------\n(1234o) = 668\nO sistema hexadecimal é composto por dez símbolos e seis letras: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, A, B, C, D, E e F. O sistema hexadecimal é um sistema de numeração em que cada dígito representa um valor multiplicado por 16 elevado ao número de casas decimais. Por exemplo, o número 1A2B representa:\n(1)  1 x 16³ = 4096 \n(A) 10 x 16² = 2560  \n(2)  2 x 16¹ =   32 \n(B) 11 x 16⁰ =   11\n-------------------\n(1A2Bh)      = 6699\nComo os equipamentos eletrônicos relacionados à computação trabalham com os estados “ligado” e “desligado”, o sistema binário é o mais utilizado. Ele é composto por dois símbolos: 0 e 1. O 0 representa o “desligado” e o 1 representa o “ligado”. Cada dígito representa um valor multiplicado por 2 elevado ao número de casas decimais. Por exemplo, o número 1011 representa:\n1 x 2³  =  8\n0 x 2²  =  0 \n1 x 2¹  =  2 \n1 x 2⁰  =  1\n-----------------\n(1011b) = 11\nTabela 1 - Sistemas de numeração\n\n\n\nSistema\nDígitos\nBase\n\n\n\n\nDecimal\n0, 1, 2, 3, 4, 5, 6, 7, 8 e 9\n10\n\n\nOctal\n0, 1, 2, 3, 4, 5, 6 e 7\n8\n\n\nHexadecimal\n0, 1, 2, 3, 4, 5, 6, 7, 8, 9, A, B, C, D, E e F\n16\n\n\nBinário\n0 e 1\n2\n\n\n\nTabela 2 - Conversão de sistemas de numeração\n\n\n\nDecimal\nOctal\nHexadecimal\nBinário\n\n\n\n\n0\n0\n0\n0\n\n\n1\n1\n1\n1\n\n\n2\n2\n2\n10\n\n\n3\n3\n3\n11\n\n\n4\n4\n4\n100\n\n\n5\n5\n5\n101\n\n\n6\n6\n6\n110\n\n\n7\n7\n7\n111\n\n\n8\n10\n8\n1000\n\n\n9\n11\n9\n1001\n\n\n10\n12\nA\n1010\n\n\n11\n13\nB\n1011\n\n\n12\n14\nC\n1100\n\n\n13\n15\nD\n1101\n\n\n14\n16\nE\n1110\n\n\n15\n17\nF\n1111\n\n\n16\n20\n10\n10000"
+  },
+  {
+    "objectID": "docs/introducao/index.html#unidades-de-medida",
+    "href": "docs/introducao/index.html#unidades-de-medida",
+    "title": "Introdução à Disciplina",
+    "section": "Unidades de medida",
+    "text": "Unidades de medida\nO sistema internacional de unidades (SI) é um sistema de medidas que foi criado para padronizar as unidades de medida. Ele é composto por sete unidades básicas: metro, quilograma, segundo, ampere, kelvin, candela e mol. A partir destas unidades básicas, são criadas outras unidades de medida, como o litro, o metro quadrado, o metro cúbico, o metro por segundo, o metro por segundo quadrado, o newton, o pascal, o joule, o watt, o volt, o ohm etc.\nFigura 1 - Sistema internacional de unidades (SI)\n\n\n\nUnidades básicas do SI definidas a partir de 7 constantes fundamentais\n\n\nFonte: Sistema Internacional de Unidades\nTabela 3 - As 7 constantes fundamentais\n\n\n\nSímbolo\nNome\nQuantidade\n\n\n\n\nm\nmetro\ncomprimento\n\n\nkg\nquilograma\nmassa\n\n\ns\nsegundo\ntempo\n\n\nA\nampere\ncorrente elétrica\n\n\nK\nkelvin\ntemperatura\n\n\ncd\ncandela\nintensidade luminosa\n\n\nmol\nmol\nquantidade de matéria\n\n\n\nFonte: Wikipedia Foundation. Sistema Internacional de Unidades, disponível em &lt;https://pt.wikipedia.org/wiki/Sistema_internacional_de_unidades&gt;\nAssim sendo, o SI também determinou um sistema de medidas com 20 prefixos.\nTabela 4 - Prefixos do SI\n\n\n\nPrefixo\nSímbolo\nFator de multiplicação\nValor\n\n\n\n\nyotta\nY\n1024\n1.000.000.000.000.000.000.000.000\n\n\nzetta\nZ\n1021\n1.000.000.000.000.000.000.000\n\n\nexa\nE\n1018\n1.000.000.000.000.000.000\n\n\npeta\nP\n1015\n1.000.000.000.000.000\n\n\ntera\nT\n1012\n1.000.000.000.000\n\n\ngiga\nG\n109\n1.000.000.000\n\n\nmega\nM\n106\n1.000.000\n\n\nquilo\nk\n103\n1.000\n\n\nhecto\nh\n102\n100\n\n\ndeca\nda\n101\n10\n\n\nunidade\nsímbolo base\n1\n1\n\n\ndeci\nd\n10-1\n0,1\n\n\ncenti\nc\n10-2\n0,01\n\n\nmilímetro\nmm\n10-3\n0,001\n\n\nmicro\nμ\n10-6\n0,000,001\n\n\nnano\nn\n10-9\n0,000,000,001\n\n\npico\np\n10-12\n0,000,000,000,001\n\n\nfemto\nf\n10-15\n0,000,000,000,000,001\n\n\natto\na\n10-18\n0,000,000,000,000,000,001\n\n\nzepto\nz\n10-21\n0,000,000,000,000,000,000,001\n\n\nyocto\ny\n10-24\n0,000,000,000,000,000,000,000,001\n\n\n\nFonte: NIST. SI Prefixes, disponível em &lt;https://physics.nist.gov/cuu/Units/prefixes.html&gt;\n\nUnidades de medidas computacionais\nAs unidades de medida mais utilizadas na computação são: bit, byte, kilobyte, megabyte, gigabyte, terabyte, petabyte, exabyte, zettabyte e yottabyte. A tabela 5 apresenta a relação entre as unidades de medida.\nTabela 5 - Unidades de medida da ISO\n\n\n\n\n\n\n\n\n\nUnidade\nSímbolo\nValor\nCapacidade em bytes\n\n\n\n\nBit\nb\n1\n \n\n\nByte\nB\n8 bits\n1 byte = 8 bits\n\n\nKilobyte\nKB\n1000 bytes\n1 KB = 1000 bytes\n\n\nMegabyte\nMB\n1000 kilobytes\n1 MB = 1.000.000 bytes\n\n\nGigabyte\nGB\n1000 megabytes\n1 GB = 1.000.000.000 bytes\n\n\nTerabyte\nTB\n1000 gigabytes\n1 TB = 1.000.000.000.000 bytes\n\n\nPetabyte\nPB\n1000 terabytes\n1 PB = 1.000.000.000.000.000 bytes\n\n\nExabyte\nEB\n1000 petabytes\n1 EB = 1.000.000.000.000.000.000 bytes\n\n\nZettabyte\nZB\n1000 exabytes\n1 ZB = 1.000.000.000.000.000.000.000 bytes\n\n\nYottabyte\nYB\n1000 zettabytes\n1 YB = 1.000.000.000.000.000.000.000.000 bytes\n\n\n\n\n[1]: Para ser ter uma ideia, a Bíblia Sagrada contém cerca de 3.799.922 caracteres, incluíndo espaços e pontuação. Então temos que:\n\n3.799.922 caracteres = 3.799.922 bytes\n3.799.922 bytes = 3.710,86 KiB ou 3.799,92 KB\n3.799.922 bytes = 3,623 MiB ou 3,79 MB\n\n\nE o que vem a ser MiB?\nMiB ou Mebibyte é uma unidade de medida de informação que representa 220 bytes.\nO KiB ou Quibibyte é uma unidade de medida de informação que representa 210 bytes.\nA diferença entre KiB e KB é que o primeiro é baseado em potências de 2, enquanto o segundo é baseado em potências de 10.\nO objetivo é substituir o kB por kiB, pois o quilo ou “kilo” (k) não é uma unidade de medida binária, mas sim decimal. Houve uma certa “confusão” no passado com o uso do termo “kilo” para representar 1024 bytes. Veja um caso real:\n\n“HD de 80 giga? Mas só aparecem 74,6 GB! Fui enganado?”\n“É muito comum encontrar em fóruns e sites usuários com a mesma dúvida: “Por que só aparecem 74,6 GB disponíveis no meu HD se eu comprei um disco de 80 GB?”. Quem nunca teve essa dúvida?\nBom, a resposta é bem simples. No mundo da informática 1 KB era igual 1024 bytes. Mas, os fabricantes de HDs adotam 1 KB = 1000 bytes.”\n\nFonte: Adaptado de TECMUNDO. Você usa corretamente as Unidades de Grandeza da informática?, disponível em &lt;https://www.tecmundo.com.br/educacao/2025-voce-usa-corretamente-as-unidades-de-grandeza-da-informatica-.htm&gt;. ACessado em 13/03/2023.\nHouve casos de usuários que processaram empresas por propaganda enganosa, pois o HD de 80 GB não continha 80 GB, mas sim 74,6 GB. Para evitar esse tipo de problema, a IEC (International Electrotechnical Commission) e a ISO (International Organization for Standardization) criaram a norma IEC 60027-2, que estabelece que 1 KiB = 1024 bytes.\nFigura 2 - Prefixos para múltiplos binários\n\n\n\nPrefixo\nSímbolo\nValor\nUso típico\n\n\n\n\nkibi\nKi\n2¹⁰ = 1.024\nKiB em gerenciadores de arquivos\n\n\nmebi\nMi\n2²⁰\nMiB de RAM\n\n\ngibi\nGi\n2³⁰\nGiB de armazenamento\n\n\ntebi\nTi\n2⁴⁰\nTiB em discos grandes\n\n\n\nPrefixos binários definidos pela norma ISO/IEC 60027-2 — a razão do “HD de 500 GB mostrar ~465 GiB” que você estudará na aula de armazenamento.\nFonte: ISO. IEC 60027-2:2003 - International Electrotechnical Vocabulary - Part 2: Letter symbols to be used in electrical technology - Section 200: Quantities and units, disponível em &lt;https://webstore.iec.ch/preview/info_iec60027-2%7Bed4.0%7Db.pdf&gt;. Acessado em 13/03/2023.\nA tabela 6 apresenta as unidades de medida conforme a Norma IEC 60027-2.\nTabela 6 - Unidades de medida da Norma IEC 60027-2\n\n\n\n\n\n\n\n\n\nUnidade\nSímbolo\nValor\nCapacidade em bytes\n\n\n\n\nMebibyte\nMiB\n1024 kibibytes\n1 MiB = 1.048.576 bytes\n\n\nGibibyte\nGiB\n1024 mebibytes\n1 GiB = 1.073.741.824 bytes\n\n\nTebibyte\nTiB\n1024 gibibytes\n1 TiB = 1.099.511.627.776 bytes\n\n\nPebibyte\nPiB\n1024 tebibytes\n1 PiB = 1.125.899.906.842.624 bytes\n\n\nExbibyte\nEiB\n1024 pebibytes\n1 EiB = 1.152.921.504.606.846.976 bytes\n\n\nZebibyte\nZiB\n1024 exbibytes\n1 ZiB = 1.180.591.620.717.411.303.424 bytes\n\n\nYobibyte\nYiB\n1024 zebibytes\n1 YiB = 1.208.925.819.614.629.174.706.176 bytes\n\n\n\n\nFicou curioso? Veja mais em &lt;https://pt.wikipedia.org/wiki/Quibiocteto&gt; (Acessado em 13/03/2023).\n\n\n\nUnidades de medidas de comprimento para computadores e periféricos\nComponentes de hardware utilizam unidades de medidas de comprimento para especificar suas dimensões. As unidades mais comuns são:\n\nPolegada (in)\nMetro (m)\n\nUma polegada corresponde a 2,54 cm. A polegada é uma unidade de medida de comprimento usada no sistema imperial de medidas e é utilizada para especificar as dimensões de componentes de hardware, como monitores, impressoras, teclados, etc.\nPor exemplo, um monitor de 17” tem 17 polegadas medidas a partir da diagonal da tela.\nO metro (m) é a unidade de medida de comprimento no Sistema Internacional de Unidades (SI).\n\nCuriosidade 👀\nO metro é definido como a distância percorrida pela luz no vácuo durante um intervalo de tempo de 1/299.792.458 de um segundo.\n\nUtilizamos as subdimensões do metro para especificar as dimensões de componentes de hardware, como placas-mãe, placas de vídeo, etc. Um transistor, por exemplo, é medido em micrômetros (µm) ou nanômetros (nm).\nA tabela 7 apresenta as unidades de medida de comprimento em ordem decrescente.\nTabela 7 - Unidades de medida de comprimento\n\n\n\nSufixo\nSímbolo\nPotência\nQuantidade\n\n\n\n\nMetro\nm\n-\n1\n\n\nDecímetro\ndm\n10-1\n0,1\n\n\nCentímetro\ncm\n10-2\n0,01\n\n\nMilímetro\nmm\n10-3\n0,001\n\n\nMicrômetro\nµm\n10-6\n0,000001\n\n\nNanômetro\nnm\n10-9\n0,000000001\n\n\nPicômetro\npm\n10-12\n0,000000000001\n\n\nFentômetro\nfm\n10-15\n0,000000000000001\n\n\nAtômetro\nam\n10-18\n0,000000000000000001\n\n\n\nAtualmente, é possível encontrar processadores com transistores no tamanho de 22 nm, ou seja, 22 bilionésimos de metro ou 22 milionésimos de milímetro, já que um nanômetro é 1 milímetro dividido por 1.000.000.\nFigura 3 - Escalas de transistores no mundo\n\n\n\nQuão pequeno pode ser un transistor?\n\n\nFigura 4 - Microfotografia do menor transistor de diamante do mundo\n\n\n\nMicrofotografia do menor transistor de diamante do mundo\n\n\nMicrofotografia do menor transístor de diamante do mundo (50nm), feito com um filme de diamante sintético, fabricado por meio de uma técnica chamada deposição de vapor químico. [Imagem: David Moran/Univ. Glasgow. 2009]"
   },
   {
     "objectID": "docs/14-diagnostico-casos/index.html",
@@ -2139,6 +2258,139 @@
     "href": "docs/index.html",
     "title": "Aulas & Materiais",
     "section": "",
-    "text": "Material didático permanente da disciplina, organizado por unidade.\n\n\n\n\n\n\n   \n    \n    \n      Ordenar por\n      Padrão\n      \n        Título\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nseq\n\n\n\nTítulo\n\n\n\n\n\n\n\n\n#1\n\n\nMétodos para Organização dos Estudos\n\n\n\n\n\n\n#2\n\n\nFuncionamento Básico dos Sistemas Computacionais\n\n\n\n\n\n\n#3\n\n\nFontes de Alimentação\n\n\n\n\n\n\n#4\n\n\nPlaca-mãe\n\n\n\n\n\n\n#5\n\n\nProcessadores\n\n\n\n\n\n\n#6\n\n\nMemória RAM\n\n\n\n\n\n\n#7\n\n\nBarramentos\n\n\n\n\n\n\n#8\n\n\nArmazenamento secundário\n\n\n\n\n\n\n#9\n\n\nParticionamento, Sistemas de Arquivos e Formatação\n\n\n\n\n\n\n#10\n\n\nMontagem e Manutenção de Microcomputadores\n\n\n\n\n\n\n#11\n\n\nSetup: Firmware, POST e UEFI\n\n\n\n\n\n\n#12\n\n\nInstalação do Windows\n\n\n\n\n\n\n#13\n\n\nDrivers e Instalação de Aplicativos\n\n\n\n\n\n\n#14\n\n\nDiagnóstico e Manutenção de Software\n\n\n\n\n\n\n#15\n\n\nMapa Mental do Computador\n\n\n\n\n\n\n#16\n\n\nSimulador de Diagnóstico\n\n\n\n\n\n\nSem itens correspondentes"
+    "text": "Material didático permanente da disciplina, organizado por unidade.\n\n\n\n\n\n\n   \n    \n    \n      Ordenar por\n      Padrão\n      \n        Título\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nseq\n\n\n\nTítulo\n\n\n\n\n\n\n\n\n#1\n\n\nIntrodução à Disciplina\n\n\n\n\n\n\n#2\n\n\nMétodos para Organização dos Estudos\n\n\n\n\n\n\n#3\n\n\nFuncionamento Básico dos Sistemas Computacionais\n\n\n\n\n\n\n#4\n\n\nFontes de Alimentação\n\n\n\n\n\n\n#5\n\n\nOrigem do Computador\n\n\n\n\n\n\n#6\n\n\nPlaca-mãe\n\n\n\n\n\n\n#7\n\n\nProcessadores\n\n\n\n\n\n\n#8\n\n\nMemória RAM\n\n\n\n\n\n\n#9\n\n\nBarramentos\n\n\n\n\n\n\n#10\n\n\nArmazenamento secundário\n\n\n\n\n\n\n#11\n\n\nParticionamento, Sistemas de Arquivos e Formatação\n\n\n\n\n\n\n#12\n\n\nMontagem e Manutenção de Microcomputadores\n\n\n\n\n\n\n#13\n\n\nSetup: Firmware, POST e UEFI\n\n\n\n\n\n\n#14\n\n\nInstalação do Windows\n\n\n\n\n\n\n#15\n\n\nDrivers e Instalação de Aplicativos\n\n\n\n\n\n\n#16\n\n\nDiagnóstico e Manutenção de Software\n\n\n\n\n\n\n#17\n\n\nMapa Mental do Computador\n\n\n\n\n\n\n#18\n\n\nSimulador de Diagnóstico\n\n\n\n\n\n\nSem itens correspondentes"
+  },
+  {
+    "objectID": "docs/introducao/slides.html#introdução-à-disciplina",
+    "href": "docs/introducao/slides.html#introdução-à-disciplina",
+    "title": "Introdução à Disciplina",
+    "section": "Introdução à Disciplina",
+    "text": "Introdução à Disciplina\nManutenção e Montagem de Computadores\n📖 Acessar o conteúdo escrito da unidade"
+  },
+  {
+    "objectID": "docs/introducao/slides.html#o-que-faz-um-técnico",
+    "href": "docs/introducao/slides.html#o-que-faz-um-técnico",
+    "title": "Introdução à Disciplina",
+    "section": "O que faz um técnico?",
+    "text": "O que faz um técnico?\n\nBoas-vindas\n\nMontar, diagnosticar, consertar, instalar…\nO que precisamos entender ANTES de abrir o primeiro gabinete?"
+  },
+  {
+    "objectID": "docs/introducao/slides.html#o-caminho-do-curso",
+    "href": "docs/introducao/slides.html#o-caminho-do-curso",
+    "title": "Introdução à Disciplina",
+    "section": "O caminho do curso",
+    "text": "O caminho do curso\n\nBoas-vindas\n\nFuncionamento → componentes → montagem → firmware → SO → drivers → diagnóstico.\nCada aula se apoia na anterior — e você já tem o mapa mental para navegar."
+  },
+  {
+    "objectID": "docs/introducao/slides.html#por-que-estudar-numeração",
+    "href": "docs/introducao/slides.html#por-que-estudar-numeração",
+    "title": "Introdução à Disciplina",
+    "section": "Por que estudar numeração?",
+    "text": "Por que estudar numeração?\n\nSistemas de numeração\n\nO computador só conhece 0 e 1.\nComo 1.234, 0b1011 e 0x4D2 podem representar a mesma quantidade?"
+  },
+  {
+    "objectID": "docs/introducao/slides.html#decimal-nossa-referência",
+    "href": "docs/introducao/slides.html#decimal-nossa-referência",
+    "title": "Introdução à Disciplina",
+    "section": "Decimal: nossa referência",
+    "text": "Decimal: nossa referência\n\nSistemas de numeração\n\n10 símbolos (0–9); cada casa vale uma potência de 10:\n1234 = 1×10³ + 2×10² + 3×10¹ + 4×10⁰"
+  },
+  {
+    "objectID": "docs/introducao/slides.html#binário-a-linguagem-da-máquina",
+    "href": "docs/introducao/slides.html#binário-a-linguagem-da-máquina",
+    "title": "Introdução à Disciplina",
+    "section": "Binário: a linguagem da máquina",
+    "text": "Binário: a linguagem da máquina\n\nSistemas de numeração\n\n2 símbolos (0/1); potências de 2:\n1011₂ = 8 + 0 + 2 + 1 = 11\nÉ assim que RAM, disco e rede contam tudo."
+  },
+  {
+    "objectID": "docs/introducao/slides.html#hexadecimal-compacto-para-humanos",
+    "href": "docs/introducao/slides.html#hexadecimal-compacto-para-humanos",
+    "title": "Introdução à Disciplina",
+    "section": "Hexadecimal: compacto para humanos",
+    "text": "Hexadecimal: compacto para humanos\n\nSistemas de numeração\n\n16 símbolos (0–9, A–F); cada dígito = 4 bits:\n4D2₁₆ = 4×256 + 13×16 + 2 = 1234\nVocê verá hex em endereços, cores, IDs VEN/DEV…"
+  },
+  {
+    "objectID": "docs/introducao/slides.html#conversão-rápida",
+    "href": "docs/introducao/slides.html#conversão-rápida",
+    "title": "Introdução à Disciplina",
+    "section": "Conversão rápida",
+    "text": "Conversão rápida\n\nPrática\n\nBinário → decimal: some as potências ligadas. Decimal → binário: divida por 2 e leia os restos ao contrário. Binário ↔︎ hex: agrupe de 4 em 4 bits.\nExercício: converta 11010110₂ e 200₁₀."
+  },
+  {
+    "objectID": "docs/introducao/slides.html#resumo",
+    "href": "docs/introducao/slides.html#resumo",
+    "title": "Introdução à Disciplina",
+    "section": "Resumo",
+    "text": "Resumo\n\nBem-vindos! Cada aula constrói sobre a anterior\nDecimal (10), binário (2), hexadecimal (16)\nBinário = hardware; hex = leitura humana compacta\nConversões: somar potências · dividir por 2 · agrupar 4 bits\n\n📖 Material completo · Acervo: introdução"
+  },
+  {
+    "objectID": "docs/origem-computador/index.html",
+    "href": "docs/origem-computador/index.html",
+    "title": "Origem do Computador",
+    "section": "",
+    "text": "Material da unidade\n\n\n\n\n🖥️ Visualizar apresentação de slides\nCriado em Fevereiro de 2026 por Maxwell Anderson"
+  },
+  {
+    "objectID": "docs/origem-computador/index.html#sumário",
+    "href": "docs/origem-computador/index.html#sumário",
+    "title": "Origem do Computador",
+    "section": "Sumário",
+    "text": "Sumário\n\nGuia de Introdução ao Hardware: Da Mecânica ao NVMe (Edição 2026)\n\nSumário\n1. Conceitos Básicos para o Técnico\n2. A Evolução do Hardware: Onde Tudo Começou\n\nDos Cálculos Manuais à Mecânica\nO Pai da Computação e a Primeira Programadora\n\n3. A Era Eletrônica: Válvulas e Gigantes\n\nO Gigante ENIAC (1946)\nO UNIVAC I (1951)\n\n4. Arquiteturas Fundamentais: O Legado de Von Neumann e Turing\n\nComponentes da Arquitetura de Von Neumann\nAlan Turing e o Automatic Computing Engine (ACE)\n\n5. A Revolução do Estado Sólido: Transistores e Circuitos Integrados\n\nDo Transistor ao Microprocessador\n\n6. Evolução Tecnológica do Armazenamento e Memória\n\nO Declínio dos Discos Rígidos e a Ascensão do NVMe\n\n7. O Salto para o Século XXI\n\nDesafios de Manutenção Atuais:\n\nReferências citadas"
+  },
+  {
+    "objectID": "docs/origem-computador/index.html#conceitos-básicos-para-o-técnico",
+    "href": "docs/origem-computador/index.html#conceitos-básicos-para-o-técnico",
+    "title": "Origem do Computador",
+    "section": "1. Conceitos Básicos para o Técnico",
+    "text": "1. Conceitos Básicos para o Técnico\nAntes de abrirmos um computador, precisamos entender o que acontece “dentro” dos chips:\n\nArquivo: É a unidade básica de armazenamento. Tudo no computador (uma foto, um texto, um programa) é salvo como um arquivo.\nMemória RAM: É onde o computador “anota” o que está fazendo no momento. É rápida, mas apaga tudo quando você desliga (volátil).\nSistema Operacional (SO): É o mestre de obras (ex: Windows 11/12 ou Linux). Ele gerencia o hardware e permite que o usuário use os programas.\nArmazenamento (SSD/NVMe): É onde seus arquivos moram permanentemente. Em 2026, abandonamos o uso de HDDs para o sistema operacional devido à lentidão."
+  },
+  {
+    "objectID": "docs/origem-computador/index.html#a-evolução-do-hardware-onde-tudo-começou",
+    "href": "docs/origem-computador/index.html#a-evolução-do-hardware-onde-tudo-começou",
+    "title": "Origem do Computador",
+    "section": "2. A Evolução do Hardware: Onde Tudo Começou",
+    "text": "2. A Evolução do Hardware: Onde Tudo Começou\n\nDos Cálculos Manuais à Mecânica\nA informática nasceu da necessidade de precisão. O Ábaco (3000 a.C.) foi o primeiro “hardware” de cálculo. Séculos depois, em 1642, Blaise Pascal criou a Pascalina, uma calculadora mecânica de engrenagens para somar e subtrair.\nDetalhamento histórico:\nA história da computação é, fundamentalmente, a história da busca pela precisão. O início dessa jornada remonta à Suméria em 4000 a.C., onde o registro de transações comerciais em tabletes de argila estabeleceu a necessidade de persistência de dados.\nA invenção do ábaco na Babilônia, por volta de 3000 a.C., representou a primeira interface de hardware dedicada ao processamento aritmético, utilizando a posição física de objetos para representar valores numéricos.\n\n\n\nAbaco\n\n\n\n\nO Pai da Computação e a Primeira Programadora\nNo século XIX, Charles Babbage projetou duas máquinas fundamentais:\nMáquina Diferencial: Focada em calcular tabelas matemáticas sem erros humanos.\n\n\n\nalt text\n\n\nContexto histórico:\n\nA Máquina Analítica foi o primeiro computador programável de propósito geral jamais concebido, antecedendo os computadores eletrônicos por mais de um século. Seu design separou o conceito de processamento (executar operações) do armazenamento (guardar dados), um princípio que permanece no cerne da arquitetura de Von Neumann e dos computadores modernos.\n\n▶ Assistir no YouTube\nMáquina Analítica: O verdadeiro antepassado do PC moderno. Ela já separava o processamento (“moinho”) do armazenamento (“armazém”).\n\n\n\nalt text\n\n\nAda Lovelace, colega de Babbage, percebeu que essa máquina poderia processar mais do que números, incluindo música e símbolos, tornando-se a primeira programadora da história ao escrever o primeiro algoritmo.\n\n\n\nalt text\n\n\nContexto histórico:\n\nNo entanto, o salto para a automação real ocorreu apenas no século XVII. Blaise Pascal, em 1642, desenvolveu a Pascalene, um dispositivo de engrenagens projetado para auxiliar seu pai em cálculos fiscais.[1] Embora a Pascalene fosse limitada a operações de adição e subtração e apresentasse baixa confiabilidade mecânica, ela introduziu o conceito de transporte automático de dígitos, o precursor do “carry” em somadores binários modernos.[2] Gottfried Wilhelm von Leibniz aprimorou essa visão em 1673 com a invenção da Step Reckoner, que utilizava o princípio do tambor escalonado para realizar as quatro operações aritméticas e extrair raízes quadradas, consolidando a mecânica como um meio viável para a execução de algoritmos complexos.[2]\nBabbage, frequentemente referido como o pai da computação, projetou em 1834 um sistema que separava o processamento (o “moinho”) do armazenamento (o “armazém”).[1] A colaboração de Ada Lovelace foi fundamental neste período; Lovelace não apenas escreveu o primeiro programa de computador para calcular os números de Bernoulli, mas também discerniu que o hardware poderia processar mais do que apenas valores numéricos, podendo representar qualquer entidade simbólica, de música a gráficos.[6]\n\n\n\n\nMarco Histórico\nInventor\nInovação Técnica\nImplicação para o Hardware\n\n\n\n\n1642\nBlaise Pascal\nPascalene\nMecanismo de engrenagens para transporte de dígitos [1]\n\n\n1673\nGottfried Leibniz\nStep Reckoner\nImplementação mecânica das quatro operações [3]\n\n\n1804\nJoseph Jacquard\nCartões Perfurados\nPrimeiro sistema de controle programável por hardware [3]\n\n\n1834\nCharles Babbage\nMáquina Analítica\nArquitetura com separação entre CPU e Memória [1]"
+  },
+  {
+    "objectID": "docs/origem-computador/index.html#a-era-eletrônica-válvulas-e-gigantes",
+    "href": "docs/origem-computador/index.html#a-era-eletrônica-válvulas-e-gigantes",
+    "title": "Origem do Computador",
+    "section": "3. A Era Eletrônica: Válvulas e Gigantes",
+    "text": "3. A Era Eletrônica: Válvulas e Gigantes\nAté a década de 1940, usavam-se Relés (interruptores barulhentos e lentos). A revolução veio com as Válvulas Eletrônicas: elas não tinham peças móveis e eram muito mais rápidas, mas esquentavam como lâmpadas e queimavam com frequência.\n\n\n\nalt text\n\n\n\nO Gigante ENIAC (1946)\nO primeiro computador eletrônico de grande escala.\nPeso: 30 toneladas.\nComponentes: Mais de 18.000 válvulas.\nManutenção: Era um pesadelo técnico. O calor gerado (174.000 watts) exigia ar-condicionado industrial, e as válvulas precisavam ser trocadas quase diariamente.\nContexto histórico:\n\nDo ponto de vista de manutenção, o ENIAC representava um desafio hercúleo. O sistema ocupava uma área de aproximadamente 180 metros quadrados e pesava 30 toneladas.[10] Com mais de 18.000 válvulas operando simultaneamente, o calor gerado chegava a 174.000 watts, exigindo sistemas de ventilação industriais e salas especialmente projetadas para evitar o colapso térmico.[12] A manutenção preventiva consistia na substituição constante de válvulas que queimavam diariamente devido ao estresse térmico. A programação, por sua vez, era uma tarefa física de montagem e desmontagem, exigindo que operadores reorganizassem cabos de conexão e ajustassem milhares de interruptores manuais para configurar cada nova tarefa.[12] \n\n\n\nO UNIVAC I (1951)\nFoi o primeiro computador comercial. Ele trouxe uma inovação que usamos até hoje para backups: a Fita Magnética. Ele operava com um clock de 2,25 MHz e pesava cerca de 7,6 toneladas, bem menos que seu antecessor.\n\n\n\nalt text\n\n\nContexto histórico:\n\nO UNIVAC I (Universal Automatic Computer), lançado em 1951, foi o primeiro computador projetado especificamente para aplicações comerciais e administrativas nos Estados Unidos.[13] Diferente do ENIAC, o UNIVAC utilizava fita magnética para entrada e saída de dados, o que permitia uma densidade de armazenamento muito superior aos cartões perfurados.[12] Em termos de especificações técnicas, o UNIVAC utilizava 6.103 válvulas e operava com um clock de 2,25 MHz, sendo capaz de realizar cerca de 1.905 operações por segundo.[13] A memória era baseada em linhas de atraso de mercúrio, que armazenavam dados na forma de ondas acústicas, uma técnica que exigia um controle rigoroso de temperatura para manter a integridade dos bits.[11]\n\n\n\n\nEspecificação Técnica\nENIAC (1946)\nUNIVAC I (1951)\n\n\n\n\nQuantidade de Válvulas\n18.000+ [12]\n~6.100 [13]\n\n\nPeso Total\n30 toneladas [11]\n~7,6 toneladas [13]\n\n\nConsumo de Potência\n150-174 kW [11]\n125 kW [11]\n\n\nFrequência de Clock\n100 kHz [12]\n2,25 MHz [13]\n\n\nMemória Principal\n20 números [12]\n1.000 palavras (12 char cada) [13]"
+  },
+  {
+    "objectID": "docs/origem-computador/index.html#arquiteturas-fundamentais-o-legado-de-von-neumann-e-turing",
+    "href": "docs/origem-computador/index.html#arquiteturas-fundamentais-o-legado-de-von-neumann-e-turing",
+    "title": "Origem do Computador",
+    "section": "4. Arquiteturas Fundamentais: O Legado de Von Neumann e Turing",
+    "text": "4. Arquiteturas Fundamentais: O Legado de Von Neumann e Turing\nA montagem e manutenção de computadores modernos baseiam-se quase inteiramente na Arquitetura de Von Neumann, formalizada em 1945. Este modelo introduziu o conceito de “programa armazenado”, onde tanto as instruções do software quanto os dados processados residem na mesma unidade de memória física.[15] Antes disso, as máquinas tinham funções fixas ou exigiam reconfiguração física total.\n\nComponentes da Arquitetura de Von Neumann\nA estrutura lógica de um sistema baseado em Von Neumann é composta por cinco unidades essenciais:\n\nUnidade de Controle (UC): Atua como o maestro do sistema, decodificando instruções e gerenciando o fluxo de dados entre os outros componentes.[15]\nUnidade Lógica e Aritmética (ALU): Responsável por todas as operações matemáticas (soma, subtração) e lógicas (AND, OR, comparações).[15]\nUnidade de Memória: Armazena dados e programas. Na prática moderna, esta unidade é representada pela RAM e pelos caches.[17]\nEntrada e Saída (I/O): Interfaces que permitem ao computador interagir com o mundo externo, de teclados a discos rígidos.[16]\nBarramentos (Buses): Canais de comunicação que interligam os componentes. O barramento de endereços transporta a localização do dado, o de dados transporta a informação propriamente dita e o de controle transporta sinais de comando.[15]\n\n\n\n\nalt text\n\n\nUm aspecto crítico para o técnico de hardware é o “Gargalo de Von Neumann”. Como as instruções e os dados compartilham o mesmo barramento e memória, a CPU muitas vezes precisa esperar que os dados sejam buscados antes de processar a próxima instrução, o que limita o desempenho máximo do sistema.[18] A arquitetura Harvard, em contraste, utiliza barramentos e memórias separadas para dados e instruções, sendo comum em caches internos de processadores modernos e microcontroladores para evitar este gargalo.[18]\n\n\nAlan Turing e o Automatic Computing Engine (ACE)\nEnquanto Von Neumann focava na estrutura organizacional, Alan Turing concentrou-se na eficiência algorítmica e na flexibilidade lógica. Em 1945, Turing propôs o ACE, que apresentava um design significativamente diferente e, teoricamente, mais rápido que o EDVAC de Von Neumann.[19] Turing introduziu a “programação ótima”, onde as instruções eram posicionadas na memória de linha de atraso de mercúrio de forma que estivessem prontas para leitura exatamente no momento em que a CPU as solicitava, minimizando a latência de rotação da memória.[14] Embora o design original de Turing fosse complexo demais para as capacidades de engenharia da época, o Pilot ACE de 1950 tornou-se o computador mais rápido do mundo em seu lançamento, operando a 1 MHz.[20]"
+  },
+  {
+    "objectID": "docs/origem-computador/index.html#a-revolução-do-estado-sólido-transistores-e-circuitos-integrados",
+    "href": "docs/origem-computador/index.html#a-revolução-do-estado-sólido-transistores-e-circuitos-integrados",
+    "title": "Origem do Computador",
+    "section": "5. A Revolução do Estado Sólido: Transistores e Circuitos Integrados",
+    "text": "5. A Revolução do Estado Sólido: Transistores e Circuitos Integrados\nA substituição das válvulas pelos transistores em 1947, nos Laboratórios Bell, marcou o início da segunda geração de computadores e transformou radicalmente a manutenção de hardware.[8] John Bardeen, Walter Brattain e William Shockley desenvolveram o transistor de contato de ponto utilizando germânio, um material semicondutor que podia atuar tanto como condutor quanto como isolante.[21]\n\n\n\nalt text\n\n\n\nDo Transistor ao Microprocessador\nOs transistores trouxeram vantagens decisivas: eram menores, consumiam uma fração da energia das válvulas, não exigiam aquecimento e tinham uma vida útil muito superior.[5] Isso permitiu que os computadores diminuíssem de tamanho, passando de salas inteiras para gabinetes de tamanho médio. A terceira geração surgiu no final dos anos 1950 com os Circuitos Integrados (ICs), onde múltiplos transistores e outros componentes eram fabricados em uma única pastilha de silício.[5] Finalmente, a quarta geração consolidou a CPU em um único chip, o microprocessador, permitindo a revolução dos computadores pessoais (PCs) na década de 1970.[5]"
+  },
+  {
+    "objectID": "docs/origem-computador/index.html#evolução-tecnológica-do-armazenamento-e-memória",
+    "href": "docs/origem-computador/index.html#evolução-tecnológica-do-armazenamento-e-memória",
+    "title": "Origem do Computador",
+    "section": "6. Evolução Tecnológica do Armazenamento e Memória",
+    "text": "6. Evolução Tecnológica do Armazenamento e Memória\nO armazenamento de dados evoluiu de métodos mecânicos e magnéticos rudimentares para soluções de estado sólido de alta densidade. O UNIVAC I iniciou a era da fita magnética, que oferecia velocidades de leitura de aproximadamente 12.800 caracteres por segundo, uma inovação monumental frente aos cartões perfurados.[13]\n\nO Declínio dos Discos Rígidos e a Ascensão do NVMe\nDurante décadas, o Disco Rígido (HDD) foi o padrão de armazenamento secundário. Baseado em pratos magnéticos rotativos e cabeças de leitura físicas, o HDD enfrentava limitações térmicas e mecânicas, com velocidades que dificilmente ultrapassavam 200 MB/s.[23] A introdução dos SSDs (Solid State Drives) baseados em flash NAND eliminou a latência mecânica, mas os modelos iniciais eram limitados pela interface SATA, originalmente projetada para HDDs, com teto de 600 MB/s.[24]\n\n\n\nalt text\n\n\nEm 2026, o protocolo NVMe (Non-Volatile Memory Express) é o padrão absoluto para sistemas de alta performance. Diferente do SATA, o NVMe comunica-se diretamente com o processador através do barramento PCIe (Peripheral Component Interconnect Express), permitindo paralelismo massivo com milhares de filas de comandos simultâneos.[23]\n\n\n\nInterface de Armazenamento\nProtocolo\nBarramento\nVelocidade Máxima Típica (2026)\n\n\n\n\nHDD / SSD SATA\nSATA III\nSATA\n600 MB/s [24]\n\n\nNVMe Gen 3\nNVMe\nPCIe 3.0 x4\n~3.500 MB/s [25]\n\n\nNVMe Gen 4\nNVMe\nPCIe 4.0 x4\n~7.500 MB/s [25]\n\n\nNVMe Gen 5\nNVMe\nPCIe 5.0 x4\n~14.500 MB/s [26]\n\n\nSD Express 8.0\nNVMe\nPCIe 4.0 x2\n~4.000 MB/s [28]"
+  },
+  {
+    "objectID": "docs/origem-computador/index.html#o-salto-para-o-século-xxi",
+    "href": "docs/origem-computador/index.html#o-salto-para-o-século-xxi",
+    "title": "Origem do Computador",
+    "section": "7. O Salto para o Século XXI",
+    "text": "7. O Salto para o Século XXI\nHoje, não trocamos válvulas, mas lidamos com a Miniaturização. O substituto da válvula foi o Transistor (1947), que permitiu colocar bilhões de interruptores em um único chip de silício.\n\nDesafios de Manutenção Atuais:\nCalor e Performance: Assim como o ENIAC sofria com calor, nossos SSDs NVMe Gen5 atuais chegam a velocidades de 14.500 MB/s e esquentam tanto que precisam de dissipadores de calor ativos (com ventoinhas) para não travarem.\nA Crise de Componentes de 2026: Como técnicos, devemos avisar aos clientes que os preços de Memória RAM (DDR5/DDR6) e SSDs subiram até 60% este ano devido à alta demanda por Inteligência Artificial.\nUpgrade Estratégico: Em 2026, HDDs mecânicos são usados apenas para “depósito” de arquivos pesados (fotos/vídeos). Para o Windows e programas, o uso de SSDs NVMe é obrigatório para evitar lentidão extrema.\n\nDica do Professor: Entender o passado nos ajuda a diagnosticar o futuro. Um erro de leitura em uma fita magnética de 1951 tem a mesma lógica de um erro de setor em um SSD moderno: a busca pela integridade do dado!"
+  },
+  {
+    "objectID": "docs/origem-computador/index.html#referências-citadas",
+    "href": "docs/origem-computador/index.html#referências-citadas",
+    "title": "Origem do Computador",
+    "section": "Referências citadas",
+    "text": "Referências citadas\n\n[1] Timeline of Computing History, acessado em fevereiro 22, 2026, &lt;http://clab.math.auth.gr/sites/default/files/2025-03/CS_Timeline.pdf&gt;\n[2] Computer History Timeline, acessado em fevereiro 22, 2026, &lt;http://www.cis.usouthal.edu/faculty/daigle/project1/timeline.htm&gt;\n[3] History of Computers, acessado em fevereiro 22, 2026, &lt;https://www.cs.uah.edu/~rcoleman/Common/History/History.html&gt;\n[4] Computing History Timeline, acessado em fevereiro 22, 2026, &lt;https://www.computinghistory.org.uk/cgi/computing-timeline.pl&gt;\n[5] Electronic Components - From Vacuum Tubes to Integrated Circuits | Viet Thai SupMan, acessado em fevereiro 22, 2026, &lt;https://vietthaisupman.com/electronic-components-from-vacuum-tubes-to-integrated-circuits/&gt;\n[6] John von Neumann and the von Neumann Architecture | Free Essay Example - StudyCorgi, acessado em fevereiro 22, 2026, &lt;https://studycorgi.com/john-von-neumann-and-the-von-neumann-architecture/&gt;\n[7] Computer History: A Timeline of Computer Programming Languages | HP® Tech Takes, acessado em fevereiro 22, 2026, &lt;https://www.hp.com/us-en/shop/tech-takes/computer-history-programming-languages&gt;\n[8] The Dawn of Electronics: From Vacuum Tubes to Transistors, acessado em fevereiro 22, 2026, &lt;https://www.hemargroup.ch/en/blog/the-dawn-of-electronics-from-vacuum-tubes-to-transistors&gt;\n[9] The Evolution of Electronic Computing: From Vacuum Tubes to Transistors, acessado em fevereiro 22, 2026, &lt;https://beaver.my/the-evolution-of-electronic-computing-from-vacuum-tubes-to-transistors/&gt;\n[10] ENIAC - Wikipedia, acessado em fevereiro 22, 2026, &lt;https://en.wikipedia.org/wiki/ENIAC&gt;\n[11] UNIVAC: the first commercial computer that revolutionized data management is 70 years old, acessado em fevereiro 22, 2026, &lt;https://www.primeur.com/blog/univac-the-first-commercial-computer-that-revolutionized-data-management-is-70-years-old&gt;\n[12] Computer History - Computer Science, acessado em fevereiro 22, 2026, &lt;https://www.cs.kent.edu/~rothstei/10051/HistoryPt4.htm&gt;\n[13] UNIVAC I - Wikipedia, acessado em fevereiro 22, 2026, &lt;https://en.wikipedia.org/wiki/UNIVAC_I&gt;\n[14] Alan Turing’s Other Universal Machine - Communications of the ACM, acessado em fevereiro 22, 2026, &lt;https://cacm.acm.org/opinion/alan-turings-other-universal-machine/&gt;\n[15] Von Neumann Architecture - Computer Science GCSE GURU, acessado em fevereiro 22, 2026, &lt;https://www.computerscience.gcse.guru/theory/von-neumann-architecture&gt;\n[16] Von Neumann Architecture - BYJU’S, acessado em fevereiro 22, 2026, &lt;https://byjus.com/gate/von-neumann-architecture-notes/&gt;\n[17] 5.2. The von Neumann Architecture - Dive Into Systems, acessado em fevereiro 22, 2026, &lt;https://diveintosystems.org/book/C5-Arch/von.html&gt;\n[18] Von Neumann architecture - Wikipedia, acessado em fevereiro 22, 2026, &lt;https://en.wikipedia.org/wiki/Von_Neumann_architecture&gt;\n[19] Alan Turing - Computer Designer, Codebreaker, Enigma | Britannica, acessado em fevereiro 22, 2026, &lt;https://www.britannica.com/biography/Alan-Turing/Computer-designer&gt;\n[20] Automatic Computing Engine - Wikipedia, acessado em fevereiro 22, 2026, &lt;https://en.wikipedia.org/wiki/Automatic_Computing_Engine&gt;\n[21] The History of the Transistor - John Bardeen - Walter Brattain - William Shockley, acessado em fevereiro 22, 2026, &lt;https://personal.utdallas.edu/~zhoud/ee6375-2004/lecture_2_introduction_to_VLSI_design/The%20History%20of%20the%20Transistor%20-%20John%20Bardeen%20-%20Walter%20Brattain%20-%20William%20Shockley.htm&gt;\n[22] univac ii, acessado em fevereiro 22, 2026, &lt;https://www.ed-thelen.org/comp-hist///BRL2nd/U2.pdf&gt;\n[23] Primary Storage in 2026: Trends, Priorities and Strategic Shifts - WWT, acessado em fevereiro 22, 2026, &lt;https://www.wwt.com/blog/primary-storage-in-2026-trends-priorities-and-strategic-shifts&gt;\n[24] Please stop using these 5 storage drives in 2026 - How-To Geek, acessado em fevereiro 22, 2026, &lt;https://www.howtogeek.com/please-stop-using-these-storage-drives-in-2026/&gt;\n[25] SSD vs. NVMe: What’s the difference? - IBM, acessado em fevereiro 22, 2026, &lt;https://www.ibm.com/think/topics/ssd-vs-nvme&gt;\n[26] 6 PC Hardware Upgrades That Actually Improve Gaming and Productivity in 2026, acessado em fevereiro 22, 2026, &lt;https://www.techtimes.com/articles/314386/20260130/6-pc-hardware-upgrades-that-actually-improve-gaming-productivity-2026.htm&gt;\n[27] SSD PCIe 5.0 in 2026: is it really worth it? - DropReference, acessado em fevereiro 22, 2026, &lt;https://dropreference.com/en/blog/guide/ssd-pcie6-2026&gt;\n[28] State of Memory Technology and Trends to Watch in 2026 - SD Association, acessado em fevereiro 22, 2026, &lt;https://www.sdcard.org/press/thoughtleadership/state-of-memory-technology-and-trends-to-watch-in-2026/&gt;\n[29] 5 Powerful Computer Hardware Trends in 2026 - ACE Computers, acessado em fevereiro 22, 2026, &lt;https://acecomputers.com/computer-hardware/&gt;\n[30] Hardware Prices Are Surging: What IT Leaders Need to Know About the 2026 Memory Crisis - i-Tech Support, acessado em fevereiro 22, 2026, &lt;https://i-techsupport.com/hardware-prices-are-surging-what-it-leaders-need-to-know-about-the-2026-memory-crisis/&gt;\n[31] The von Neumann Architecture — UndertheCovers - Jonathan Appavoo, acessado em fevereiro 22, 2026, &lt;https://jappavoo.github.io/UndertheCovers/te&gt;"
   }
 ]

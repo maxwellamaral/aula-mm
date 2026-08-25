@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.33">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Aula 1: apresentação da disciplina, conceitos básicos e sistemas de numeração (binário, decimal, hexadecimal) como fundamento do hardware.">
+
+<title>Introdução à Disciplina – Manutenção e Montagem de Computadores</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-71749a6f3489db907084b58b23eaad11.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-8baeb954ebdb4ed398b601a160f74a25.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../assets/css/styles.css">
+</head>
+
+<body class="nav-fixed quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Manutenção e Montagem de Computadores</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Procurar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Alternar de navegação" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Início</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../docs/index.html"> 
+<span class="menu-text">Aulas &amp; Materiais</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">Sobre</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/maxwellamaral/aula-mm"> <i class="bi bi-github" role="img" aria-label="Repositório no GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Nesta página</h2>
+   
+  <ul>
+  <li><a href="#boas-vindas" id="toc-boas-vindas" class="nav-link active" data-scroll-target="#boas-vindas">Boas-vindas</a></li>
+  <li><a href="#sistemas-de-numeração" id="toc-sistemas-de-numeração" class="nav-link" data-scroll-target="#sistemas-de-numeração">Sistemas de numeração</a></li>
+  <li><a href="#montagem-e-manutenção-de-computadores" id="toc-montagem-e-manutenção-de-computadores" class="nav-link" data-scroll-target="#montagem-e-manutenção-de-computadores">Montagem e manutenção de computadores</a>
+  <ul class="collapse">
+  <li><a href="#sistemas-de-numeração-1" id="toc-sistemas-de-numeração-1" class="nav-link" data-scroll-target="#sistemas-de-numeração-1">Sistemas de numeração</a></li>
+  <li><a href="#unidades-de-medida" id="toc-unidades-de-medida" class="nav-link" data-scroll-target="#unidades-de-medida">Unidades de medida</a>
+  <ul class="collapse">
+  <li><a href="#unidades-de-medidas-computacionais" id="toc-unidades-de-medidas-computacionais" class="nav-link" data-scroll-target="#unidades-de-medidas-computacionais">Unidades de medidas computacionais</a></li>
+  <li><a href="#unidades-de-medidas-de-comprimento-para-computadores-e-periféricos" id="toc-unidades-de-medidas-de-comprimento-para-computadores-e-periféricos" class="nav-link" data-scroll-target="#unidades-de-medidas-de-comprimento-para-computadores-e-periféricos">Unidades de medidas de comprimento para computadores e periféricos</a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Introdução à Disciplina</h1>
+<p class="subtitle lead">Boas-vindas, sistemas de numeração e o caminho do curso</p>
+</div>
+
+<div>
+  <div class="description">
+    Aula 1: apresentação da disciplina, conceitos básicos e sistemas de numeração (binário, decimal, hexadecimal) como fundamento do hardware.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Material da unidade
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>🖥️ <a href="../../docs/introducao/slides.html">Visualizar apresentação de slides</a></li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Como esta aula se encaixa no plano
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>É a <strong>Aula 1</strong> — introdução à disciplina. O acervo original permanece em <a href="https://maxwellamaral.github.io/lessons/hardware/intro/intro/">Introdução (site antigo)</a>. O conteúdo de <strong>sistemas de numeração</strong> foi mantido como material de apoio — fundamenta a leitura de especificações (capacidades em binário, endereçamento hexadecimal) que você usará o semestre todo.</p>
+</div>
+</div>
+<section id="boas-vindas" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="boas-vindas">Boas-vindas</h2>
+<p>Seja bem-vindo ao curso de <strong>Manutenção e Montagem de Computadores</strong>. A montagem e a manutenção de um computador são processos relativamente simples, mas que requerem cuidados para que o equipamento funcione corretamente.</p>
+<p>Neste curso você aprenderá os conceitos básicos de montagem e manutenção, bem como a instalação de sistemas operacionais e aplicativos. Use o menu e a sequência de unidades como seu mapa: cada aula se apoia na anterior.</p>
+</section>
+<section id="sistemas-de-numeração" class="level2">
+<h2 class="anchored" data-anchor-id="sistemas-de-numeração">Sistemas de numeração</h2>
+<p>Criado em Março de 2023 por <em>Maxwell Anderson</em></p>
+</section>
+<section id="montagem-e-manutenção-de-computadores" class="level1">
+<h1>Montagem e manutenção de computadores</h1>
+<section id="sistemas-de-numeração-1" class="level2">
+<h2 class="anchored" data-anchor-id="sistemas-de-numeração-1">Sistemas de numeração</h2>
+<p>O sistema de numeração mais utilizado é o decimal. Ele é composto por dez símbolos ou dígitos: 0, 1, 2, 3, 4, 5, 6, 7, 8 e 9. Neste sistema, cada dígito representa um valor multiplicado por 10 elevado ao número de casas decimais. Por exemplo, o número 1234 representa:</p>
+<pre><code>1 x 10³ = 1000
+2 x 10² =  200 
+3 x 10¹ =   30
+4 x 10⁰ =    4
+-----------------
+          1234</code></pre>
+<p>O sistema octal é composto por oito símbolos: 0, 1, 2, 3, 4, 5, 6 e 7. Ele é um sistema de numeração em que cada dígito representa um valor multiplicado por 8 elevado ao número de casas decimais. Por exemplo, o número 1234 representa:</p>
+<pre><code>1 x 8³  = 512 
+2 x 8²  = 128 
+3 x 8¹  =  24 
+4 x 8⁰  =   4
+-----------------
+(1234o) = 668</code></pre>
+<p>O sistema hexadecimal é composto por dez símbolos e seis letras: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, A, B, C, D, E e F. O sistema hexadecimal é um sistema de numeração em que cada dígito representa um valor multiplicado por 16 elevado ao número de casas decimais. Por exemplo, o número 1A2B representa:</p>
+<pre><code>(1)  1 x 16³ = 4096 
+(A) 10 x 16² = 2560  
+(2)  2 x 16¹ =   32 
+(B) 11 x 16⁰ =   11
+-------------------
+(1A2Bh)      = 6699</code></pre>
+<p>Como os equipamentos eletrônicos relacionados à computação trabalham com os estados “ligado” e “desligado”, o sistema binário é o mais utilizado. Ele é composto por dois símbolos: 0 e 1. O 0 representa o “desligado” e o 1 representa o “ligado”. Cada dígito representa um valor multiplicado por 2 elevado ao número de casas decimais. Por exemplo, o número 1011 representa:</p>
+<pre><code>1 x 2³  =  8
+0 x 2²  =  0 
+1 x 2¹  =  2 
+1 x 2⁰  =  1
+-----------------
+(1011b) = 11</code></pre>
+<p>Tabela 1 - Sistemas de numeração</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Sistema</th>
+<th>Dígitos</th>
+<th>Base</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Decimal</td>
+<td>0, 1, 2, 3, 4, 5, 6, 7, 8 e 9</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>Octal</td>
+<td>0, 1, 2, 3, 4, 5, 6 e 7</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>Hexadecimal</td>
+<td>0, 1, 2, 3, 4, 5, 6, 7, 8, 9, A, B, C, D, E e F</td>
+<td>16</td>
+</tr>
+<tr class="even">
+<td>Binário</td>
+<td>0 e 1</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>Tabela 2 - Conversão de sistemas de numeração</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Decimal</th>
+<th>Octal</th>
+<th>Hexadecimal</th>
+<th>Binário</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>100</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>5</td>
+<td>5</td>
+<td>101</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>6</td>
+<td>6</td>
+<td>110</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>7</td>
+<td>7</td>
+<td>111</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td>10</td>
+<td>8</td>
+<td>1000</td>
+</tr>
+<tr class="even">
+<td>9</td>
+<td>11</td>
+<td>9</td>
+<td>1001</td>
+</tr>
+<tr class="odd">
+<td>10</td>
+<td>12</td>
+<td>A</td>
+<td>1010</td>
+</tr>
+<tr class="even">
+<td>11</td>
+<td>13</td>
+<td>B</td>
+<td>1011</td>
+</tr>
+<tr class="odd">
+<td>12</td>
+<td>14</td>
+<td>C</td>
+<td>1100</td>
+</tr>
+<tr class="even">
+<td>13</td>
+<td>15</td>
+<td>D</td>
+<td>1101</td>
+</tr>
+<tr class="odd">
+<td>14</td>
+<td>16</td>
+<td>E</td>
+<td>1110</td>
+</tr>
+<tr class="even">
+<td>15</td>
+<td>17</td>
+<td>F</td>
+<td>1111</td>
+</tr>
+<tr class="odd">
+<td>16</td>
+<td>20</td>
+<td>10</td>
+<td>10000</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="unidades-de-medida" class="level2">
+<h2 class="anchored" data-anchor-id="unidades-de-medida">Unidades de medida</h2>
+<p>O sistema internacional de unidades (SI) é um sistema de medidas que foi criado para padronizar as unidades de medida. Ele é composto por sete unidades básicas: metro, quilograma, segundo, ampere, kelvin, candela e mol. A partir destas unidades básicas, são criadas outras unidades de medida, como o litro, o metro quadrado, o metro cúbico, o metro por segundo, o metro por segundo quadrado, o newton, o pascal, o joule, o watt, o volt, o ohm etc.</p>
+<p>Figura 1 - Sistema internacional de unidades (SI)</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Sistema_Internacional_de_Unidades_%28SI%29_%28page_6_crop%29.jpg/1024px-Sistema_Internacional_de_Unidades_%28SI%29_%28page_6_crop%29.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Unidades básicas do SI definidas a partir de 7 constantes fundamentais"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Sistema_Internacional_de_Unidades_%28SI%29_%28page_6_crop%29.jpg/1024px-Sistema_Internacional_de_Unidades_%28SI%29_%28page_6_crop%29.jpg" class="img-fluid figure-img" alt="Unidades básicas do SI definidas a partir de 7 constantes fundamentais"></a></p>
+<figcaption>Unidades básicas do SI definidas a partir de 7 constantes fundamentais</figcaption>
+</figure>
+</div>
+<p>Fonte: <a href="https://pt.wikipedia.org/wiki/Sistema_internacional_de_unidades">Sistema Internacional de Unidades</a></p>
+<p>Tabela 3 - As 7 constantes fundamentais</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Símbolo</th>
+<th>Nome</th>
+<th>Quantidade</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>m</td>
+<td>metro</td>
+<td>comprimento</td>
+</tr>
+<tr class="even">
+<td>kg</td>
+<td>quilograma</td>
+<td>massa</td>
+</tr>
+<tr class="odd">
+<td>s</td>
+<td>segundo</td>
+<td>tempo</td>
+</tr>
+<tr class="even">
+<td>A</td>
+<td>ampere</td>
+<td>corrente elétrica</td>
+</tr>
+<tr class="odd">
+<td>K</td>
+<td>kelvin</td>
+<td>temperatura</td>
+</tr>
+<tr class="even">
+<td>cd</td>
+<td>candela</td>
+<td>intensidade luminosa</td>
+</tr>
+<tr class="odd">
+<td>mol</td>
+<td>mol</td>
+<td>quantidade de matéria</td>
+</tr>
+</tbody>
+</table>
+<p>Fonte: Wikipedia Foundation. <em>Sistema Internacional de Unidades</em>, disponível em &lt;https://pt.wikipedia.org/wiki/Sistema_internacional_de_unidades&gt;</p>
+<p>Assim sendo, o SI também determinou um sistema de medidas com 20 prefixos.</p>
+<p>Tabela 4 - Prefixos do SI</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Prefixo</th>
+<th>Símbolo</th>
+<th>Fator de multiplicação</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>yotta</td>
+<td>Y</td>
+<td>1024</td>
+<td>1.000.000.000.000.000.000.000.000</td>
+</tr>
+<tr class="even">
+<td>zetta</td>
+<td>Z</td>
+<td>1021</td>
+<td>1.000.000.000.000.000.000.000</td>
+</tr>
+<tr class="odd">
+<td>exa</td>
+<td>E</td>
+<td>1018</td>
+<td>1.000.000.000.000.000.000</td>
+</tr>
+<tr class="even">
+<td>peta</td>
+<td>P</td>
+<td>1015</td>
+<td>1.000.000.000.000.000</td>
+</tr>
+<tr class="odd">
+<td>tera</td>
+<td>T</td>
+<td>1012</td>
+<td>1.000.000.000.000</td>
+</tr>
+<tr class="even">
+<td>giga</td>
+<td>G</td>
+<td>109</td>
+<td>1.000.000.000</td>
+</tr>
+<tr class="odd">
+<td>mega</td>
+<td>M</td>
+<td>106</td>
+<td>1.000.000</td>
+</tr>
+<tr class="even">
+<td>quilo</td>
+<td>k</td>
+<td>103</td>
+<td>1.000</td>
+</tr>
+<tr class="odd">
+<td>hecto</td>
+<td>h</td>
+<td>102</td>
+<td>100</td>
+</tr>
+<tr class="even">
+<td>deca</td>
+<td>da</td>
+<td>101</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td><em>unidade</em></td>
+<td><em>símbolo base</em></td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>deci</td>
+<td>d</td>
+<td>10-1</td>
+<td>0,1</td>
+</tr>
+<tr class="odd">
+<td>centi</td>
+<td>c</td>
+<td>10-2</td>
+<td>0,01</td>
+</tr>
+<tr class="even">
+<td>milímetro</td>
+<td>mm</td>
+<td>10-3</td>
+<td>0,001</td>
+</tr>
+<tr class="odd">
+<td>micro</td>
+<td>μ</td>
+<td>10-6</td>
+<td>0,000,001</td>
+</tr>
+<tr class="even">
+<td>nano</td>
+<td>n</td>
+<td>10-9</td>
+<td>0,000,000,001</td>
+</tr>
+<tr class="odd">
+<td>pico</td>
+<td>p</td>
+<td>10-12</td>
+<td>0,000,000,000,001</td>
+</tr>
+<tr class="even">
+<td>femto</td>
+<td>f</td>
+<td>10-15</td>
+<td>0,000,000,000,000,001</td>
+</tr>
+<tr class="odd">
+<td>atto</td>
+<td>a</td>
+<td>10-18</td>
+<td>0,000,000,000,000,000,001</td>
+</tr>
+<tr class="even">
+<td>zepto</td>
+<td>z</td>
+<td>10-21</td>
+<td>0,000,000,000,000,000,000,001</td>
+</tr>
+<tr class="odd">
+<td>yocto</td>
+<td>y</td>
+<td>10-24</td>
+<td>0,000,000,000,000,000,000,000,001</td>
+</tr>
+</tbody>
+</table>
+<p>Fonte: NIST. <em>SI Prefixes</em>, disponível em &lt;https://physics.nist.gov/cuu/Units/prefixes.html&gt;</p>
+<section id="unidades-de-medidas-computacionais" class="level3">
+<h3 class="anchored" data-anchor-id="unidades-de-medidas-computacionais">Unidades de medidas computacionais</h3>
+<p>As unidades de medida mais utilizadas na computação são: bit, byte, kilobyte, megabyte, gigabyte, terabyte, petabyte, exabyte, zettabyte e yottabyte. A tabela 5 apresenta a relação entre as unidades de medida.</p>
+<p>Tabela 5 - Unidades de medida da ISO</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Unidade</th>
+<th>Símbolo</th>
+<th>Valor</th>
+<th>Capacidade em bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bit</td>
+<td>b</td>
+<td>1</td>
+<td>&nbsp;</td>
+</tr>
+<tr class="even">
+<td>Byte</td>
+<td>B</td>
+<td>8 bits</td>
+<td>1 byte = 8 bits</td>
+</tr>
+<tr class="odd">
+<td>Kilobyte</td>
+<td>KB</td>
+<td>1000 bytes</td>
+<td>1 KB = 1000 bytes</td>
+</tr>
+<tr class="even">
+<td>Megabyte</td>
+<td>MB</td>
+<td>1000 kilobytes</td>
+<td>1 MB = 1.000.000 bytes</td>
+</tr>
+<tr class="odd">
+<td>Gigabyte</td>
+<td>GB</td>
+<td>1000 megabytes</td>
+<td>1 GB = 1.000.000.000 bytes</td>
+</tr>
+<tr class="even">
+<td>Terabyte</td>
+<td>TB</td>
+<td>1000 gigabytes</td>
+<td>1 TB = 1.000.000.000.000 bytes</td>
+</tr>
+<tr class="odd">
+<td>Petabyte</td>
+<td>PB</td>
+<td>1000 terabytes</td>
+<td>1 PB = 1.000.000.000.000.000 bytes</td>
+</tr>
+<tr class="even">
+<td>Exabyte</td>
+<td>EB</td>
+<td>1000 petabytes</td>
+<td>1 EB = 1.000.000.000.000.000.000 bytes</td>
+</tr>
+<tr class="odd">
+<td>Zettabyte</td>
+<td>ZB</td>
+<td>1000 exabytes</td>
+<td>1 ZB = 1.000.000.000.000.000.000.000 bytes</td>
+</tr>
+<tr class="even">
+<td>Yottabyte</td>
+<td>YB</td>
+<td>1000 zettabytes</td>
+<td>1 YB = 1.000.000.000.000.000.000.000.000 bytes</td>
+</tr>
+</tbody>
+</table>
+<blockquote class="blockquote">
+<p>[1]: Para ser ter uma ideia, a <a href="https://augustomen.wordpress.com/2017/03/01/quantos-versiculos-ha-em-cada-capitulo-da-biblia/">Bíblia Sagrada contém cerca de <em>3.799.922</em> caracteres</a>, incluíndo espaços e pontuação. Então temos que:</p>
+<ul>
+<li><em>3.799.922</em> caracteres = <em>3.799.922</em> bytes</li>
+<li><em>3.799.922</em> bytes = 3.710,86 KiB ou 3.799,92 KB</li>
+<li><em>3.799.922</em> bytes = 3,623 MiB ou 3,79 MB</li>
+</ul>
+</blockquote>
+<p><em>E o que vem a ser MiB?</em></p>
+<p>MiB ou Mebibyte é uma unidade de medida de informação que representa 220 bytes.</p>
+<p>O KiB ou Quibibyte é uma unidade de medida de informação que representa 210 bytes.</p>
+<p>A diferença entre KiB e KB é que o primeiro é baseado em potências de 2, enquanto o segundo é baseado em potências de 10.</p>
+<p>O objetivo é substituir o kB por kiB, pois o quilo ou “kilo” (k) não é uma unidade de medida binária, mas sim decimal. Houve uma certa “confusão” no passado com o uso do termo “kilo” para representar 1024 bytes. Veja um caso real:</p>
+<blockquote class="blockquote">
+<p><strong>“HD de 80 giga? Mas só aparecem 74,6 GB! Fui enganado?”</strong></p>
+<p>“É muito comum encontrar em fóruns e sites usuários com a mesma dúvida: “Por que só aparecem 74,6 GB disponíveis no meu HD se eu comprei um disco de 80 GB?”. Quem nunca teve essa dúvida?</p>
+<p>Bom, a resposta é bem simples. No mundo da informática 1 KB era igual 1024 bytes. Mas, os fabricantes de HDs adotam 1 KB = 1000 bytes.”</p>
+</blockquote>
+<p>Fonte: Adaptado de TECMUNDO. <em>Você usa corretamente as Unidades de Grandeza da informática?</em>, disponível em &lt;https://www.tecmundo.com.br/educacao/2025-voce-usa-corretamente-as-unidades-de-grandeza-da-informatica-.htm&gt;. ACessado em 13/03/2023.</p>
+<p>Houve casos de usuários que processaram empresas por propaganda enganosa, pois o HD de 80 GB não continha 80 GB, mas sim 74,6 GB. Para evitar esse tipo de problema, a IEC (International Electrotechnical Commission) e a ISO (International Organization for Standardization) criaram a norma IEC 60027-2, que estabelece que 1 KiB = 1024 bytes.</p>
+<p>Figura 2 - Prefixos para múltiplos binários</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Prefixo</th>
+<th>Símbolo</th>
+<th>Valor</th>
+<th>Uso típico</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>kibi</td>
+<td>Ki</td>
+<td>2¹⁰ = 1.024</td>
+<td>KiB em gerenciadores de arquivos</td>
+</tr>
+<tr class="even">
+<td>mebi</td>
+<td>Mi</td>
+<td>2²⁰</td>
+<td>MiB de RAM</td>
+</tr>
+<tr class="odd">
+<td>gibi</td>
+<td>Gi</td>
+<td>2³⁰</td>
+<td>GiB de armazenamento</td>
+</tr>
+<tr class="even">
+<td>tebi</td>
+<td>Ti</td>
+<td>2⁴⁰</td>
+<td>TiB em discos grandes</td>
+</tr>
+</tbody>
+</table>
+<p><em>Prefixos binários definidos pela norma ISO/IEC 60027-2 — a razão do “HD de 500 GB mostrar ~465 GiB” que você estudará na aula de armazenamento.</em></p>
+<p>Fonte: ISO. <em>IEC 60027-2:2003 - International Electrotechnical Vocabulary - Part 2: Letter symbols to be used in electrical technology - Section 200: Quantities and units</em>, disponível em &lt;https://webstore.iec.ch/preview/info_iec60027-2%7Bed4.0%7Db.pdf&gt;. Acessado em 13/03/2023.</p>
+<p>A tabela 6 apresenta as unidades de medida conforme a Norma IEC 60027-2.</p>
+<p>Tabela 6 - Unidades de medida da Norma IEC 60027-2</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Unidade</th>
+<th>Símbolo</th>
+<th>Valor</th>
+<th>Capacidade em bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mebibyte</td>
+<td>MiB</td>
+<td>1024 kibibytes</td>
+<td>1 MiB = 1.048.576 bytes</td>
+</tr>
+<tr class="even">
+<td>Gibibyte</td>
+<td>GiB</td>
+<td>1024 mebibytes</td>
+<td>1 GiB = 1.073.741.824 bytes</td>
+</tr>
+<tr class="odd">
+<td>Tebibyte</td>
+<td>TiB</td>
+<td>1024 gibibytes</td>
+<td>1 TiB = 1.099.511.627.776 bytes</td>
+</tr>
+<tr class="even">
+<td>Pebibyte</td>
+<td>PiB</td>
+<td>1024 tebibytes</td>
+<td>1 PiB = 1.125.899.906.842.624 bytes</td>
+</tr>
+<tr class="odd">
+<td>Exbibyte</td>
+<td>EiB</td>
+<td>1024 pebibytes</td>
+<td>1 EiB = 1.152.921.504.606.846.976 bytes</td>
+</tr>
+<tr class="even">
+<td>Zebibyte</td>
+<td>ZiB</td>
+<td>1024 exbibytes</td>
+<td>1 ZiB = 1.180.591.620.717.411.303.424 bytes</td>
+</tr>
+<tr class="odd">
+<td>Yobibyte</td>
+<td>YiB</td>
+<td>1024 zebibytes</td>
+<td>1 YiB = 1.208.925.819.614.629.174.706.176 bytes</td>
+</tr>
+</tbody>
+</table>
+<blockquote class="blockquote">
+<p>Ficou curioso? Veja mais em &lt;https://pt.wikipedia.org/wiki/Quibiocteto&gt; (Acessado em 13/03/2023).</p>
+</blockquote>
+</section>
+<section id="unidades-de-medidas-de-comprimento-para-computadores-e-periféricos" class="level3">
+<h3 class="anchored" data-anchor-id="unidades-de-medidas-de-comprimento-para-computadores-e-periféricos">Unidades de medidas de comprimento para computadores e periféricos</h3>
+<p>Componentes de hardware utilizam unidades de medidas de comprimento para especificar suas dimensões. As unidades mais comuns são:</p>
+<ul>
+<li>Polegada (in)</li>
+<li>Metro (m)</li>
+</ul>
+<p>Uma polegada corresponde a 2,54 cm. A polegada é uma unidade de medida de comprimento usada no sistema imperial de medidas e é utilizada para especificar as dimensões de componentes de hardware, como monitores, impressoras, teclados, etc.</p>
+<p>Por exemplo, um monitor de 17” tem 17 polegadas medidas a partir da diagonal da tela.</p>
+<p>O metro (m) é a unidade de medida de comprimento no Sistema Internacional de Unidades (SI).</p>
+<blockquote class="blockquote">
+<p><strong>Curiosidade 👀</strong></p>
+<p>O metro é definido como a distância percorrida pela luz no vácuo durante um intervalo de tempo de 1/299.792.458 de um segundo.</p>
+</blockquote>
+<p>Utilizamos as subdimensões do metro para especificar as dimensões de componentes de hardware, como placas-mãe, placas de vídeo, etc. Um transistor, por exemplo, é medido em micrômetros (µm) ou nanômetros (nm).</p>
+<p>A tabela 7 apresenta as unidades de medida de comprimento em ordem decrescente.</p>
+<p>Tabela 7 - Unidades de medida de comprimento</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Sufixo</th>
+<th>Símbolo</th>
+<th>Potência</th>
+<th>Quantidade</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Metro</td>
+<td>m</td>
+<td>-</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Decímetro</td>
+<td>dm</td>
+<td>10-1</td>
+<td>0,1</td>
+</tr>
+<tr class="odd">
+<td>Centímetro</td>
+<td>cm</td>
+<td>10-2</td>
+<td>0,01</td>
+</tr>
+<tr class="even">
+<td>Milímetro</td>
+<td>mm</td>
+<td>10-3</td>
+<td>0,001</td>
+</tr>
+<tr class="odd">
+<td>Micrômetro</td>
+<td>µm</td>
+<td>10-6</td>
+<td>0,000001</td>
+</tr>
+<tr class="even">
+<td>Nanômetro</td>
+<td>nm</td>
+<td>10-9</td>
+<td>0,000000001</td>
+</tr>
+<tr class="odd">
+<td>Picômetro</td>
+<td>pm</td>
+<td>10-12</td>
+<td>0,000000000001</td>
+</tr>
+<tr class="even">
+<td>Fentômetro</td>
+<td>fm</td>
+<td>10-15</td>
+<td>0,000000000000001</td>
+</tr>
+<tr class="odd">
+<td>Atômetro</td>
+<td>am</td>
+<td>10-18</td>
+<td>0,000000000000000001</td>
+</tr>
+</tbody>
+</table>
+<p>Atualmente, é possível encontrar processadores com transistores no tamanho de 22 nm, ou seja, 22 bilionésimos de metro ou 22 milionésimos de milímetro, já que um nanômetro é 1 milímetro dividido por 1.000.000.</p>
+<p>Figura 3 - Escalas de transistores no mundo</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="https://blog.novaeletronica.com.br/img/O-pequeno-trasistor.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Quão pequeno pode ser un transistor?"><img src="https://blog.novaeletronica.com.br/img/O-pequeno-trasistor.jpg" class="img-fluid figure-img" alt="Quão pequeno pode ser un transistor?"></a></p>
+<figcaption>Quão pequeno pode ser un transistor?</figcaption>
+</figure>
+</div>
+<p>Figura 4 - Microfotografia do menor transistor de diamante do mundo</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="https://www.inovacaotecnologica.com.br/noticias/imagens/010110090506-transistor-diamante.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Microfotografia do menor transistor de diamante do mundo"><img src="https://www.inovacaotecnologica.com.br/noticias/imagens/010110090506-transistor-diamante.jpg" class="img-fluid figure-img" alt="Microfotografia do menor transistor de diamante do mundo"></a></p>
+<figcaption>Microfotografia do menor transistor de diamante do mundo</figcaption>
+</figure>
+</div>
+<p>Microfotografia do menor transístor de diamante do mundo (50nm), feito com um filme de diamante sintético, fabricado por meio de uma técnica chamada deposição de vapor químico. [Imagem: David Moran/Univ. Glasgow. 2009]</p>
+
+
+</section>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiada");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiada");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/maxwellamaral\.github\.io\/aula-mm\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Manutenção e Montagem de Computadores — Prof.&nbsp;Maxwell Anderson Ielpo do Amaral</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>
