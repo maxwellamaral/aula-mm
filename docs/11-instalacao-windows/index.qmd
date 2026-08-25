@@ -3,6 +3,7 @@ title: "Instalação do Windows"
 subtitle: "Mídia, boot, instalação e pós-instalação — práticas das Aulas 32–33"
 description: "Aulas 32–33: instalação de sistemas operacionais Windows na prática — criação de mídia, configuração de boot, instalação passo a passo e pós-instalação."
 date: 2026-08-25
+order: 11
 lang: pt-BR
 format:
   html:

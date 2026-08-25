@@ -3,6 +3,7 @@ title: "Aula 14–15 — Processadores"
 subtitle: "Fundamentos, fabricação, evolução, famílias e identificação de especificações"
 description: "O processador: o que é, como é fabricado, componentes internos, evolução das famílias Intel e como identificar especificações com e sem software."
 date: 2026-08-25
+order: 4
 lang: pt-BR
 format:
   html:

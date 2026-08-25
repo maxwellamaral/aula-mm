@@ -3,6 +3,7 @@ title: "Aula 13 — Placa-mãe"
 subtitle: "Fundamentos, chipset, especificações técnicas e identificação de hardware"
 description: "Fundamentos da placa-mãe, chipset, leitura de especificações e identificação de hardware com e sem software."
 date: 2026-08-25
+order: 3
 lang: pt-BR
 format:
   html:

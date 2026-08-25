@@ -3,6 +3,7 @@ title: "Barramentos"
 subtitle: "Módulo de conhecimento: vias de comunicação, ISA a PCIe, USB, SATA e recursos de hardware"
 description: "O que são barramentos, evolução ISA/PCI/AGP/PCIe, tabelas de velocidades, recursos de E/S e IRQ, e leitura das interfaces na especificação da placa-mãe."
 date: 2026-08-25
+order: 6
 lang: pt-BR
 format:
   html:

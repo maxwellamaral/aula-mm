@@ -3,6 +3,7 @@ title: "Métodos para Organização dos Estudos"
 subtitle: "Mapa Mental de Buzan, método PARA e Zettelkasten aplicados ao técnico de hardware"
 description: "Atividade complementar da Aula 2: métodos para organização dos estudos, anotações e mapas mentais — Buzan, PARA e Zettelkasten."
 date: 2026-08-25
+order: 1
 lang: pt-BR
 format:
   html:

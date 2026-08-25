@@ -3,6 +3,7 @@ title: "Setup: Firmware, POST e UEFI"
 subtitle: "Módulo de conhecimento: CMOS, menus clássicos, erros comuns e a evolução para UEFI"
 description: "O Setup da BIOS clássica (menus, bateria, erros, upgrade) contextualizado com o firmware atual: UEFI, Secure Boot e diagnóstico por LEDs."
 date: 2026-08-25
+order: 10
 lang: pt-BR
 format:
   html:

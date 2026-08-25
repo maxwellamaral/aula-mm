@@ -3,6 +3,7 @@ title: "Aula 16 — Armazenamento secundário"
 subtitle: "HDD, SSD, geometria, capacidade e manutenção preventiva"
 description: "Histórico, funcionamento interno, geometria e capacidade de HDDs; SSDs e seus formatos/interfaces; manutenção preventiva de discos."
 date: 2026-08-25
+order: 7
 lang: pt-BR
 format:
   html:

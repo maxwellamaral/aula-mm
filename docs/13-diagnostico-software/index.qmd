@@ -3,6 +3,7 @@ title: "Diagnóstico e Manutenção de Software"
 subtitle: "Método estruturado, ferramentas do Windows e o fluxo completo da bancada — Aulas 37–38"
 description: "Aulas 37–38: diagnóstico e manutenção de software na prática — método de isolamento, lentidão, malware, inicialização, integridade do sistema e quando suspeitar do hardware."
 date: 2026-08-25
+order: 13
 lang: pt-BR
 format:
   html:
@@ -13,6 +14,7 @@ format:
 ## Material da aula
 
 - 🖥️ [Visualizar apresentação de slides](slides.qmd)
+- 🧪 [Simulador de casos de diagnóstico](../14-diagnostico-casos/index.qmd) — teste seu raciocínio
 :::
 
 ::: {.callout-note}

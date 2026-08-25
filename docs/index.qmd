@@ -15,7 +15,9 @@ listing:
     - 11-instalacao-windows/index.qmd
     - 12-drivers-aplicativos/index.qmd
     - 13-diagnostico-software/index.qmd
-  sort: "date desc"
+    - mapa-mental/index.qmd
+    - 14-diagnostico-casos/index.qmd
+  sort: "order asc"
   type: table
   categories: false
 lang: pt-BR

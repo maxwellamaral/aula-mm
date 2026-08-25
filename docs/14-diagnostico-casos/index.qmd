@@ -1,0 +1,22 @@
+---
+title: "Simulador de Diagnóstico"
+subtitle: "Casos interativos: formule hipóteses, teste, avance"
+description: "Simulador de casos de diagnóstico de computadores: sintoma → hipótese → teste → veredito. Treine o raciocínio antes da bancada."
+date: 2026-08-25
+order: 15
+lang: pt-BR
+format:
+  html:
+    toc: false
+---
+
+::: {.callout-note}
+## Como funciona
+
+Cada caso apresenta um **sintoma**. Escolha o **próximo teste** que faria na
+bancada — o simulador responde com o resultado e conduz até a causa raiz.
+Nada é entregue de graça: pense como no [mapa mental](../mapa-mental/index.qmd)
+— siga a rota dos dados.
+:::
+
+<iframe src="embed.html" style="width:100%;height:760px;border:none;border-radius:12px;" title="widget interativo" loading="lazy"></iframe>

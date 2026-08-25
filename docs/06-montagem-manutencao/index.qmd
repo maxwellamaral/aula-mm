@@ -3,6 +3,7 @@ title: "Montagem e Manutenção de Microcomputadores"
 subtitle: "Ferramentas, desmontagem, montagem e roteiro completo de manutenção"
 description: "Roteiros originais de montagem/desmontagem e o roteiro de manutenção preventiva em 16 passos, com camada moderna de segurança ESD e componentes atuais."
 date: 2026-08-25
+order: 9
 lang: pt-BR
 format:
   html:

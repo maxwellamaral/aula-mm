@@ -3,6 +3,7 @@ title: "Memória RAM"
 subtitle: "Módulo de conhecimento: DRAM, SRAM/cache, gerações DDR e identificação"
 description: "Função da memória RAM, DRAM × SRAM, gerações DDR com atualização para o estado atual, memória virtual e identificação de especificações."
 date: 2026-08-25
+order: 5
 lang: pt-BR
 format:
   html:

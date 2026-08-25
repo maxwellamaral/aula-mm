@@ -3,6 +3,7 @@ title: "Drivers e Instalação de Aplicativos"
 subtitle: "Identificação, fontes seguras e instalação — Aulas 34–36"
 description: "Aulas 34–36: identificação e instalação de drivers de dispositivos e instalação de aplicativos no Windows — fontes oficiais, Gerenciador de Dispositivos e boas práticas."
 date: 2026-08-25
+order: 12
 lang: pt-BR
 format:
   html:

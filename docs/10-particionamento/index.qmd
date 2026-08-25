@@ -3,6 +3,7 @@ title: "Particionamento, Sistemas de Arquivos e Formatação"
 subtitle: "MBR, GPT, FAT, NTFS, ext4 — teoria e prática da Aula 19"
 description: "Aula 19: sistemas de alocação de arquivos, particionamento e formatação na prática — MBR/GPT, FAT32/NTFS/ext4, ferramentas Windows e Linux."
 date: 2026-08-25
+order: 8
 lang: pt-BR
 format:
   html:

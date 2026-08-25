@@ -3,6 +3,7 @@ title: "Funcionamento Básico dos Sistemas Computacionais"
 subtitle: "Entrada, processamento, memória, saída e armazenamento — o ciclo fundamental"
 description: "Aula 4: o funcionamento básico de um sistema computacional — ciclo entrada-processamento-saída, hierarquia de memória e o papel de cada componente."
 date: 2026-08-25
+order: 2
 lang: pt-BR
 format:
   html:
@@ -13,6 +14,7 @@ format:
 ## Material da aula
 
 - 🖥️ [Visualizar apresentação de slides](slides.qmd)
+- 🗺️ [Mapa mental do computador](../mapa-mental/index.qmd) — veja onde cada componente entra
 :::
 
 ::: {.callout-note}

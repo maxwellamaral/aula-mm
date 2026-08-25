@@ -65,6 +65,10 @@ DEFAULT_CHECKS = {
         "eventvwr", "sfc /scannow", "DISM", "chkdsk", "MEMORY_MANAGEMENT", "resmon",
     ],
     "docs/13-diagnostico-software/slides.html": ["slideNumber", "chalkboard"],
+    "docs/mapa-mental/index.html": ["iframe", "embed.html"],
+    "docs/mapa-mental/embed.html": ["mindmap", "PLACA-MÃE", "FONTE", "barramento local", "mm-btn"],
+    "docs/14-diagnostico-casos/index.html": ["iframe", "embed.html"],
+    "docs/14-diagnostico-casos/embed.html": ["SINTOMA", "MEMORY_MANAGEMENT", "sim-opt", "CASOS"],
 }
 
 IMG_RE = re.compile(r'(?:src|href)="([^"]+\.(?:png|jpe?g|gif|svg))"', re.I)

@@ -11,6 +11,7 @@ project:
     - "about.qmd"
     - "docs/**/*.qmd"
   resources:
+    - docs/**/embed.html
     - .nojekyll
     - assets/js/*.js
 
