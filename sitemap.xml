@@ -2,7 +2,31 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://maxwellamaral.github.io/aula-mm/docs/index.html</loc>
-    <lastmod>2026-08-25T15:35:09.372Z</lastmod>
+    <lastmod>2026-08-25T16:34:10.426Z</lastmod>
+  </url>
+  <url>
+    <loc>https://maxwellamaral.github.io/aula-mm/docs/13-diagnostico-software/index.html</loc>
+    <lastmod>2026-08-25T16:32:10.571Z</lastmod>
+  </url>
+  <url>
+    <loc>https://maxwellamaral.github.io/aula-mm/docs/12-drivers-aplicativos/index.html</loc>
+    <lastmod>2026-08-25T16:08:20.584Z</lastmod>
+  </url>
+  <url>
+    <loc>https://maxwellamaral.github.io/aula-mm/docs/11-instalacao-windows/index.html</loc>
+    <lastmod>2026-08-25T16:02:33.768Z</lastmod>
+  </url>
+  <url>
+    <loc>https://maxwellamaral.github.io/aula-mm/docs/10-particionamento/index.html</loc>
+    <lastmod>2026-08-25T16:01:17.592Z</lastmod>
+  </url>
+  <url>
+    <loc>https://maxwellamaral.github.io/aula-mm/docs/09-funcionamento-basico/index.html</loc>
+    <lastmod>2026-08-25T16:00:34.548Z</lastmod>
+  </url>
+  <url>
+    <loc>https://maxwellamaral.github.io/aula-mm/docs/08-metodos-estudo/index.html</loc>
+    <lastmod>2026-08-25T15:59:12.653Z</lastmod>
   </url>
   <url>
     <loc>https://maxwellamaral.github.io/aula-mm/docs/07-setup/index.html</loc>
@@ -67,5 +91,29 @@
   <url>
     <loc>https://maxwellamaral.github.io/aula-mm/docs/07-setup/slides.html</loc>
     <lastmod>2026-08-25T15:34:53.195Z</lastmod>
+  </url>
+  <url>
+    <loc>https://maxwellamaral.github.io/aula-mm/docs/08-metodos-estudo/slides.html</loc>
+    <lastmod>2026-08-25T15:59:12.652Z</lastmod>
+  </url>
+  <url>
+    <loc>https://maxwellamaral.github.io/aula-mm/docs/09-funcionamento-basico/slides.html</loc>
+    <lastmod>2026-08-25T16:00:34.566Z</lastmod>
+  </url>
+  <url>
+    <loc>https://maxwellamaral.github.io/aula-mm/docs/10-particionamento/slides.html</loc>
+    <lastmod>2026-08-25T16:01:52.320Z</lastmod>
+  </url>
+  <url>
+    <loc>https://maxwellamaral.github.io/aula-mm/docs/11-instalacao-windows/slides.html</loc>
+    <lastmod>2026-08-25T16:06:55.704Z</lastmod>
+  </url>
+  <url>
+    <loc>https://maxwellamaral.github.io/aula-mm/docs/12-drivers-aplicativos/slides.html</loc>
+    <lastmod>2026-08-25T16:08:20.582Z</lastmod>
+  </url>
+  <url>
+    <loc>https://maxwellamaral.github.io/aula-mm/docs/13-diagnostico-software/slides.html</loc>
+    <lastmod>2026-08-25T16:33:33.467Z</lastmod>
   </url>
 </urlset>

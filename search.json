@@ -4,7 +4,343 @@
     "href": "docs/index.html",
     "title": "Aulas & Materiais",
     "section": "",
-    "text": "Material didático permanente da disciplina, organizado por unidade.\n\n\n\n\n\n\n   \n    \n    \n      Ordenar por\n      Padrão\n      \n        Data - Mais antigo\n      \n      \n        Data - O mais novo\n      \n      \n        Título\n      \n      \n        Autor\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nData\n\n\n\nTítulo\n\n\n\nAutor\n\n\n\n\n\n\n\n\n25 de ago. de 2026\n\n\nAula 13 — Placa-mãe\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nAula 14–15 — Processadores\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nAula 16 — Armazenamento secundário\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nMemória RAM\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nBarramentos\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nMontagem e Manutenção de Microcomputadores\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nSetup: Firmware, POST e UEFI\n\n\n \n\n\n\n\n\n\nSem itens correspondentes"
+    "text": "Material didático permanente da disciplina, organizado por unidade.\n\n\n\n\n\n\n   \n    \n    \n      Ordenar por\n      Padrão\n      \n        Data - Mais antigo\n      \n      \n        Data - O mais novo\n      \n      \n        Título\n      \n      \n        Autor\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nData\n\n\n\nTítulo\n\n\n\nAutor\n\n\n\n\n\n\n\n\n25 de ago. de 2026\n\n\nAula 13 — Placa-mãe\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nAula 14–15 — Processadores\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nAula 16 — Armazenamento secundário\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nMemória RAM\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nBarramentos\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nMontagem e Manutenção de Microcomputadores\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nSetup: Firmware, POST e UEFI\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nMétodos para Organização dos Estudos\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nFuncionamento Básico dos Sistemas Computacionais\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nParticionamento, Sistemas de Arquivos e Formatação\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nInstalação do Windows\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nDrivers e Instalação de Aplicativos\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nDiagnóstico e Manutenção de Software\n\n\n \n\n\n\n\n\n\nSem itens correspondentes"
+  },
+  {
+    "objectID": "docs/13-diagnostico-software/index.html",
+    "href": "docs/13-diagnostico-software/index.html",
+    "title": "Diagnóstico e Manutenção de Software",
+    "section": "",
+    "text": "Material da aula\n\n\n\n\n🖥️ Visualizar apresentação de slides"
+  },
+  {
+    "objectID": "docs/13-diagnostico-software/index.html#o-método-isolar-camadas",
+    "href": "docs/13-diagnostico-software/index.html#o-método-isolar-camadas",
+    "title": "Diagnóstico e Manutenção de Software",
+    "section": "O método: isolar camadas",
+    "text": "O método: isolar camadas\nDiagnóstico de software é aplicar o método científico com pressa: hipótese → teste → conclusão, sempre mudando uma variável por vez. A pergunta que organiza tudo:\n\nO problema acontece antes ou depois do sistema operacional carregar?\n\n\nAntes (trava no logo, reinicia sozinho): suspeite de firmware/boot/ hardware — reveja Setup/POST e diagnóstico físico;\nDepois (trava em uso, lentidão, tela azul em execução): é terreno desta aula — SO, drivers, aplicativos, malware."
+  },
+  {
+    "objectID": "docs/13-diagnostico-software/index.html#entrevista-metade-do-diagnóstico",
+    "href": "docs/13-diagnostico-software/index.html#entrevista-metade-do-diagnóstico",
+    "title": "Diagnóstico e Manutenção de Software",
+    "section": "Entrevista: metade do diagnóstico",
+    "text": "Entrevista: metade do diagnóstico\nAntes de tocar na máquina, pergunte ao cliente:\n\nDesde quando? O que mudou (atualização, programa novo, queda de energia)?\nO erro tem mensagem? (foto da tela ajuda muito);\nAcontece sempre ou às vezes? Ao fazer o quê?\nJá foi “consertado” por outra pessoa/software?"
+  },
+  {
+    "objectID": "docs/13-diagnostico-software/index.html#ferramentas-nativas-do-windows",
+    "href": "docs/13-diagnostico-software/index.html#ferramentas-nativas-do-windows",
+    "title": "Diagnóstico e Manutenção de Software",
+    "section": "Ferramentas nativas do Windows",
+    "text": "Ferramentas nativas do Windows\n\n\n\n\n\n\n\n\nFerramenta\nAcesso\nPara que serve\n\n\n\n\nVisualizador de Eventos\neventvwr.msc\nRegistro de erros e avisos — o diário da máquina\n\n\nMonitor de Desempenho/Recursos\nperfmon / resmon\nQuem consome CPU/RAM/disco em tempo real\n\n\nMonitor de Atividade\nCTRL+SHIFT+ESC\nProcessos, inicialização, serviços\n\n\nVerificador de arquivos\nsfc /scannow\nRepara arquivos do sistema corrompidos\n\n\nDISM\nDISM /Online /Cleanup-Image /RestoreHealth\nRepara a imagem do Windows (antes do sfc)\n\n\nchkdsk\nchkdsk C: /f /r\nErros no sistema de arquivos/setores\n\n\nmsconfig\nmsconfig\nBoot seletivo, serviços, diagnóstico limpo"
+  },
+  {
+    "objectID": "docs/13-diagnostico-software/index.html#caso-1-lentidão",
+    "href": "docs/13-diagnostico-software/index.html#caso-1-lentidão",
+    "title": "Diagnóstico e Manutenção de Software",
+    "section": "Caso 1 — Lentidão",
+    "text": "Caso 1 — Lentidão\nSequência prática:\n\nresmon → aba CPU e Disco: qual processo lidera? (antivírus varrendo, Windows Update, indexação — pode ser normal e passageiro);\nMemória: uso constante acima de ~90% + disco a 100% = paginação (reveja memória virtual no roteiro);\nInicialização: guia Inicializar do Gerenciador de Tarefas + Agendador de Tarefas — desabilite o desnecessário;\nDisco mecânico antigo com SO: candidato clássico a upgrade para SSD (indique, não force);\nTemperatura: thermal throttling parece lentidão de software."
+  },
+  {
+    "objectID": "docs/13-diagnostico-software/index.html#caso-2-malware",
+    "href": "docs/13-diagnostico-software/index.html#caso-2-malware",
+    "title": "Diagnóstico e Manutenção de Software",
+    "section": "Caso 2 — Malware",
+    "text": "Caso 2 — Malware\nSinais: propagandas fora do navegador, processos estranhos, navegador com página inicial que volta, antivírus desativado.\n\nVarredura completa com o Defender (segunda opinião: Malwarebytes);\nVerificar extensões do navegador e tarefas agendadas suspeitas;\nProgramas instalados recentemente (Configurações → Aplicativos, ordenar por data);\nRemovido o malware: trocar senhas críticas (o cliente precisa saber);\nPrevenção: atualizações, backups, ceticismo com anexos/cracks.\n\n\n\n\n\n\n\nÉtica do técnico\n\n\n\nAo encontrar material sensível (arquivos, histórico), não examine além do necessário. Relate achados técnicos, não conteúdo pessoal."
+  },
+  {
+    "objectID": "docs/13-diagnostico-software/index.html#caso-3-travamentos-e-telas-azuis-bsod",
+    "href": "docs/13-diagnostico-software/index.html#caso-3-travamentos-e-telas-azuis-bsod",
+    "title": "Diagnóstico e Manutenção de Software",
+    "section": "Caso 3 — Travamentos e telas azuis (BSOD)",
+    "text": "Caso 3 — Travamentos e telas azuis (BSOD)\nA tela azul diz o código: anote o stop code (ex.: MEMORY_MANAGEMENT, PAGE_FAULT_IN_NONPAGED_AREA, KMODE_EXCEPTION_NOT_HANDLED).\nFluxo:\n\nPesquise o stop code — ele costuma apontar a camada culpada;\nDrivers recentes? Reverter/atualizar (unidade anterior);\nRAM suspeita (MEMORY_MANAGEMENT): testar com Windows Memory Diagnostic (mdsched) ou MemTest86;\nArquivos do sistema: DISM → sfc /scannow;\nDisco: chkdsk + SMART (ferramentas da aula de armazenamento);\nHistórico no Visualizador de Eventos (erros críticos precedem a falha)."
+  },
+  {
+    "objectID": "docs/13-diagnostico-software/index.html#manutenção-preventiva-de-software",
+    "href": "docs/13-diagnostico-software/index.html#manutenção-preventiva-de-software",
+    "title": "Diagnóstico e Manutenção de Software",
+    "section": "Manutenção preventiva de software",
+    "text": "Manutenção preventiva de software\nO bloco software do roteiro de 16 passos, consolidado:\n\nWindows Update regular; aplicativos atualizados;\nTemporários limpos; programas de inicialização enxutos;\nAntivírus ativo e atualizado; backups periódicos dos dados do cliente;\nPonto de restauração criado após cada intervenção estável;\nEspaço livre em C: ≥ ~15% (SO precisa de respiro para trabalhar)."
+  },
+  {
+    "objectID": "docs/13-diagnostico-software/index.html#quando-encaminhar-para-hardware",
+    "href": "docs/13-diagnostico-software/index.html#quando-encaminhar-para-hardware",
+    "title": "Diagnóstico e Manutenção de Software",
+    "section": "Quando encaminhar para hardware",
+    "text": "Quando encaminhar para hardware\nSinalize suspeita física e migre para o diagnóstico de hardware quando: tela azul persiste após drivers/sistema ok; SMART reporta setores realocados; travamentos ocorrem também fora do SO (no POST/memtest); superaquecimento constante; ou o mesmo defeito aparece com outro SO instalado."
+  },
+  {
+    "objectID": "docs/13-diagnostico-software/index.html#resumo-das-aulas",
+    "href": "docs/13-diagnostico-software/index.html#resumo-das-aulas",
+    "title": "Diagnóstico e Manutenção de Software",
+    "section": "Resumo das aulas",
+    "text": "Resumo das aulas\n\nMétodo: uma variável por vez; antes/depois do carregamento divide o problema;\nEntrevista com o cliente vale metade do diagnóstico;\nKit nativo: Eventos, resmon, sfc/DISM, chkdsk, msconfig;\nLentidão: quem consome? paginação? inicialização inflada? HDD antigo? térmica?\nMalware: Defender + segunda opinião, extensões, agendador; ética no manuseio;\nBSOD: o stop code orienta; memória, driver, disco ou sistema;\nPreventiva de software = Update, inicialização enxuta, backup, ponto de restauração."
+  },
+  {
+    "objectID": "docs/12-drivers-aplicativos/index.html",
+    "href": "docs/12-drivers-aplicativos/index.html",
+    "title": "Drivers e Instalação de Aplicativos",
+    "section": "",
+    "text": "Material da aula\n\n\n\n\n🖥️ Visualizar apresentação de slides"
+  },
+  {
+    "objectID": "docs/12-drivers-aplicativos/index.html#o-driver-em-1-minuto",
+    "href": "docs/12-drivers-aplicativos/index.html#o-driver-em-1-minuto",
+    "title": "Drivers e Instalação de Aplicativos",
+    "section": "O driver em 1 minuto",
+    "text": "O driver em 1 minuto\nO driver é o “tradutor” entre o sistema operacional e o dispositivo — conceito que você já viu na Aula 13. Sem o driver certo: vídeo genérico, sem som, sem rede, USB instável. A maioria dos “problemas de hardware” que chegam à bancada começa aqui."
+  },
+  {
+    "objectID": "docs/12-drivers-aplicativos/index.html#identificando-o-que-falta",
+    "href": "docs/12-drivers-aplicativos/index.html#identificando-o-que-falta",
+    "title": "Drivers e Instalação de Aplicativos",
+    "section": "Identificando o que falta",
+    "text": "Identificando o que falta\nApós a instalação limpa do Windows, abra o Gerenciador de Dispositivos (Win+X → Gerenciador de Dispositivos) e procure:\n\n⚠️ Dispositivo desconhecido / Other devices — driver ausente;\n⚠️ Triângulo amarelo — driver com problema (código de erro nas Propriedades);\nVídeo como “Adaptador de vídeo básico da Microsoft” — driver de GPU ausente.\n\nPara descobrir o que é um “dispositivo desconhecido”: Propriedades → detalhes → IDs de Hardware (VEN_xxxx&DEV_xxxx) — o VEN/DEV identifica fabricante e modelo; uma busca pelo ID revela o driver exato."
+  },
+  {
+    "objectID": "docs/12-drivers-aplicativos/index.html#fontes-de-driver-da-melhor-para-a-pior",
+    "href": "docs/12-drivers-aplicativos/index.html#fontes-de-driver-da-melhor-para-a-pior",
+    "title": "Drivers e Instalação de Aplicativos",
+    "section": "Fontes de driver: da melhor para a pior",
+    "text": "Fontes de driver: da melhor para a pior\n\nWindows Update — assinado, testado, automático (sempre o 1º passo);\nSite do fabricante da placa-mãe/notebook — o pacote completo da plataforma (chipset, áudio, LAN, VGA). É o caminho que você praticou na Aula 13: serigrafia → página de suporte → drivers;\nSite do fabricante do componente — NVIDIA/AMD/Intel para GPUs; Realtek para áudio; etc;\nFerramentas de atualização dos próprios fabricantes (GeForce Experience, AMD Adrenalin, Intel Driver & Support Assistant, Dell/Lenovo Support Assistant);\n❌ Sites agregadores de “driver pack” — risco real de malware/adware.\n\n\n\n\n\n\n\nRegra da bancada\n\n\n\nDriver baixado da fonte errada é uma das portas de entrada de malware mais antigas. Se o cliente pediu “aquele programinha que instala tudo”, explique o risco e use Windows Update + site do fabricante."
+  },
+  {
+    "objectID": "docs/12-drivers-aplicativos/index.html#instalando-os-três-caminhos",
+    "href": "docs/12-drivers-aplicativos/index.html#instalando-os-três-caminhos",
+    "title": "Drivers e Instalação de Aplicativos",
+    "section": "Instalando: os três caminhos",
+    "text": "Instalando: os três caminhos\n1. Instalador do fabricante (setup.exe): executar como administrador, reiniciar quando pedir — o mais simples;\n2. Gerenciador de Dispositivos — automático: botão direito no dispositivo → Atualizar driver → Pesquisar automaticamente (precisa de rede);\n3. Gerenciador de Dispositivos — manual (quando você já baixou o pacote): Atualizar driver → Procurar drivers no meu computador → apontar a pasta extraída → avançar. Se um candidato não resolver, testar o próximo da lista — e verificar o funcionamento ao final, como manda o roteiro de manutenção."
+  },
+  {
+    "objectID": "docs/12-drivers-aplicativos/index.html#quando-o-driver-dá-errado",
+    "href": "docs/12-drivers-aplicativos/index.html#quando-o-driver-dá-errado",
+    "title": "Drivers e Instalação de Aplicativos",
+    "section": "Quando o driver dá errado",
+    "text": "Quando o driver dá errado\n\nReverter: Propriedades → Driver → Reverter para o driver anterior;\nDesinstalar (com “excluir o software do driver” para limpar) e reinstalar da fonte oficial;\nVídeo travando após atualização de GPU: usar DDU (Display Driver Uninstaller) em modo de segurança para limpeza completa antes de reinstalar;\nCódigo de erro nas Propriedades (ex.: código 43) — pesquisar o código específico; código 43 em GPU frequentemente é hardware, não driver."
+  },
+  {
+    "objectID": "docs/12-drivers-aplicativos/index.html#aplicativos-o-pacote-essencial",
+    "href": "docs/12-drivers-aplicativos/index.html#aplicativos-o-pacote-essencial",
+    "title": "Drivers e Instalação de Aplicativos",
+    "section": "Aplicativos: o pacote essencial",
+    "text": "Aplicativos: o pacote essencial\nA Aula 36 fecha a instalação com os aplicativos. Checklist típico de entrega:\n\nNavegador de preferência do cliente (Chrome/Edge/Firefox);\nCompactador (7-Zip), PDF reader;\nPacote Office ou alternativa (LibreOffice), conforme a licença;\nAntivírus complementar, se o cliente desejar (o Defender já cobre o básico);\nAplicativos de uso do cliente (WhatsApp Desktop, impressoras com seus utilitários etc.).\n\nBoas práticas: baixar sempre do site oficial (cuidado com anúncios patrocinados nos buscadores), instalar como administrador, recusar bundles (ler as telas de instalação!), criar atalhos e organizar o menu Iniciar — passos 14–16 do roteiro de manutenção."
+  },
+  {
+    "objectID": "docs/12-drivers-aplicativos/index.html#resumo-das-aulas",
+    "href": "docs/12-drivers-aplicativos/index.html#resumo-das-aulas",
+    "title": "Drivers e Instalação de Aplicativos",
+    "section": "Resumo das aulas",
+    "text": "Resumo das aulas\n\nDriver = tradutor SO ↔︎ dispositivo; a maioria dos “defeitos de hardware” é driver;\nIdentificar faltantes pelo Gerenciador de Dispositivos + IDs de Hardware (VEN/DEV);\nFontes: Windows Update → fabricante da plataforma → fabricante do componente; jamais agregadores;\nTrês caminhos de instalação: setup, automático e manual (pasta extraída);\nErro de driver: reverter, desinstalar/limpar (DDU p/ vídeo), pesquisar o código;\nAplicativos: site oficial, sem bundles, organização final para o cliente."
+  },
+  {
+    "objectID": "docs/11-instalacao-windows/index.html",
+    "href": "docs/11-instalacao-windows/index.html",
+    "title": "Instalação do Windows",
+    "section": "",
+    "text": "Material da aula\n\n\n\n\n🖥️ Visualizar apresentação de slides"
+  },
+  {
+    "objectID": "docs/11-instalacao-windows/index.html#antes-de-instalar-o-plano",
+    "href": "docs/11-instalacao-windows/index.html#antes-de-instalar-o-plano",
+    "title": "Instalação do Windows",
+    "section": "Antes de instalar: o plano",
+    "text": "Antes de instalar: o plano\nInstalar o Windows é rápido; instalar errado custa horas. Antes de começar, decida:\n\nQual edição (Home/Pro — licença do cliente);\n64 bits (padrão absoluto hoje);\nUEFI + GPT (moderno) ou Legacy + MBR (máquinas antigas) — e manter o par consistente, como visto em particionamento;\nBackup dos dados do cliente — regra inegociável;\nChave de ativação ou conta Microsoft vinculada à licença digital."
+  },
+  {
+    "objectID": "docs/11-instalacao-windows/index.html#criando-a-mídia-de-instalação",
+    "href": "docs/11-instalacao-windows/index.html#criando-a-mídia-de-instalação",
+    "title": "Instalação do Windows",
+    "section": "Criando a mídia de instalação",
+    "text": "Criando a mídia de instalação\nFerramenta oficial: Media Creation Tool (da Microsoft) em um pendrive de 8 GB ou mais. Alternativas: baixar a ISO e gravar com Rufus (permite escolher UEFI/Legacy, GPT/MBR e contorna limitações de hardware) ou Ventoy (vários ISOs no mesmo pendrive).\n\n\n\n\n\n\nNo Rufus\n\n\n\nEscolha: esquema de partição GPT + sistema de destino UEFI (não CSM) para máquinas modernas; MBR + BIOS para as antigas. A mídia certa evita o pendrive “que não aparece no boot”."
+  },
+  {
+    "objectID": "docs/11-instalacao-windows/index.html#preparando-a-máquina",
+    "href": "docs/11-instalacao-windows/index.html#preparando-a-máquina",
+    "title": "Instalação do Windows",
+    "section": "Preparando a máquina",
+    "text": "Preparando a máquina\n\nBackup concluído e verificado;\nConectar à energia estável (nobreak de preferência);\nAnote a edição atual e se há dados em partições que serão apagadas;\nOpcional: desconectar discos de dados para não errar o alvo."
+  },
+  {
+    "objectID": "docs/11-instalacao-windows/index.html#configurando-o-boot",
+    "href": "docs/11-instalacao-windows/index.html#configurando-o-boot",
+    "title": "Instalação do Windows",
+    "section": "Configurando o boot",
+    "text": "Configurando o boot\nLigar e entrar no Setup (Del/F2/F10 — você já domina da unidade de Setup/UEFI) e:\n\nDesabilitar Secure Boot temporariamente (se a mídia não for assinada) ou mantê-lo ativo para mídias oficiais recentes;\nAjustar a ordem de boot: pendrive em primeiro — exatamente como o roteiro de manutenção da disciplina manda;\nEm máquinas novas: modo de boot UEFI."
+  },
+  {
+    "objectID": "docs/11-instalacao-windows/index.html#a-instalação-passo-a-passo",
+    "href": "docs/11-instalacao-windows/index.html#a-instalação-passo-a-passo",
+    "title": "Instalação do Windows",
+    "section": "A instalação passo a passo",
+    "text": "A instalação passo a passo\n\nBoot pela mídia → “Pressione qualquer tecla…”;\nIdioma/formato → Instalar agora;\nChave do produto (ou “Não tenho chave” — ativa depois);\nEscolher a edição correta;\nAceitar licença → tipo: Personalizada (instalação limpa);\nOnde instalar? — a tela crítica:\n\nApagar partições antigas do sistema (após confirmar backup!);\nSelecionar o espaço não alocado do disco certo;\nO instalador cria automaticamente: Sistema EFI (100 MB), MSR, Windows (C:) e Recovery;\n\nCopiar arquivos → reinicializações automáticas (remover o pendrive na primeira reinicialização ou o ciclo recomeça);\nOOBE: região, teclado (ABNT2!), rede, conta (Microsoft ou local), configurações de privacidade;\nÁrea de trabalho — a instalação terminou, o serviço ainda não."
+  },
+  {
+    "objectID": "docs/11-instalacao-windows/index.html#pós-instalação-checklist-do-técnico",
+    "href": "docs/11-instalacao-windows/index.html#pós-instalação-checklist-do-técnico",
+    "title": "Instalação do Windows",
+    "section": "Pós-instalação (checklist do técnico)",
+    "text": "Pós-instalação (checklist do técnico)\n\nWindows Update até esgotar (drivers + correções);\nAtivação verificada (slmgr /xpr ou Configurações → Ativação);\nDrivers faltantes — próxima aula;\nPartição/letra conferidas; antivírus (o Defender já embutido serve como base);\nRestaurar os dados do cliente; testar periféricos (roteiro de manutenção!);\nCriar ponto de restauração e deixar o sistema estável antes de entregar."
+  },
+  {
+    "objectID": "docs/11-instalacao-windows/index.html#resumo-das-aulas",
+    "href": "docs/11-instalacao-windows/index.html#resumo-das-aulas",
+    "title": "Instalação do Windows",
+    "section": "Resumo das aulas",
+    "text": "Resumo das aulas\n\nDecida antes: edição, 64 bits, UEFI+GPT ou Legacy+MBR, backup verificado;\nMídia: Media Creation Tool, Rufus (GPT/UEFI ou MBR/BIOS) ou Ventoy;\nSetup: ordem de boot no pendrive; Secure Boot consciente;\nInstalação personalizada: apagar partições antigas, disco certo, partições automáticas (EFI/MSR/C:/Recovery);\nRemover o pendrive na 1ª reinicialização; OOBE com teclado ABNT2;\nPós-instalação: Update, ativação, drivers, dados, ponto de restauração."
+  },
+  {
+    "objectID": "docs/10-particionamento/index.html",
+    "href": "docs/10-particionamento/index.html",
+    "title": "Particionamento, Sistemas de Arquivos e Formatação",
+    "section": "",
+    "text": "Material da aula\n\n\n\n\n🖥️ Visualizar apresentação de slides"
+  },
+  {
+    "objectID": "docs/10-particionamento/index.html#do-disco-bruto-ao-sistema-de-arquivos",
+    "href": "docs/10-particionamento/index.html#do-disco-bruto-ao-sistema-de-arquivos",
+    "title": "Particionamento, Sistemas de Arquivos e Formatação",
+    "section": "Do disco bruto ao sistema de arquivos",
+    "text": "Do disco bruto ao sistema de arquivos\nUm disco novo é apenas uma sequência de setores (512 bytes ou 4K). Para o SO usá-lo, três camadas são construídas:\n\nParticionamento — divide o disco em regiões independentes (tabela de partição: MBR ou GPT);\nFormatação de alto nível — cria o sistema de arquivos (FAT32, NTFS, ext4…) dentro da partição;\nFormatação de baixo nível (fabricante) — redefinição estrutural de setores; em discos modernos não é tarefa do usuário."
+  },
+  {
+    "objectID": "docs/10-particionamento/index.html#tabelas-de-partição-mbr-gpt",
+    "href": "docs/10-particionamento/index.html#tabelas-de-partição-mbr-gpt",
+    "title": "Particionamento, Sistemas de Arquivos e Formatação",
+    "section": "Tabelas de partição: MBR × GPT",
+    "text": "Tabelas de partição: MBR × GPT\n\n\n\n\nMBR\nGPT\n\n\n\n\nIdade\n1983 (PC/AT)\n2000s (UEFI)\n\n\nMáx. disco\n2,2 TB\n9,4 zetta-bytes\n\n\nPartições\n4 primárias (ou 3 + estendida)\n128 (Windows)\n\n\nRedundância\nnenhuma — um setor só\ncópias do cabeçalho + CRC\n\n\nFirmware\nBIOS legado\nUEFI (com CSM para BIOS)\n\n\nEstrutura\ntabela no setor 0\npartição protetora + entradas\n\n\n\nO MBR guarda a tabela de partição e o código de boot no primeiro setor — exatamente o MBR que você estudou na geometria do HDD. O GPT substitui isso por uma estrutura replicada e verificada por checksum, exigida para dar boot em modo UEFI nativo.\n\n\n\n\n\n\nCuidado em campo\n\n\n\nInstalar Windows em modo UEFI exige disco GPT; em modo Legacy/BIOS, MBR. Misturar os modos é causa clássica de “instalei e não dá boot” — a correção envolve converter a tabela (com perda de dados, se mal feito) ou trocar o modo de boot no Setup."
+  },
+  {
+    "objectID": "docs/10-particionamento/index.html#partições-primária-estendida-lógica",
+    "href": "docs/10-particionamento/index.html#partições-primária-estendida-lógica",
+    "title": "Particionamento, Sistemas de Arquivos e Formatação",
+    "section": "Partições: primária, estendida, lógica",
+    "text": "Partições: primária, estendida, lógica\n\nPrimária: partição “de verdade”, bootável no MBR (máx. 4);\nEstendida: contêiner criado para burlar o limite do MBR;\nLógica: partições dentro da estendida;\nNo GPT todas as partições são “primárias” — o conceito de estendida some.\n\nPartições servem para: separar SO de dados, sistemas múltiplos (dual boot), recuperação (o fabricante esconde uma) e swap/paginação dedicada."
+  },
+  {
+    "objectID": "docs/10-particionamento/index.html#sistemas-de-arquivos",
+    "href": "docs/10-particionamento/index.html#sistemas-de-arquivos",
+    "title": "Particionamento, Sistemas de Arquivos e Formatação",
+    "section": "Sistemas de arquivos",
+    "text": "Sistemas de arquivos\n\n\n\nSistema\nOnde vive\nArquivo máx.\nJornal?\nUso típico\n\n\n\n\nFAT32\nuniversal\n4 GB\nnão\npendrives, compatibilidade\n\n\nexFAT\nWin/Mac\n16 EB+\nnão\npendrives grandes, cartões\n\n\nNTFS\nWindows\nenorme\nsim\ndiscos de sistema Windows\n\n\next4\nLinux\n16 TB+\nsim\ndiscos de sistema Linux\n\n\nAPFS\nApple\n—\nsim (CoW)\nmacOS/iOS\n\n\n\nConceitos que o sistema de arquivos gerencia:\n\nAlocação: o equivalente aos clusters — menor unidade endereçável (cluster maior = menos metadados, mais desperdício em arquivos pequenos);\nTabela/alocador: FAT usa tabelas encadeadas; NTFS usa a MFT (Master File Table); ext4 usa inodes + extents;\nJournaling: registra a operação antes de executá-la — se a energia cair no meio, o sistema refaz ou desfaz com segurança (FAT32 não tem: daí os “pendrive corrompido”);\nMetadados: permissões, timestamps, atributos."
+  },
+  {
+    "objectID": "docs/10-particionamento/index.html#formatação-o-que-realmente-acontece",
+    "href": "docs/10-particionamento/index.html#formatação-o-que-realmente-acontece",
+    "title": "Particionamento, Sistemas de Arquivos e Formatação",
+    "section": "Formatação: o que realmente acontece",
+    "text": "Formatação: o que realmente acontece\nFormatação rápida apaga a tabela de arquivos (o “índice”) — os dados continuam lá até serem sobrescritos. Por isso:\n\nRecuperação de dados é possível após formatação rápida;\nDescarte seguro exige sobrescrita completa, e em SSD, comandos próprios (Secure Erase/TRIM) — lembrando do desgaste da memória flash estudado em armazenamento."
+  },
+  {
+    "objectID": "docs/10-particionamento/index.html#prática-guiada",
+    "href": "docs/10-particionamento/index.html#prática-guiada",
+    "title": "Particionamento, Sistemas de Arquivos e Formatação",
+    "section": "Prática guiada",
+    "text": "Prática guiada\n\nNo Windows\n\ndiskmgmt.msc (Gerenciamento de Discos): visualize discos, particione (botão direito → Novo Volume Simples), formate, altere letras;\ndiskpart (linha de comando): list disk → select disk N → clean → create partition primary → format fs=ntfs quick;\nObserve: um disco GPT aparece como “GPT”; MBR como “Registro de Inicialização Mestre”.\n\n\n\nNo Linux\nlsblk                          # árvore de discos e partições\nsudo fdisk -l /dev/sdX         # tabela de partições\nsudo fdisk /dev/sdX            # particionar (interativo; g para GPT)\nsudo mkfs.ext4 /dev/sdX1       # formatar em ext4\nsudo mkfs.vfat -F 32 /dev/sdX1 # formatar em FAT32\n\n\n\n\n\n\nRegra de segurança da bancada\n\n\n\nclean, mkfs e format não pedem desculpas. Confirme duas vezes o disco-alvo (lsblk/diskmgmt) antes de cada comando — e na prática de laboratório, use discos de treino."
+  },
+  {
+    "objectID": "docs/10-particionamento/index.html#resumo-da-aula",
+    "href": "docs/10-particionamento/index.html#resumo-da-aula",
+    "title": "Particionamento, Sistemas de Arquivos e Formatação",
+    "section": "Resumo da aula",
+    "text": "Resumo da aula\n\nDisco bruto → particionamento (MBR/GPT) → formatação (sistema de arquivos);\nMBR: 2,2 TB, 4 partições, sem redundância; GPT: UEFI, 128 partições, CRC;\nFAT32 universal (4 GB/arquivo) · exFAT para grandes · NTFS/ext4 com journaling;\nFormatação rápida apaga o índice, não os dados — recuperação possível;\nFerramentas: Gerenciamento de Discos/diskpart (Windows), fdisk/mkfs (Linux);\nConfirme o disco-alvo antes de destruir: é a regra nº 1 da bancada."
+  },
+  {
+    "objectID": "docs/09-funcionamento-basico/index.html",
+    "href": "docs/09-funcionamento-basico/index.html",
+    "title": "Funcionamento Básico dos Sistemas Computacionais",
+    "section": "",
+    "text": "Material da aula\n\n\n\n\n🖥️ Visualizar apresentação de slides"
+  },
+  {
+    "objectID": "docs/09-funcionamento-basico/index.html#o-ciclo-fundamental",
+    "href": "docs/09-funcionamento-basico/index.html#o-ciclo-fundamental",
+    "title": "Funcionamento Básico dos Sistemas Computacionais",
+    "section": "O ciclo fundamental",
+    "text": "O ciclo fundamental\nTodo sistema computacional — do mainframe ao smartwatch — realiza o mesmo ciclo:\nENTRADA → PROCESSAMENTO ↔ MEMÓRIA → SAÍDA\n                          ↕\n                    ARMAZENAMENTO\n\nEntrada: teclado, mouse, sensores, rede — dados entram;\nProcessamento: o processador calcula e decide;\nMemória: área de trabalho do processamento (RAM);\nSaída: vídeo, som, impressão — resultados saem;\nArmazenamento: guarda o estado quando a energia vai embora.\n\nO computador é uma máquina de estados: lê instruções e dados, transforma e escreve resultados — bilhões de vezes por segundo."
+  },
+  {
+    "objectID": "docs/09-funcionamento-basico/index.html#a-hierarquia-de-memória",
+    "href": "docs/09-funcionamento-basico/index.html#a-hierarquia-de-memória",
+    "title": "Funcionamento Básico dos Sistemas Computacionais",
+    "section": "A hierarquia de memória",
+    "text": "A hierarquia de memória\nO segredo do desempenho é a distância até o processador:\n\n\n\nNível\nVelocidade\nCapacidade\nCusto/byte\nVolátil?\n\n\n\n\nRegistradores\n~1 ciclo\nbytes\naltíssimo\nsim\n\n\nCache L1/L2/L3 (SRAM)\nns\nKB–dezenas de MB\nalto\nsim\n\n\nRAM (DRAM)\ndezenas de ns\nGB\nmédio\nsim\n\n\nSSD NVMe\n~µs\nGB–TB\nbaixo\nnão\n\n\nHDD\n~ms\nTB\nbaixíssimo\nnão\n\n\nFita/arquivo frio\nsegundos\nilimitado\nmínimo\nnão\n\n\n\nCada nível mais rápido é menor e mais caro — o sistema usa os níveis de cima como cache dos de baixo. Quando o dado não está no nível superior, ocorre a falha e ele é buscado abaixo: é por isso que RAM cheia (que força paginação) ou um HDD lento arrastam o sistema inteiro."
+  },
+  {
+    "objectID": "docs/09-funcionamento-basico/index.html#o-papel-de-cada-componente",
+    "href": "docs/09-funcionamento-basico/index.html#o-papel-de-cada-componente",
+    "title": "Funcionamento Básico dos Sistemas Computacionais",
+    "section": "O papel de cada componente",
+    "text": "O papel de cada componente\nProcessador — executa instruções: buscar (fetch), decodificar (decode), executar (execute), escrever (write-back). Tudo que “acontece” no computador passa por esse ciclo.\nMemória RAM — guarda o SO, os programas e os dados em uso. Sem ela, o processador teria que trabalhar direto no disco — milhares de vezes mais lento.\nArmazenamento — persiste SO, programas e arquivos. É não volátil: sobrevive ao desligamento.\nPlaca-mãe — interliga tudo: barramentos, chipset, slots. É a “cidade” por onde o tráfego passa.\nFonte — converte a tensão da rede em tensões estáveis (12 V, 5 V, 3,3 V) que os componentes exigem.\nGPU — processador especializado em paralelismo gráfico (e hoje, IA).\nPeriféricos e controladores — traduzem o mundo físico em bits e vice-versa."
+  },
+  {
+    "objectID": "docs/09-funcionamento-basico/index.html#boot-o-nascimento-do-ciclo",
+    "href": "docs/09-funcionamento-basico/index.html#boot-o-nascimento-do-ciclo",
+    "title": "Funcionamento Básico dos Sistemas Computacionais",
+    "section": "Boot: o nascimento do ciclo",
+    "text": "Boot: o nascimento do ciclo\nAo ligar, o sistema percorre uma sequência fixa:\n\nPOST — o firmware testa o hardware essencial;\nO firmware localiza o dispositivo de boot e lê o carregador (MBR ou partição EFI);\nO bootloader carrega o kernel do SO na RAM;\nO SO assume: drivers carregam, serviços iniciam, sessão abre.\n\nA partir daí, o ciclo fundamental roda sob gestão do SO. Entender essa sequência é entender onde cada tipo de problema se manifesta — não liga? POST falhou. Liga sem vídeo? Saída ou GPU. Trava no logo? Boot/SO."
+  },
+  {
+    "objectID": "docs/09-funcionamento-basico/index.html#resumo-da-aula",
+    "href": "docs/09-funcionamento-basico/index.html#resumo-da-aula",
+    "title": "Funcionamento Básico dos Sistemas Computacionais",
+    "section": "Resumo da aula",
+    "text": "Resumo da aula\n\nTodo sistema computacional: entrada → processamento ↔︎ memória → saída + armazenamento;\nHierarquia de memória: quanto mais rápido, menor e mais caro — os níveis superiores servem de cache;\nO processador vive o ciclo fetch → decode → execute → write-back;\nPlaca-mãe interliga, fonte alimenta, GPU paraleliza;\nBoot = POST → bootloader → kernel na RAM → SO assume;\nCada sintoma de falha aponta para uma etapa do funcionamento."
+  },
+  {
+    "objectID": "docs/08-metodos-estudo/index.html",
+    "href": "docs/08-metodos-estudo/index.html",
+    "title": "Métodos para Organização dos Estudos",
+    "section": "",
+    "text": "Material da aula\n\n\n\n\n🖥️ Visualizar apresentação de slides"
+  },
+  {
+    "objectID": "docs/08-metodos-estudo/index.html#por-que-estudar-como-estudar",
+    "href": "docs/08-metodos-estudo/index.html#por-que-estudar-como-estudar",
+    "title": "Métodos para Organização dos Estudos",
+    "section": "Por que estudar como estudar",
+    "text": "Por que estudar como estudar\nA manutenção de computadores é uma disciplina de acúmulo e conexão: especificações, procedimentos e sintomas que só fazem sentido juntos. Estudar sem método transforma isso em decoreba que evapora. Com método, cada aula passa a se encaixar na anterior — e o conhecimento fica."
+  },
+  {
+    "objectID": "docs/08-metodos-estudo/index.html#mapa-mental-tony-buzan",
+    "href": "docs/08-metodos-estudo/index.html#mapa-mental-tony-buzan",
+    "title": "Métodos para Organização dos Estudos",
+    "section": "Mapa Mental (Tony Buzan)",
+    "text": "Mapa Mental (Tony Buzan)\nO mapa mental imita o funcionamento associativo do cérebro: uma imagem central, ramos que irradiam, uma palavra-chave por ramo, cores e desenhos.\nRegras de Buzan:\n\nAssunto central no meio da folha (imagem, se possível);\nRamos principais saindo do centro — um por tema grande;\nSub-ramos se dividindo progressivamente;\nUma palavra-chave por linha — nunca frases longas;\nCores diferentes por ramo; imagens onde couber.\n\n\nAplicação direta nesta disciplina\nO computador é um mapa mental natural:\n            ┌── CPU (ULA, registradores, clock)\n   Computador├── Memória (RAM, cache, ROM)\n   no centro ├── Armazenamento (HDD, SSD)\n            ├── Placa-mãe (chipset, slots, barramentos)\n            ├── Alimentação (fonte, tensões)\n            └── Software (SO, drivers, aplicativos)\nAo longo do semestre, cada aula adiciona um ramo. Ao final, você terá o mapa completo — e ele serve para navegar o conteúdo e para revisar antes das avaliações."
+  },
+  {
+    "objectID": "docs/08-metodos-estudo/index.html#método-para-tiago-forte",
+    "href": "docs/08-metodos-estudo/index.html#método-para-tiago-forte",
+    "title": "Métodos para Organização dos Estudos",
+    "section": "Método PARA (Tiago Forte)",
+    "text": "Método PARA (Tiago Forte)\nPARA organiza tudo que você estuda em quatro caixas, ordenadas por acionabilidade:\n\n\n\n\n\n\n\n\n\nO que vai lá\nExemplo nesta disciplina\n\n\n\n\nProjects\nTem prazo e resultado definido\n“Preparar avaliação prática de montagem”\n\n\nAreas\nResponsabilidade contínua\n“Manutenção preventiva”, “Apostila da disciplina”\n\n\nResources\nInteressam ao tema, sem prazo\nTabelas de pinos ATX, artigos de UEFI\n\n\nArchive\nInativo (dos três acima)\nPlano de aulas de anos anteriores\n\n\n\nA pergunta-chave ao guardar qualquer material: “isso me faz agir agora, cuidar sempre, consultar um dia — ou já era?”"
+  },
+  {
+    "objectID": "docs/08-metodos-estudo/index.html#zettelkasten-niklas-luhmann",
+    "href": "docs/08-metodos-estudo/index.html#zettelkasten-niklas-luhmann",
+    "title": "Métodos para Organização dos Estudos",
+    "section": "Zettelkasten (Niklas Luhmann)",
+    "text": "Zettelkasten (Niklas Luhmann)\nO método do sociólogo que escreveu 70 livros: um “caixa de notas” com notas atômicas — uma ideia por nota, escrita com suas próprias palavras — numeradas e ligadas entre si.\nTipos de nota:\n\nFleeting: rascunho rápido, descartável;\nLiterature: o que você extraiu de uma fonte (a aula, o manual);\nPermanent: a ideia reescrita com suas palavras, conectada às demais.\n\nO poder está nos links: “bateria CMOS” liga-se a “Setup”, que liga-se a “POST”, que liga-se a “diagnóstico”. Quando o link entre duas notas aparece, nasce entendimento — exatamente como o defeito de um componente se manifesta em sintoma de outro.\n\n\n\n\n\n\nPor que isso importa no diagnóstico\n\n\n\nUm técnico que anota cada caso — sintoma, hipótese, teste, causa real — constrói seu próprio Zettelkasten de falhas. O caso de hoje vira a solução mais rápida de um ano. Luhmann chamava isso de “parceiro de comunicação”."
+  },
+  {
+    "objectID": "docs/08-metodos-estudo/index.html#anotações-de-aula-método-cornell",
+    "href": "docs/08-metodos-estudo/index.html#anotações-de-aula-método-cornell",
+    "title": "Métodos para Organização dos Estudos",
+    "section": "Anotações de aula: método Cornell",
+    "text": "Anotações de aula: método Cornell\nDivida a folha: coluna Cue (estreita, à esquerda), área de Notas (à direita), Resumo (embaixo). Durante a aula, anote só na área de Notas. Depois, preencha as palavras-chave na coluna Cue e um resumo de 2–3 linhas. Revisar = cobrir as notas e responder pelas cues."
+  },
+  {
+    "objectID": "docs/08-metodos-estudo/index.html#atividade-da-aula",
+    "href": "docs/08-metodos-estudo/index.html#atividade-da-aula",
+    "title": "Métodos para Organização dos Estudos",
+    "section": "Atividade da aula",
+    "text": "Atividade da aula\n\nMonte um mapa mental do computador (folha ou app), com os 6 ramos acima;\nCrie 3 notas permanentes sobre a última aula (uma ideia por nota, com suas palavras, ligando-as);\nOrganize os materiais da disciplina nas 4 caixas PARA;\nTraga tudo na próxima aula — usaremos os mapas ao longo do semestre."
+  },
+  {
+    "objectID": "docs/08-metodos-estudo/index.html#resumo-da-aula",
+    "href": "docs/08-metodos-estudo/index.html#resumo-da-aula",
+    "title": "Métodos para Organização dos Estudos",
+    "section": "Resumo da aula",
+    "text": "Resumo da aula\n\nMapa mental: imagem central, ramos, palavras-chave, cores — ideal para revisar arquitetura;\nPARA: Projects, Areas, Resources, Archive — organizado por acionabilidade;\nZettelkasten: notas atômicas com suas palavras, ligadas — conhecimento que se conecta;\nCornell: cue + notas + resumo — anotação que já nasce pronta para revisão;\nO objetivo não é o método perfeito: é consistência com um método."
   },
   {
     "objectID": "docs/07-setup/index.html",
@@ -1139,5 +1475,453 @@
     "title": "Setup: Firmware, POST e UEFI",
     "section": "Resumo",
     "text": "Resumo\n\nSetup ↔︎ CMOS ↔︎ bateria; saia sempre gravando\nMenus: Standard · Advanced · Chipset · Power · PnP · Peripherals\nErros clássicos: bateria, CMOS, periféricos\nUpgrade: risco real; Flashback resolve\nHoje é UEFI: GPT, Secure Boot, LEDs — mas a BIOS legada ainda aparece\n\n📖 Material completo · Acervo: Setup original"
+  },
+  {
+    "objectID": "docs/08-metodos-estudo/slides.html#métodos-para-organização-dos-estudos",
+    "href": "docs/08-metodos-estudo/slides.html#métodos-para-organização-dos-estudos",
+    "title": "Métodos para Organização dos Estudos",
+    "section": "Métodos para Organização dos Estudos",
+    "text": "Métodos para Organização dos Estudos\nAula 2 — Manutenção e Montagem de Computadores\n📖 Acessar o conteúdo escrito da aula"
+  },
+  {
+    "objectID": "docs/08-metodos-estudo/slides.html#quanto-do-que-você-estuda-sobrevive-à-semana",
+    "href": "docs/08-metodos-estudo/slides.html#quanto-do-que-você-estuda-sobrevive-à-semana",
+    "title": "Métodos para Organização dos Estudos",
+    "section": "Quanto do que você estuda sobrevive à semana?",
+    "text": "Quanto do que você estuda sobrevive à semana?\n\nMotivação\n\nA disciplina acumula especificações, procedimentos e sintomas.\nEstudar sem método é encher um balde furado. Como furá-lo menos?"
+  },
+  {
+    "objectID": "docs/08-metodos-estudo/slides.html#o-que-é-um-mapa-mental",
+    "href": "docs/08-metodos-estudo/slides.html#o-que-é-um-mapa-mental",
+    "title": "Métodos para Organização dos Estudos",
+    "section": "O que é um mapa mental?",
+    "text": "O que é um mapa mental?\n\nBuzan\n\nUma folha em branco, um assunto no meio…\nComo você organizaria “computador” desenhando?"
+  },
+  {
+    "objectID": "docs/08-metodos-estudo/slides.html#mapa-mental-de-buzan",
+    "href": "docs/08-metodos-estudo/slides.html#mapa-mental-de-buzan",
+    "title": "Métodos para Organização dos Estudos",
+    "section": "Mapa Mental de Buzan",
+    "text": "Mapa Mental de Buzan\n\nBuzan\n\nImagem central → ramos → uma palavra-chave por linha → cores → imagens.\nComputador: CPU · Memória · Armazenamento · Placa-mãe · Alimentação · Software\nCada aula desta disciplina adiciona um ramo."
+  },
+  {
+    "objectID": "docs/08-metodos-estudo/slides.html#onde-guardar-tanto-material",
+    "href": "docs/08-metodos-estudo/slides.html#onde-guardar-tanto-material",
+    "title": "Métodos para Organização dos Estudos",
+    "section": "Onde guardar tanto material?",
+    "text": "Onde guardar tanto material?\n\nPARA\n\nPDFs, manuais, apostilas, links, anotações…\nQuatro caixas. Como decidir o que vai em cada uma?"
+  },
+  {
+    "objectID": "docs/08-metodos-estudo/slides.html#método-para",
+    "href": "docs/08-metodos-estudo/slides.html#método-para",
+    "title": "Métodos para Organização dos Estudos",
+    "section": "Método PARA",
+    "text": "Método PARA\n\nPARA\n\n\nProjects — prazo e resultado (“preparar a avaliação prática”)\nAreas — responsabilidade contínua (“manutenção preventiva”)\nResources — consultar um dia (tabelas, artigos)\nArchive — inativo\n\nA pergunta: agir agora? cuidar sempre? consultar? ou já era?"
+  },
+  {
+    "objectID": "docs/08-metodos-estudo/slides.html#como-fazer-o-conhecimento-se-conectar",
+    "href": "docs/08-metodos-estudo/slides.html#como-fazer-o-conhecimento-se-conectar",
+    "title": "Métodos para Organização dos Estudos",
+    "section": "Como fazer o conhecimento se conectar?",
+    "text": "Como fazer o conhecimento se conectar?\n\nZettelkasten\n\nUm técnico anota cada defeito que resolve.\nO que transforma essas anotações em experiência?"
+  },
+  {
+    "objectID": "docs/08-metodos-estudo/slides.html#zettelkasten",
+    "href": "docs/08-metodos-estudo/slides.html#zettelkasten",
+    "title": "Métodos para Organização dos Estudos",
+    "section": "Zettelkasten",
+    "text": "Zettelkasten\n\nZettelkasten\n\nNotas atômicas — uma ideia por nota, suas palavras — numeradas e ligadas entre si.\nFleeting → Literature → Permanent\n“Bateria CMOS” ↔︎ “Setup” ↔︎ “POST” ↔︎ “Diagnóstico”: o link nasce do entendimento."
+  },
+  {
+    "objectID": "docs/08-metodos-estudo/slides.html#como-anotar-durante-a-aula",
+    "href": "docs/08-metodos-estudo/slides.html#como-anotar-durante-a-aula",
+    "title": "Métodos para Organização dos Estudos",
+    "section": "Como anotar durante a aula?",
+    "text": "Como anotar durante a aula?\n\nCornell\n\nFolha em 3: Cue (esquerda) · Notas (direita) · Resumo (embaixo).\nAula: anote à direita. Depois: palavras-chave à esquerda + resumo.\nRevisar = cobrir as notas e responder pelas cues."
+  },
+  {
+    "objectID": "docs/08-metodos-estudo/slides.html#atividade",
+    "href": "docs/08-metodos-estudo/slides.html#atividade",
+    "title": "Métodos para Organização dos Estudos",
+    "section": "Atividade",
+    "text": "Atividade\n\nPrática\n\n\nMapa mental do computador (6 ramos)\n3 notas permanentes da última aula, ligadas\nMateriais da disciplina nas 4 caixas PARA\nTrazer tudo na próxima aula"
+  },
+  {
+    "objectID": "docs/08-metodos-estudo/slides.html#resumo",
+    "href": "docs/08-metodos-estudo/slides.html#resumo",
+    "title": "Métodos para Organização dos Estudos",
+    "section": "Resumo",
+    "text": "Resumo\n\nBuzan: mapa mental para ver a arquitetura inteira\nPARA: organizar por acionabilidade\nZettelkasten: notas atômicas ligadas — experiência acumulada\nCornell: anotação pronta para revisão\nO segredo não é o método perfeito — é a consistência\n\n📖 Material completo da aula"
+  },
+  {
+    "objectID": "docs/09-funcionamento-basico/slides.html#funcionamento-básico",
+    "href": "docs/09-funcionamento-basico/slides.html#funcionamento-básico",
+    "title": "Funcionamento Básico dos Sistemas Computacionais",
+    "section": "Funcionamento Básico",
+    "text": "Funcionamento Básico\nAula 4 — Manutenção e Montagem de Computadores\n📖 Acessar o conteúdo escrito da aula"
+  },
+  {
+    "objectID": "docs/09-funcionamento-basico/slides.html#o-que-acontece-em-1-segundo-de-computador-ligado",
+    "href": "docs/09-funcionamento-basico/slides.html#o-que-acontece-em-1-segundo-de-computador-ligado",
+    "title": "Funcionamento Básico dos Sistemas Computacionais",
+    "section": "O que acontece em 1 segundo de computador ligado?",
+    "text": "O que acontece em 1 segundo de computador ligado?\n\nO ciclo\n\nBilhões de operações. Todas seguem o mesmo padrão.\nQual é esse padrão?"
+  },
+  {
+    "objectID": "docs/09-funcionamento-basico/slides.html#o-ciclo-fundamental",
+    "href": "docs/09-funcionamento-basico/slides.html#o-ciclo-fundamental",
+    "title": "Funcionamento Básico dos Sistemas Computacionais",
+    "section": "O ciclo fundamental",
+    "text": "O ciclo fundamental\n\nO ciclo\n\nENTRADA → PROCESSAMENTO ↔︎ MEMÓRIA → SAÍDA\ncom ARMAZENAMENTO guardando o estado.\nDo mainframe ao smartwatch — sempre o mesmo ciclo."
+  },
+  {
+    "objectID": "docs/09-funcionamento-basico/slides.html#por-que-tantas-memórias",
+    "href": "docs/09-funcionamento-basico/slides.html#por-que-tantas-memórias",
+    "title": "Funcionamento Básico dos Sistemas Computacionais",
+    "section": "Por que tantas memórias?",
+    "text": "Por que tantas memórias?\n\nHierarquia\n\nCache, RAM, SSD, HDD…\nSe a RAM é rápida, por que não usar só ela? E o cache, por que existe?"
+  },
+  {
+    "objectID": "docs/09-funcionamento-basico/slides.html#hierarquia-de-memória",
+    "href": "docs/09-funcionamento-basico/slides.html#hierarquia-de-memória",
+    "title": "Funcionamento Básico dos Sistemas Computacionais",
+    "section": "Hierarquia de memória",
+    "text": "Hierarquia de memória\n\nHierarquia\n\nRegistradores → Cache (SRAM) → RAM (DRAM) → SSD → HDD\nQuanto mais rápido: menor, mais caro, mais perto da CPU.\nCada nível serve de cache do de baixo. RAM cheia → paginação → travadas."
+  },
+  {
+    "objectID": "docs/09-funcionamento-basico/slides.html#o-que-cada-componente-faz",
+    "href": "docs/09-funcionamento-basico/slides.html#o-que-cada-componente-faz",
+    "title": "Funcionamento Básico dos Sistemas Computacionais",
+    "section": "O que cada componente faz?",
+    "text": "O que cada componente faz?\n\nComponentes\n\n\nCPU — fetch → decode → execute → write-back\nRAM — área de trabalho (SO + programas + dados)\nArmazenamento — persistência não volátil\nPlaca-mãe — interliga (barramentos, chipset)\nFonte — 12 V / 5 V / 3,3 V estáveis\nGPU — paralelismo (gráficos, IA)"
+  },
+  {
+    "objectID": "docs/09-funcionamento-basico/slides.html#o-que-acontece-ao-apertar-o-power",
+    "href": "docs/09-funcionamento-basico/slides.html#o-que-acontece-ao-apertar-o-power",
+    "title": "Funcionamento Básico dos Sistemas Computacionais",
+    "section": "O que acontece ao apertar o power?",
+    "text": "O que acontece ao apertar o power?\n\nBoot\n\nDo botão à área de trabalho, a máquina segue uma sequência fixa.\nOnde cada tipo de defeito aparece nessa sequência?"
+  },
+  {
+    "objectID": "docs/09-funcionamento-basico/slides.html#boot-passo-a-passo",
+    "href": "docs/09-funcionamento-basico/slides.html#boot-passo-a-passo",
+    "title": "Funcionamento Básico dos Sistemas Computacionais",
+    "section": "Boot passo a passo",
+    "text": "Boot passo a passo\n\nBoot\n\n\nPOST — firmware testa o hardware\nFirmware lê o carregador (MBR / partição EFI)\nBootloader carrega o kernel na RAM\nSO assume — drivers, serviços, sessão\n\nNão liga? POST. Sem vídeo? Saída/GPU. Trava no logo? Boot/SO."
+  },
+  {
+    "objectID": "docs/09-funcionamento-basico/slides.html#resumo",
+    "href": "docs/09-funcionamento-basico/slides.html#resumo",
+    "title": "Funcionamento Básico dos Sistemas Computacionais",
+    "section": "Resumo",
+    "text": "Resumo\n\nEntrada → processamento ↔︎ memória → saída + armazenamento\nHierarquia de memória = desempenho × custo × distância\nCiclo da CPU: fetch, decode, execute, write-back\nBoot: POST → bootloader → kernel → SO\nCada sintoma aponta uma etapa — é o mapa do diagnóstico\n\n📖 Material completo da aula"
+  },
+  {
+    "objectID": "docs/10-particionamento/slides.html#particionamento-e-formatação",
+    "href": "docs/10-particionamento/slides.html#particionamento-e-formatação",
+    "title": "Particionamento e Formatação",
+    "section": "Particionamento e Formatação",
+    "text": "Particionamento e Formatação\nAula 19 — Manutenção e Montagem de Computadores\n📖 Acessar o conteúdo escrito da aula"
+  },
+  {
+    "objectID": "docs/10-particionamento/slides.html#um-disco-novo-está-vazio",
+    "href": "docs/10-particionamento/slides.html#um-disco-novo-está-vazio",
+    "title": "Particionamento e Formatação",
+    "section": "Um disco novo está “vazio”?",
+    "text": "Um disco novo está “vazio”?\n\nFundamentos\n\nSetores de 512 bytes, um após o outro.\nO que precisa existir antes de salvar um arquivo?"
+  },
+  {
+    "objectID": "docs/10-particionamento/slides.html#três-camadas",
+    "href": "docs/10-particionamento/slides.html#três-camadas",
+    "title": "Particionamento e Formatação",
+    "section": "Três camadas",
+    "text": "Três camadas\n\nFundamentos\n\n\nParticionamento — MBR ou GPT\nSistema de arquivos — FAT, NTFS, ext4\nFormatação de baixo nível — só o fabricante"
+  },
+  {
+    "objectID": "docs/10-particionamento/slides.html#mbr-ou-gpt",
+    "href": "docs/10-particionamento/slides.html#mbr-ou-gpt",
+    "title": "Particionamento e Formatação",
+    "section": "MBR ou GPT?",
+    "text": "MBR ou GPT?\n\nPartições\n\nUm HD de 4 TB aparece com “só” 2,2 TB utilizáveis…\nQue limite é esse?"
+  },
+  {
+    "objectID": "docs/10-particionamento/slides.html#mbr-gpt",
+    "href": "docs/10-particionamento/slides.html#mbr-gpt",
+    "title": "Particionamento e Formatação",
+    "section": "MBR × GPT",
+    "text": "MBR × GPT\n\nPartições\n\n\n\n\nMBR\nGPT\n\n\n\n\n2,2 TB\nzetta-bytes\n\n\n4 primárias\n128\n\n\nSem redundância\nCabeçalhos + CRC\n\n\nBIOS legado\nUEFI\n\n\n\nUEFI exige GPT; Legacy exige MBR — misturar = “não dá boot”."
+  },
+  {
+    "objectID": "docs/10-particionamento/slides.html#primária-estendida-lógica",
+    "href": "docs/10-particionamento/slides.html#primária-estendida-lógica",
+    "title": "Particionamento e Formatação",
+    "section": "Primária, estendida, lógica",
+    "text": "Primária, estendida, lógica\n\nPartições\n\nMBR: 4 primárias — ou 3 + estendida contendo lógicas.\nGPT: todas “primárias”, sem gambiarras.\nPara quê? SO × dados · dual boot · recuperação · swap."
+  },
+  {
+    "objectID": "docs/10-particionamento/slides.html#por-que-o-pendrive-rejeita-um-arquivo-de-5-gb",
+    "href": "docs/10-particionamento/slides.html#por-que-o-pendrive-rejeita-um-arquivo-de-5-gb",
+    "title": "Particionamento e Formatação",
+    "section": "Por que o pendrive rejeita um arquivo de 5 GB?",
+    "text": "Por que o pendrive rejeita um arquivo de 5 GB?\n\nSistemas de arquivos\n\nO pendrive tem 32 GB livres, mas o filme de 5 GB “não cabe”.\nQual é o motivo real?"
+  },
+  {
+    "objectID": "docs/10-particionamento/slides.html#sistemas-de-arquivos",
+    "href": "docs/10-particionamento/slides.html#sistemas-de-arquivos",
+    "title": "Particionamento e Formatação",
+    "section": "Sistemas de arquivos",
+    "text": "Sistemas de arquivos\n\nSistemas de arquivos\n\n\nFAT32 — universal, mas 4 GB por arquivo\nexFAT — grandes arquivos, Win/Mac\nNTFS / ext4 — journaling (energia caiu? se recupera)\n\nCluster, MFT/inodes, metadados, journal."
+  },
+  {
+    "objectID": "docs/10-particionamento/slides.html#o-que-a-formatação-apaga-de-verdade",
+    "href": "docs/10-particionamento/slides.html#o-que-a-formatação-apaga-de-verdade",
+    "title": "Particionamento e Formatação",
+    "section": "O que a formatação apaga de verdade?",
+    "text": "O que a formatação apaga de verdade?\n\nFormatação\n\nFormatou rápido e… os dados sumiram?\nSumiram mesmo?"
+  },
+  {
+    "objectID": "docs/10-particionamento/slides.html#formatação-rápida-dados",
+    "href": "docs/10-particionamento/slides.html#formatação-rápida-dados",
+    "title": "Particionamento e Formatação",
+    "section": "Formatação rápida × dados",
+    "text": "Formatação rápida × dados\n\nFormatação\n\nRápida = apaga o índice; os dados permanecem até sobrescrever.\n→ Recuperação é possível (bom saber quando é o cliente que apagou) → Descarte seguro exige sobrescrita / Secure Erase em SSD"
+  },
+  {
+    "objectID": "docs/10-particionamento/slides.html#prática-windows",
+    "href": "docs/10-particionamento/slides.html#prática-windows",
+    "title": "Particionamento e Formatação",
+    "section": "Prática: Windows",
+    "text": "Prática: Windows\n\nPrática\n\ndiskmgmt.msc — particionar, formatar, letras de unidade.\ndiskpart: list disk → select disk N → clean → create partition primary → format fs=ntfs quick"
+  },
+  {
+    "objectID": "docs/10-particionamento/slides.html#prática-linux",
+    "href": "docs/10-particionamento/slides.html#prática-linux",
+    "title": "Particionamento e Formatação",
+    "section": "Prática: Linux",
+    "text": "Prática: Linux\n\nPrática\n\nlsblk → fdisk /dev/sdX (g para GPT) → mkfs.ext4 ou mkfs.vfat -F 32\n⚠️ clean/mkfs não pedem desculpas. Confirme o disco-alvo duas vezes."
+  },
+  {
+    "objectID": "docs/10-particionamento/slides.html#resumo",
+    "href": "docs/10-particionamento/slides.html#resumo",
+    "title": "Particionamento e Formatação",
+    "section": "Resumo",
+    "text": "Resumo\n\nParticionar (MBR/GPT) → formatar (sistema de arquivos)\nMBR: legado, 2,2 TB · GPT: UEFI, 128 partições, CRC\nFAT32 4 GB · exFAT · NTFS/ext4 com journaling\nFormatação rápida preserva dados — recuperação e descarte seguro\nBancada: confirme o alvo antes de destruir\n\n📖 Material completo da aula"
+  },
+  {
+    "objectID": "docs/11-instalacao-windows/slides.html#instalação-do-windows",
+    "href": "docs/11-instalacao-windows/slides.html#instalação-do-windows",
+    "title": "Instalação do Windows",
+    "section": "Instalação do Windows",
+    "text": "Instalação do Windows\nAulas 32–33 — Manutenção e Montagem de Computadores\n📖 Acessar o conteúdo escrito da aula"
+  },
+  {
+    "objectID": "docs/11-instalacao-windows/slides.html#o-que-precisa-estar-decidido-antes-de-instalar",
+    "href": "docs/11-instalacao-windows/slides.html#o-que-precisa-estar-decidido-antes-de-instalar",
+    "title": "Instalação do Windows",
+    "section": "O que precisa estar decidido ANTES de instalar?",
+    "text": "O que precisa estar decidido ANTES de instalar?\n\nPlanejamento\n\nO pendrive está na mão, o cliente esperando…\nQuais decisões não podem ser tomadas “durante”?"
+  },
+  {
+    "objectID": "docs/11-instalacao-windows/slides.html#o-plano-de-instalação",
+    "href": "docs/11-instalacao-windows/slides.html#o-plano-de-instalação",
+    "title": "Instalação do Windows",
+    "section": "O plano de instalação",
+    "text": "O plano de instalação\n\nPlanejamento\n\n\nEdição (Home/Pro) + 64 bits\nUEFI+GPT ou Legacy+MBR — par consistente\nBackup verificado — inegociável\nChave/licença digital"
+  },
+  {
+    "objectID": "docs/11-instalacao-windows/slides.html#como-criar-a-mídia",
+    "href": "docs/11-instalacao-windows/slides.html#como-criar-a-mídia",
+    "title": "Instalação do Windows",
+    "section": "Como criar a mídia?",
+    "text": "Como criar a mídia?\n\nMídia\n\n\nMedia Creation Tool — oficial, pendrive 8 GB+\nRufus — ISO + escolha de GPT/UEFI ou MBR/BIOS\nVentoy — vários ISOs num pendrive\n\nMídia errada = pendrive que “não aparece no boot”."
+  },
+  {
+    "objectID": "docs/11-instalacao-windows/slides.html#onde-o-instalador-vai-bootar",
+    "href": "docs/11-instalacao-windows/slides.html#onde-o-instalador-vai-bootar",
+    "title": "Instalação do Windows",
+    "section": "Onde o instalador vai bootar?",
+    "text": "Onde o instalador vai bootar?\n\nBoot\n\nPendrive espetado, máquina ligando…\nQuem decide de onde o computador inicia?"
+  },
+  {
+    "objectID": "docs/11-instalacao-windows/slides.html#configurando-o-boot",
+    "href": "docs/11-instalacao-windows/slides.html#configurando-o-boot",
+    "title": "Instalação do Windows",
+    "section": "Configurando o boot",
+    "text": "Configurando o boot\n\nBoot\n\nSetup (Del/F2/F10): ordem de boot — pendrive primeiro (como manda o roteiro de manutenção).\nSecure Boot: manter para mídias oficiais; desabilitar se necessário."
+  },
+  {
+    "objectID": "docs/11-instalacao-windows/slides.html#qual-tela-exige-mais-atenção",
+    "href": "docs/11-instalacao-windows/slides.html#qual-tela-exige-mais-atenção",
+    "title": "Instalação do Windows",
+    "section": "Qual tela exige mais atenção?",
+    "text": "Qual tela exige mais atenção?\n\nInstalação\n\nPersonalizada → “Onde deseja instalar o Windows?”\nO que acontece se escolher o disco errado aqui?"
+  },
+  {
+    "objectID": "docs/11-instalacao-windows/slides.html#a-tela-crítica-onde-instalar",
+    "href": "docs/11-instalacao-windows/slides.html#a-tela-crítica-onde-instalar",
+    "title": "Instalação do Windows",
+    "section": "A tela crítica: onde instalar",
+    "text": "A tela crítica: onde instalar\n\nInstalação\n\nApagar partições antigas do sistema (backup!) → espaço não alocado do disco certo → o instalador cria: EFI (100 MB) + MSR + C: + Recovery.\nReinicializações automáticas → remover o pendrive na 1ª!"
+  },
+  {
+    "objectID": "docs/11-instalacao-windows/slides.html#oobe-e-pós-instalação",
+    "href": "docs/11-instalacao-windows/slides.html#oobe-e-pós-instalação",
+    "title": "Instalação do Windows",
+    "section": "OOBE e pós-instalação",
+    "text": "OOBE e pós-instalação\n\nFinalização\n\nRegião · teclado ABNT2 · rede · conta.\nDepois: Windows Update até esgotar · ativação · drivers (próxima aula) · dados do cliente · ponto de restauração."
+  },
+  {
+    "objectID": "docs/11-instalacao-windows/slides.html#resumo",
+    "href": "docs/11-instalacao-windows/slides.html#resumo",
+    "title": "Instalação do Windows",
+    "section": "Resumo",
+    "text": "Resumo\n\nDecidir antes: edição, firmware+partição, backup\nMídia: MCT/Rufus/Ventoy — o par certo com o hardware\nBoot: ordem no Setup; instalação personalizada no disco certo\nOOBE: ABNT2! · Pós: Update, ativação, drivers, restauração\n\n📖 Material completo da aula"
+  },
+  {
+    "objectID": "docs/12-drivers-aplicativos/slides.html#drivers-e-aplicativos",
+    "href": "docs/12-drivers-aplicativos/slides.html#drivers-e-aplicativos",
+    "title": "Drivers e Instalação de Aplicativos",
+    "section": "Drivers e Aplicativos",
+    "text": "Drivers e Aplicativos\nAulas 34–36 — Manutenção e Montagem de Computadores\n📖 Acessar o conteúdo escrito da aula"
+  },
+  {
+    "objectID": "docs/12-drivers-aplicativos/slides.html#o-hardware-está-perfeito.-por-que-não-funciona",
+    "href": "docs/12-drivers-aplicativos/slides.html#o-hardware-está-perfeito.-por-que-não-funciona",
+    "title": "Drivers e Instalação de Aplicativos",
+    "section": "O hardware está perfeito. Por que não funciona?",
+    "text": "O hardware está perfeito. Por que não funciona?\n\nDrivers\n\nPlaca instalada, sem danos, energia OK — e nada acontece.\nQuem traduz o hardware para o sistema?"
+  },
+  {
+    "objectID": "docs/12-drivers-aplicativos/slides.html#driver-o-tradutor",
+    "href": "docs/12-drivers-aplicativos/slides.html#driver-o-tradutor",
+    "title": "Drivers e Instalação de Aplicativos",
+    "section": "Driver: o tradutor",
+    "text": "Driver: o tradutor\n\nDrivers\n\nSem o driver certo: vídeo genérico · sem som · sem rede.\nA maioria dos “defeitos de hardware” que chega à bancada começa aqui."
+  },
+  {
+    "objectID": "docs/12-drivers-aplicativos/slides.html#como-descobrir-o-que-está-faltando",
+    "href": "docs/12-drivers-aplicativos/slides.html#como-descobrir-o-que-está-faltando",
+    "title": "Drivers e Instalação de Aplicativos",
+    "section": "Como descobrir o que está faltando?",
+    "text": "Como descobrir o que está faltando?\n\nIdentificação\n\nGerenciador de Dispositivos aberto: triângulos amarelos e “dispositivo desconhecido”.\nE agora — como saber qual dispositivo é esse?"
+  },
+  {
+    "objectID": "docs/12-drivers-aplicativos/slides.html#identificação-ids-de-hardware",
+    "href": "docs/12-drivers-aplicativos/slides.html#identificação-ids-de-hardware",
+    "title": "Drivers e Instalação de Aplicativos",
+    "section": "Identificação: IDs de Hardware",
+    "text": "Identificação: IDs de Hardware\n\nIdentificação\n\nPropriedades → Detalhes → IDs de Hardware: VEN_10DE&DEV_2489\nVEN = fabricante · DEV = modelo → busca revela o driver exato."
+  },
+  {
+    "objectID": "docs/12-drivers-aplicativos/slides.html#de-onde-baixar",
+    "href": "docs/12-drivers-aplicativos/slides.html#de-onde-baixar",
+    "title": "Drivers e Instalação de Aplicativos",
+    "section": "De onde baixar?",
+    "text": "De onde baixar?\n\nFontes\n\n“Programinha que instala tudo” — o cliente sugere.\nQual o risco? Qual a ordem certa?"
+  },
+  {
+    "objectID": "docs/12-drivers-aplicativos/slides.html#fontes-de-driver-ordem-segura",
+    "href": "docs/12-drivers-aplicativos/slides.html#fontes-de-driver-ordem-segura",
+    "title": "Drivers e Instalação de Aplicativos",
+    "section": "Fontes de driver: ordem segura",
+    "text": "Fontes de driver: ordem segura\n\nFontes\n\n\nWindows Update (assinado, automático)\nFabricante da placa-mãe/notebook (pacote da plataforma)\nFabricante do componente (NVIDIA/AMD/Intel…)\nFerramentas dos fabricantes\n❌ Agregadores de “driver pack” — porta de malware"
+  },
+  {
+    "objectID": "docs/12-drivers-aplicativos/slides.html#três-caminhos-de-instalação",
+    "href": "docs/12-drivers-aplicativos/slides.html#três-caminhos-de-instalação",
+    "title": "Drivers e Instalação de Aplicativos",
+    "section": "Três caminhos de instalação",
+    "text": "Três caminhos de instalação\n\nInstalação\n\nSetup do fabricante → Automático (pesquisa online) → Manual (procurar no computador → pasta extraída).\nErro depois? Reverter · desinstalar/limpar (DDU p/ vídeo) · pesquisar o código (43 em GPU = suspeite do hardware)."
+  },
+  {
+    "objectID": "docs/12-drivers-aplicativos/slides.html#e-para-fechar-o-serviço",
+    "href": "docs/12-drivers-aplicativos/slides.html#e-para-fechar-o-serviço",
+    "title": "Drivers e Instalação de Aplicativos",
+    "section": "E para fechar o serviço?",
+    "text": "E para fechar o serviço?\n\nAplicativos\n\nSite oficial sempre · recusar bundles (ler as telas!) · navegador, compactador, PDF, Office/LibreOffice · organizar Área de Trabalho e menu Iniciar para o cliente."
+  },
+  {
+    "objectID": "docs/12-drivers-aplicativos/slides.html#resumo",
+    "href": "docs/12-drivers-aplicativos/slides.html#resumo",
+    "title": "Drivers e Instalação de Aplicativos",
+    "section": "Resumo",
+    "text": "Resumo\n\nDriver = tradutor; comece pelo Gerenciador de Dispositivos\nIDs de Hardware (VEN/DEV) revelam o driver exato\nOrdem: Update → fabricante da plataforma → componente\nInstalação: setup, automático ou manual; erro tem reversão\nAplicativos oficiais, sem bundles, entrega organizada\n\n📖 Material completo da aula"
+  },
+  {
+    "objectID": "docs/13-diagnostico-software/slides.html#diagnóstico-de-software",
+    "href": "docs/13-diagnostico-software/slides.html#diagnóstico-de-software",
+    "title": "Diagnóstico e Manutenção de Software",
+    "section": "Diagnóstico de Software",
+    "text": "Diagnóstico de Software\nAulas 37–38 — Manutenção e Montagem de Computadores\n📖 Acessar o conteúdo escrito da aula"
+  },
+  {
+    "objectID": "docs/13-diagnostico-software/slides.html#hardware-ou-software-como-separar",
+    "href": "docs/13-diagnostico-software/slides.html#hardware-ou-software-como-separar",
+    "title": "Diagnóstico e Manutenção de Software",
+    "section": "Hardware ou software? Como separar?",
+    "text": "Hardware ou software? Como separar?\n\nMétodo\n\n“Meu computador tá travando.”\nPor onde começar sem abrir o gabinete?"
+  },
+  {
+    "objectID": "docs/13-diagnostico-software/slides.html#o-método-isolar-camadas",
+    "href": "docs/13-diagnostico-software/slides.html#o-método-isolar-camadas",
+    "title": "Diagnóstico e Manutenção de Software",
+    "section": "O método: isolar camadas",
+    "text": "O método: isolar camadas\n\nMétodo\n\nHipótese → teste → conclusão, uma variável por vez.\nA pergunta-chave: acontece antes ou depois do SO carregar?\nAntes → firmware/boot/hardware · Depois → SO/drivers/apps/malware"
+  },
+  {
+    "objectID": "docs/13-diagnostico-software/slides.html#quanto-vale-uma-boa-entrevista",
+    "href": "docs/13-diagnostico-software/slides.html#quanto-vale-uma-boa-entrevista",
+    "title": "Diagnóstico e Manutenção de Software",
+    "section": "Quanto vale uma boa entrevista?",
+    "text": "Quanto vale uma boa entrevista?\n\nEntrevista\n\nDesde quando? O que mudou? Mensagem de erro? Sempre ou às vezes?\nJá mexeram nele?\nMetade do diagnóstico sai antes de ligar a máquina."
+  },
+  {
+    "objectID": "docs/13-diagnostico-software/slides.html#que-ferramentas-o-próprio-windows-traz",
+    "href": "docs/13-diagnostico-software/slides.html#que-ferramentas-o-próprio-windows-traz",
+    "title": "Diagnóstico e Manutenção de Software",
+    "section": "Que ferramentas o próprio Windows traz?",
+    "text": "Que ferramentas o próprio Windows traz?\n\nFerramentas\n\nEventos (eventvwr) · recursos (resmon) · inicialização (CTRL+SHIFT+ESC) · integridade (sfc /scannow, DISM) · disco (chkdsk) · boot limpo (msconfig)"
+  },
+  {
+    "objectID": "docs/13-diagnostico-software/slides.html#pc-lento-por-onde-investigar",
+    "href": "docs/13-diagnostico-software/slides.html#pc-lento-por-onde-investigar",
+    "title": "Diagnóstico e Manutenção de Software",
+    "section": "PC lento: por onde investigar?",
+    "text": "PC lento: por onde investigar?\n\nCaso 1\n\nresmon: quem lidera CPU/disco? · RAM &gt;90% + disco 100% = paginação · inicialização inflada · HDD mecânico com SO → SSD · térmica finge ser software"
+  },
+  {
+    "objectID": "docs/13-diagnostico-software/slides.html#como-limpar-um-infectado",
+    "href": "docs/13-diagnostico-software/slides.html#como-limpar-um-infectado",
+    "title": "Diagnóstico e Manutenção de Software",
+    "section": "Como limpar um infectado?",
+    "text": "Como limpar um infectado?\n\nCaso 2\n\nDefender completo (+ Malwarebytes) · extensões do navegador · tarefas agendadas · apps por data · senhas trocadas · ética: nada de fuçar"
+  },
+  {
+    "objectID": "docs/13-diagnostico-software/slides.html#o-que-a-tela-azul-está-dizendo",
+    "href": "docs/13-diagnostico-software/slides.html#o-que-a-tela-azul-está-dizendo",
+    "title": "Diagnóstico e Manutenção de Software",
+    "section": "O que a tela azul está dizendo?",
+    "text": "O que a tela azul está dizendo?\n\nCaso 3\n\nBSOD exibe um stop code. Não é aleatório — é endereço."
+  },
+  {
+    "objectID": "docs/13-diagnostico-software/slides.html#bsod-fluxo-de-análise",
+    "href": "docs/13-diagnostico-software/slides.html#bsod-fluxo-de-análise",
+    "title": "Diagnóstico e Manutenção de Software",
+    "section": "BSOD: fluxo de análise",
+    "text": "BSOD: fluxo de análise\n\nCaso 3\n\nAnote o código → pesquise → driver recente? reverter → MEMORY_MANAGEMENT? testar RAM (mdsched/MemTest86) → DISM + sfc → chkdsk + SMART → Visualizador de Eventos."
+  },
+  {
+    "objectID": "docs/13-diagnostico-software/slides.html#quando-entregar-para-o-hardware",
+    "href": "docs/13-diagnostico-software/slides.html#quando-entregar-para-o-hardware",
+    "title": "Diagnóstico e Manutenção de Software",
+    "section": "Quando entregar para o hardware?",
+    "text": "Quando entregar para o hardware?\n\nEncaminhamento\n\nAzul persiste com sistema íntegro · SMART ruim · trava fora do SO (POST/memtest) · superaquecimento · defeito igual com outro SO\n→ Diagnóstico físico (aulas de montagem/manutenção)."
+  },
+  {
+    "objectID": "docs/13-diagnostico-software/slides.html#resumo",
+    "href": "docs/13-diagnostico-software/slides.html#resumo",
+    "title": "Diagnóstico e Manutenção de Software",
+    "section": "Resumo",
+    "text": "Resumo\n\nUma variável por vez; antes × depois do boot divide o mundo\nEntrevista + kit nativo do Windows resolvem a maioria\nLentidão, malware e BSOD têm fluxos próprios\nPreventiva: Update, inicialização enxuta, backup, ponto de restauração\nSaber encaminhar também é competência técnica\n\n📖 Material completo da aula"
   }
 ]
