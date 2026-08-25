@@ -79,9 +79,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-date','listing-title','listing-author',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-title-sort'] }],
+      valueNames: ['listing-seq','listing-title',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-title-sort'] }],
       
-      searchColumns: ["listing-date","listing-title","listing-author"],
+      searchColumns: ["listing-title","listing-author"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -378,17 +378,8 @@ window.Quarto = {
     <select id="listing-listing-sort" class="form-select" aria-label="Ordenar por" onchange="window['quarto-listings']['listing-listing'].sort(this.options[this.selectedIndex].value, { order: this.options[this.selectedIndex].getAttribute('data-direction')})">
       <option value="" disabled="" selected="" hidden="">Ordenar por</option>
       <option value="index" data-direction="asc">Padrão</option>
-      <option value="listing-date-sort" data-direction="asc">
-        Data - Mais antigo
-      </option>
-      <option value="listing-date-sort" data-direction="desc">
-        Data - O mais novo
-      </option>
       <option value="listing-title-sort" data-direction="asc">
         Título
-      </option>
-      <option value="listing-author" data-direction="asc">
-        Autor
       </option>
     </select>
   </div>
@@ -402,212 +393,163 @@ window.Quarto = {
 <tr>
 
 <th>
-<a class="sort" data-sort="listing-date-sort" onclick="if (this.classList.contains('sort-asc')) { this.classList.add('sort-desc'); this.classList.remove('sort-asc') } else { this.classList.add('sort-asc'); this.classList.remove('sort-desc')} return false;">Data</a>
+seq
 </th>
 
 <th>
 <a class="sort" data-sort="listing-title-sort" onclick="if (this.classList.contains('sort-asc')) { this.classList.add('sort-desc'); this.classList.remove('sort-asc') } else { this.classList.add('sort-asc'); this.classList.remove('sort-desc')} return false;">Título</a>
 </th>
 
-<th>
-<a class="sort" data-sort="listing-author" onclick="if (this.classList.contains('sort-asc')) { this.classList.add('sort-desc'); this.classList.remove('sort-asc') } else { this.classList.add('sort-asc'); this.classList.remove('sort-desc')} return false;">Autor</a>
-</th>
-
 </tr>
 </thead>
 <tbody class="list">
 
-<tr data-index="0" data-listing-date-sort="1787630400000" data-listing-file-modified-sort="1787684179280" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="51" data-listing-title-sort="Métodos para Organização dos Estudos" data-listing-filename-sort="index.qmd">
+<tr data-index="0" data-listing-file-modified-sort="1787689493919" data-listing-reading-time-sort="1" data-listing-word-count-sort="51" data-listing-title-sort="Métodos para Organização dos Estudos" data-listing-filename-sort="index.qmd">
 <td>
-<span class="listing-date">25 de ago. de 2026</span>
+<span class="listing-seq">#1</span>
 </td>
 <td>
 <a href="../docs/08-metodos-estudo/index.html" class="title listing-title">Métodos para Organização dos Estudos</a>
 </td>
-<td>
-<span class="listing-author">&nbsp;</span>
-</td>
 
 </tr>
 
-<tr data-index="1" data-listing-date-sort="1787630400000" data-listing-file-modified-sort="1787684179280" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="59" data-listing-title-sort="Funcionamento Básico dos Sistemas Computacionais" data-listing-filename-sort="index.qmd">
+<tr data-index="1" data-listing-file-modified-sort="1787689493919" data-listing-reading-time-sort="1" data-listing-word-count-sort="59" data-listing-title-sort="Funcionamento Básico dos Sistemas Computacionais" data-listing-filename-sort="index.qmd">
 <td>
-<span class="listing-date">25 de ago. de 2026</span>
+<span class="listing-seq">#2</span>
 </td>
 <td>
 <a href="../docs/09-funcionamento-basico/index.html" class="title listing-title">Funcionamento Básico dos Sistemas Computacionais</a>
 </td>
+
+</tr>
+
+<tr data-index="2" data-listing-file-modified-sort="1787689493919" data-listing-reading-time-sort="1" data-listing-word-count-sort="10" data-listing-title-sort="Placa-mãe" data-listing-filename-sort="index.qmd">
 <td>
-<span class="listing-author">&nbsp;</span>
+<span class="listing-seq">#3</span>
+</td>
+<td>
+<a href="../docs/01-placa-mae/index.html" class="title listing-title">Placa-mãe</a>
 </td>
 
 </tr>
 
-<tr data-index="2" data-listing-date-sort="1787630400000" data-listing-file-modified-sort="1787684179281" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="10" data-listing-title-sort="Aula 13 — Placa-mãe" data-listing-filename-sort="index.qmd">
+<tr data-index="3" data-listing-file-modified-sort="1787689493920" data-listing-reading-time-sort="1" data-listing-word-count-sort="10" data-listing-title-sort="Processadores" data-listing-filename-sort="index.qmd">
 <td>
-<span class="listing-date">25 de ago. de 2026</span>
+<span class="listing-seq">#4</span>
 </td>
 <td>
-<a href="../docs/01-placa-mae/index.html" class="title listing-title">Aula 13 — Placa-mãe</a>
-</td>
-<td>
-<span class="listing-author">&nbsp;</span>
+<a href="../docs/02-processadores/index.html" class="title listing-title">Processadores</a>
 </td>
 
 </tr>
 
-<tr data-index="3" data-listing-date-sort="1787630400000" data-listing-file-modified-sort="1787684179281" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="10" data-listing-title-sort="Aula 14–15 — Processadores" data-listing-filename-sort="index.qmd">
+<tr data-index="4" data-listing-file-modified-sort="1787689493920" data-listing-reading-time-sort="1" data-listing-word-count-sort="52" data-listing-title-sort="Memória RAM" data-listing-filename-sort="index.qmd">
 <td>
-<span class="listing-date">25 de ago. de 2026</span>
-</td>
-<td>
-<a href="../docs/02-processadores/index.html" class="title listing-title">Aula 14–15 — Processadores</a>
-</td>
-<td>
-<span class="listing-author">&nbsp;</span>
-</td>
-
-</tr>
-
-<tr data-index="4" data-listing-date-sort="1787630400000" data-listing-file-modified-sort="1787684179281" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="52" data-listing-title-sort="Memória RAM" data-listing-filename-sort="index.qmd">
-<td>
-<span class="listing-date">25 de ago. de 2026</span>
+<span class="listing-seq">#5</span>
 </td>
 <td>
 <a href="../docs/04-memoria-ram/index.html" class="title listing-title">Memória RAM</a>
 </td>
-<td>
-<span class="listing-author">&nbsp;</span>
-</td>
 
 </tr>
 
-<tr data-index="5" data-listing-date-sort="1787630400000" data-listing-file-modified-sort="1787684179282" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="52" data-listing-title-sort="Barramentos" data-listing-filename-sort="index.qmd">
+<tr data-index="5" data-listing-file-modified-sort="1787689493920" data-listing-reading-time-sort="1" data-listing-word-count-sort="52" data-listing-title-sort="Barramentos" data-listing-filename-sort="index.qmd">
 <td>
-<span class="listing-date">25 de ago. de 2026</span>
+<span class="listing-seq">#6</span>
 </td>
 <td>
 <a href="../docs/05-barramentos/index.html" class="title listing-title">Barramentos</a>
 </td>
+
+</tr>
+
+<tr data-index="6" data-listing-file-modified-sort="1787689493920" data-listing-reading-time-sort="1" data-listing-word-count-sort="10" data-listing-title-sort="Armazenamento secundário" data-listing-filename-sort="index.qmd">
 <td>
-<span class="listing-author">&nbsp;</span>
+<span class="listing-seq">#7</span>
+</td>
+<td>
+<a href="../docs/03-discos-secundarios/index.html" class="title listing-title">Armazenamento secundário</a>
 </td>
 
 </tr>
 
-<tr data-index="6" data-listing-date-sort="1787630400000" data-listing-file-modified-sort="1787684179282" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="10" data-listing-title-sort="Aula 16 — Armazenamento secundário" data-listing-filename-sort="index.qmd">
+<tr data-index="7" data-listing-file-modified-sort="1787689493921" data-listing-reading-time-sort="1" data-listing-word-count-sort="52" data-listing-title-sort="Particionamento, Sistemas de Arquivos e Formatação" data-listing-filename-sort="index.qmd">
 <td>
-<span class="listing-date">25 de ago. de 2026</span>
-</td>
-<td>
-<a href="../docs/03-discos-secundarios/index.html" class="title listing-title">Aula 16 — Armazenamento secundário</a>
-</td>
-<td>
-<span class="listing-author">&nbsp;</span>
-</td>
-
-</tr>
-
-<tr data-index="7" data-listing-date-sort="1787630400000" data-listing-file-modified-sort="1787684179283" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="52" data-listing-title-sort="Particionamento, Sistemas de Arquivos e Formatação" data-listing-filename-sort="index.qmd">
-<td>
-<span class="listing-date">25 de ago. de 2026</span>
+<span class="listing-seq">#8</span>
 </td>
 <td>
 <a href="../docs/10-particionamento/index.html" class="title listing-title">Particionamento, Sistemas de Arquivos e Formatação</a>
 </td>
-<td>
-<span class="listing-author">&nbsp;</span>
-</td>
 
 </tr>
 
-<tr data-index="8" data-listing-date-sort="1787630400000" data-listing-file-modified-sort="1787684179284" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="61" data-listing-title-sort="Montagem e Manutenção de Microcomputadores" data-listing-filename-sort="index.qmd">
+<tr data-index="8" data-listing-file-modified-sort="1787689493921" data-listing-reading-time-sort="1" data-listing-word-count-sort="61" data-listing-title-sort="Montagem e Manutenção de Microcomputadores" data-listing-filename-sort="index.qmd">
 <td>
-<span class="listing-date">25 de ago. de 2026</span>
+<span class="listing-seq">#9</span>
 </td>
 <td>
 <a href="../docs/06-montagem-manutencao/index.html" class="title listing-title">Montagem e Manutenção de Microcomputadores</a>
 </td>
-<td>
-<span class="listing-author">&nbsp;</span>
-</td>
 
 </tr>
 
-<tr data-index="9" data-listing-date-sort="1787630400000" data-listing-file-modified-sort="1787684179284" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="62" data-listing-title-sort="Setup: Firmware, POST e UEFI" data-listing-filename-sort="index.qmd">
+<tr data-index="9" data-listing-file-modified-sort="1787689493921" data-listing-reading-time-sort="1" data-listing-word-count-sort="62" data-listing-title-sort="Setup: Firmware, POST e UEFI" data-listing-filename-sort="index.qmd">
 <td>
-<span class="listing-date">25 de ago. de 2026</span>
+<span class="listing-seq">#10</span>
 </td>
 <td>
 <a href="../docs/07-setup/index.html" class="title listing-title">Setup: Firmware, POST e UEFI</a>
 </td>
-<td>
-<span class="listing-author">&nbsp;</span>
-</td>
 
 </tr>
 
-<tr data-index="10" data-listing-date-sort="1787630400000" data-listing-file-modified-sort="1787684179285" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="42" data-listing-title-sort="Instalação do Windows" data-listing-filename-sort="index.qmd">
+<tr data-index="10" data-listing-file-modified-sort="1787689493921" data-listing-reading-time-sort="1" data-listing-word-count-sort="42" data-listing-title-sort="Instalação do Windows" data-listing-filename-sort="index.qmd">
 <td>
-<span class="listing-date">25 de ago. de 2026</span>
+<span class="listing-seq">#11</span>
 </td>
 <td>
 <a href="../docs/11-instalacao-windows/index.html" class="title listing-title">Instalação do Windows</a>
 </td>
-<td>
-<span class="listing-author">&nbsp;</span>
-</td>
 
 </tr>
 
-<tr data-index="11" data-listing-date-sort="1787630400000" data-listing-file-modified-sort="1787684179285" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="54" data-listing-title-sort="Drivers e Instalação de Aplicativos" data-listing-filename-sort="index.qmd">
+<tr data-index="11" data-listing-file-modified-sort="1787689493922" data-listing-reading-time-sort="1" data-listing-word-count-sort="54" data-listing-title-sort="Drivers e Instalação de Aplicativos" data-listing-filename-sort="index.qmd">
 <td>
-<span class="listing-date">25 de ago. de 2026</span>
+<span class="listing-seq">#12</span>
 </td>
 <td>
 <a href="../docs/12-drivers-aplicativos/index.html" class="title listing-title">Drivers e Instalação de Aplicativos</a>
 </td>
-<td>
-<span class="listing-author">&nbsp;</span>
-</td>
 
 </tr>
 
-<tr data-index="12" data-listing-date-sort="1787630400000" data-listing-file-modified-sort="1787684179286" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="56" data-listing-title-sort="Diagnóstico e Manutenção de Software" data-listing-filename-sort="index.qmd">
+<tr data-index="12" data-listing-file-modified-sort="1787689493922" data-listing-reading-time-sort="1" data-listing-word-count-sort="56" data-listing-title-sort="Diagnóstico e Manutenção de Software" data-listing-filename-sort="index.qmd">
 <td>
-<span class="listing-date">25 de ago. de 2026</span>
+<span class="listing-seq">#13</span>
 </td>
 <td>
 <a href="../docs/13-diagnostico-software/index.html" class="title listing-title">Diagnóstico e Manutenção de Software</a>
 </td>
-<td>
-<span class="listing-author">&nbsp;</span>
-</td>
 
 </tr>
 
-<tr data-index="13" data-listing-date-sort="1787630400000" data-listing-file-modified-sort="1787684179286" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="165" data-listing-title-sort="Mapa Mental do Computador" data-listing-filename-sort="index.qmd">
+<tr data-index="13" data-listing-file-modified-sort="1787689493922" data-listing-reading-time-sort="1" data-listing-word-count-sort="165" data-listing-title-sort="Mapa Mental do Computador" data-listing-filename-sort="index.qmd">
 <td>
-<span class="listing-date">25 de ago. de 2026</span>
+<span class="listing-seq">#14</span>
 </td>
 <td>
 <a href="../docs/mapa-mental/index.html" class="title listing-title">Mapa Mental do Computador</a>
 </td>
-<td>
-<span class="listing-author">&nbsp;</span>
-</td>
 
 </tr>
 
-<tr data-index="14" data-listing-date-sort="1787630400000" data-listing-file-modified-sort="1787684179287" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="45" data-listing-title-sort="Simulador de Diagnóstico" data-listing-filename-sort="index.qmd">
+<tr data-index="14" data-listing-file-modified-sort="1787689493922" data-listing-reading-time-sort="1" data-listing-word-count-sort="45" data-listing-title-sort="Simulador de Diagnóstico" data-listing-filename-sort="index.qmd">
 <td>
-<span class="listing-date">25 de ago. de 2026</span>
+<span class="listing-seq">#15</span>
 </td>
 <td>
 <a href="../docs/14-diagnostico-casos/index.html" class="title listing-title">Simulador de Diagnóstico</a>
-</td>
-<td>
-<span class="listing-author">&nbsp;</span>
 </td>
 
 </tr>

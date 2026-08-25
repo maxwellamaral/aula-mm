@@ -583,140 +583,140 @@
   {
     "objectID": "docs/03-discos-secundarios/index.html",
     "href": "docs/03-discos-secundarios/index.html",
-    "title": "Aula 16 — Armazenamento secundário",
+    "title": "Armazenamento secundário",
     "section": "",
     "text": "Material da aula\n\n\n\n\n🖥️ Visualizar apresentação de slides"
   },
   {
     "objectID": "docs/03-discos-secundarios/index.html#histórico",
     "href": "docs/03-discos-secundarios/index.html#histórico",
-    "title": "Aula 16 — Armazenamento secundário",
+    "title": "Armazenamento secundário",
     "section": "Histórico",
     "text": "Histórico\nO primeiro disco rígido foi construído pela IBM e lançado em 16/09/1957: o 305 RAMAC (Random Access Method of Accounting and Control). Eram 50 discos magnéticos com 50.000 setores, cada um suportando 100 caracteres — 5 MB de capacidade em um conjunto de 1,5 m de comprimento, 1,7 m de largura e 73 cm de altura.\nEm 1973, a IBM lançou o modelo 3340 Winchester (dois pratos de 30 MB, tempo de acesso de 30 ms) — origem do termo “30/30 Winchester”, usado antigamente para designar HDDs de qualquer espécie. No início dos anos 1980, discos de 10 MB custavam quase US$ 2.000.\nFonte: Wikipédia — Unidade de disco rígido."
   },
   {
     "objectID": "docs/03-discos-secundarios/index.html#tipos-de-armazenamento-secundário",
     "href": "docs/03-discos-secundarios/index.html#tipos-de-armazenamento-secundário",
-    "title": "Aula 16 — Armazenamento secundário",
+    "title": "Armazenamento secundário",
     "section": "Tipos de armazenamento secundário",
     "text": "Tipos de armazenamento secundário\n\nDisco rígido — HDD (Hard Disk Drive), antigamente “Winchester”;\nSSD (Solid State Drive);\nPen-drive;\nCartão de memória (memory card)."
   },
   {
     "objectID": "docs/03-discos-secundarios/index.html#disco-rígido-hdd",
     "href": "docs/03-discos-secundarios/index.html#disco-rígido-hdd",
-    "title": "Aula 16 — Armazenamento secundário",
+    "title": "Armazenamento secundário",
     "section": "Disco rígido (HDD)",
     "text": "Disco rígido (HDD)\nÉ a memória de massa do sistema: guarda grandes quantidades de dados de forma não volátil. Na manutenção de computadores é preciso aprender: montagem, manutenção e recuperação de dados.\n\nFuncionamento interno\n\nVelocidades de rotação típicas: 5.400 RPM e 7.200 RPM;\nO disco é lacrado — não devemos abri-lo. Como resumiu Gabriel Torres (2001): com uma velocidade tão alta, uma simples partícula de poeira equivaleria a uma grande explosão se em contato com a superfície magnética;\nAs cabeças de leitura/gravação “voam” sobre uma camada de ar; o contato marcava o disco e causava perda de dados;\nAo desligar, as cabeças vão para a posição de estacionamento (parking), longe dos setores críticos (MBR, setor de boot).\n\n\n\nGeometria do HDD\n\nSetor: menor divisão física, quase sempre 512 bytes (2.048 em CD-ROMs);\nCluster: menor parte reconhecida pelo sistema operacional, formada por um ou mais setores; um arquivo maior que o cluster é distribuído em vários, e um cluster não pode pertencer a mais de um arquivo;\nTrilha: conjunto de setores; cilindro: conjunto de trilhas “iguais” (o cilindro 0 contém todas as trilhas 0);\nSetor de boot / MBR: no primeiro setor está o Master Boot Record — informações da tabela de partição e do carregamento do sistema. É lido pelo BIOS no bootstrap; o restante da trilha 0 fica vazio como área de proteção (onde alguns vírus de boot se alojavam).\n\n\n\nCapacidade: por que “546 MB” não são 546 MiB?\nExemplo do material original — HD Maxtor 7546 AV, manual: 1.060 cilindros × 16 cabeças × 63 setores × 512 B = 547.061.760 B. Dividindo por 1.024 duas vezes: 521,71 MiB.\nPor isso as medidas em frações de 1.024 são chamadas de medidas binárias (B, KiB, MiB, GiB) — e explicam a diferença entre o que a embalagem promete (decimais) e o que o sistema operacional mostra (binárias)."
   },
   {
     "objectID": "docs/03-discos-secundarios/index.html#ssd-solid-state-drive",
     "href": "docs/03-discos-secundarios/index.html#ssd-solid-state-drive",
-    "title": "Aula 16 — Armazenamento secundário",
+    "title": "Armazenamento secundário",
     "section": "SSD (Solid State Drive)",
     "text": "SSD (Solid State Drive)\nUsa memória flash (tecnologia de pendrives e cartões).\nVantagens (do material original, com preços de 2023):\n\nTempo de acesso muito menor que meios magnéticos/ópticos;\nSem partes móveis: silencioso e resistente a choques — crítico em portáteis;\nMais leve e com consumo reduzido;\nOpera em temperaturas maiores (cerca de 70 °C);\nLargura de banda superior — leituras de até 5.500 MB/s;\nPreço compatível em capacidades menores (SSD 1 TB ≈ R$ 260 / HDD 1 TB ≈ R$ 280).\n\nDesvantagens: vida útil menor que HDDs; mais lentos que DRAM; caros em capacidades grandes (SSD 4 TB ≈ R$ 1.600 / HDD 4 TB ≈ R$ 420).\n\nFormatos e interfaces\n\n\n\n\n\n\n\nFormato\nCaracterística\n\n\n\n\n2,5”\nForma similar ao HDD, conexão por cabos SATA\n\n\nM.2\nTornou-se o padrão; vários comprimentos (2242/2260/2280…)\n\n\nmSATA\nVersão mini do SSD SATA para espaços reduzidos\n\n\nU.2\nAparência de drive 2,5” mais grosso; dados via PCIe\n\n\n\n\n\n\nInterface\nCaracterística\n\n\n\n\nSATA\nEconômica e comum; bom desempenho para uso geral\n\n\nNVMe (via PCIe)\nDe 3 a 10× mais rápida que o SSD SATA"
   },
   {
     "objectID": "docs/03-discos-secundarios/index.html#manutenção-preventiva-de-discos",
     "href": "docs/03-discos-secundarios/index.html#manutenção-preventiva-de-discos",
-    "title": "Aula 16 — Armazenamento secundário",
+    "title": "Armazenamento secundário",
     "section": "Manutenção preventiva de discos",
     "text": "Manutenção preventiva de discos\n\nDesfragmentação (HDDs): reorganiza fragmentos de arquivos; no Windows, o utilitário padrão cuida disso — em SSDs não se desfragmenta (o SO executa otimizações próprias, como o comando TRIM);\nVerificação de erros (chkdsk no Windows);\nAnálise de estado/SMART: ferramentas como SmartHDD e HDDScan avaliam a condição de cada disco e alertam para pré-emergência, degradação, garantia expirando ou temperatura acima do recomendado.\n\n\n\n\n\n\n\nEm breve (conforme o deck original)\n\n\n\nO deck original marca o tópico Formatação como “em breve” — ele será tratado na aula de particionamento, sistemas de arquivos e formatação (Aula 19 do plano)."
   },
   {
     "objectID": "docs/03-discos-secundarios/index.html#acervo-visual-do-deck-original",
     "href": "docs/03-discos-secundarios/index.html#acervo-visual-do-deck-original",
-    "title": "Aula 16 — Armazenamento secundário",
+    "title": "Armazenamento secundário",
     "section": "Acervo visual do deck original",
     "text": "Acervo visual do deck original\nImagens do deck Armazenamento secundário selecionadas na curadoria. Clique para ampliar.\n  \n  \n  \n  \n  \n  \n\n\n\nmanutenção\n\n\n\nLegendas\n\nSlide 2 — imagem do deck original\nSlide 3 — Histórico O primeiro disco rígido foi construído pela IBM em 1956 , e foi lançado…\nSlide 4 — Histórico\nSlide 7 — Disco Rígido (HDD) É o componente mais importante de um sistema computacional!!!\nSlide 8 — Funcionamento interno de um HDD\nSlide 13 — Geometria do HDD No setor de boot é registrado onde o sistema operacional está…\nSlide 16 — Solid-state Drive ( SSD ) Parte interna do SSD 840 EVO (Foto: Divulgação/Samsung)\nSlide 19 — Solid-state Drive (SSD) Tipos conforme o formato 2,5 polegadas Forma similar aos…\nSlide 20 — Solid-state Drive (SSD) Tipos conforme o formato mSATA mSATA ou mini-SATA , se…\nSlide 22 — Identificação de especificações técnicas com auxílio de software\nSlide 24 — Manutenção preventiva\nSlide 25 — Manutenção preventiva\nSlide 26 — Manutenção preventiva Desfragmentação de arquivos\nSlide 27 — Manutenção preventive Desfragmentação no Windows\nSlide 28 — Manutenção preventiva Verificação de erros de disco\nSlide 30 — Manutenção preventiva Análise de estado Analisa a condição de cada disco no sistema.\nSlide 31 — Manutenção preventiva Análise de estado Analisa a condição de cada disco no sistema.\nSlide 32 — Manutenção preventiva Análise de estado Analisa a condição de cada disco no sistema.\nSlide 33 — Manutenção preventiva Análise de estado Analisa a condição de cada disco no sistema."
   },
   {
     "objectID": "docs/02-processadores/index.html",
     "href": "docs/02-processadores/index.html",
-    "title": "Aula 14–15 — Processadores",
+    "title": "Processadores",
     "section": "",
     "text": "Material da aula\n\n\n\n\n🖥️ Visualizar apresentação de slides"
   },
   {
     "objectID": "docs/02-processadores/index.html#o-que-é-um-processador",
     "href": "docs/02-processadores/index.html#o-que-é-um-processador",
-    "title": "Aula 14–15 — Processadores",
+    "title": "Processadores",
     "section": "O que é um processador",
     "text": "O que é um processador\nO processador é um chip de silício, pouco maior que uma unha de bebê, ligado aos pontos de contato por fios de ouro. É um circuito integrado que realiza as funções de cálculo e tomada de decisão de um computador: aceita dados digitais como entrada, processa-os de acordo com as instruções armazenadas em sua memória e fornece resultados como saída.\nMicroprocessadores operam com números e símbolos representados no sistema binário.\n\nFabricação\nO microprocessador é formado por uma camada chamada mesa epitaxial de silício, trabalhada de modo a formar um cristal de extrema pureza, laminado até espessura mínima, mascarado por processo fotográfico e dopado pela exposição a altas temperaturas em fornos com misturas gasosas de impurezas. O processo se repete tantas vezes quanto necessário para formar a microarquitetura do componente.\n\n\nComponentes internos\n\nULA — Unidade Lógica e Aritmética: cálculos e comparações;\nUnidade de controle — orquestra a execução das instruções;\nRegistradores — memória interna de altíssima velocidade;\nUnidade de gerenciamento de memória (MMU);\nUnidade de ponto flutuante (FPU) — números com casas decimais."
   },
   {
     "objectID": "docs/02-processadores/index.html#evolução-de-1974-aos-dias-atuais",
     "href": "docs/02-processadores/index.html#evolução-de-1974-aos-dias-atuais",
-    "title": "Aula 14–15 — Processadores",
+    "title": "Processadores",
     "section": "Evolução: de 1974 aos dias atuais",
     "text": "Evolução: de 1974 aos dias atuais\nA evolução dos processadores Intel ilustra a Lei de Moore na prática:\n\n\n\nNome\nAno\nTransistores\nClock\nDados\n\n\n\n\n8080\n1974\n6.000\n2 MHz\n8 bits\n\n\n8088\n1979\n29.000\n5 MHz\n16/8 bits\n\n\n80286\n1982\n134.000\n6 MHz\n16 bits\n\n\n80386\n1985\n275.000\n16 MHz\n32 bits\n\n\n80486\n1989\n1,2 mi\n25 MHz\n32 bits\n\n\nPentium\n1993\n3,1 mi\n60 MHz\n32/64 bits\n\n\nPentium II\n1997\n7,5 mi\n233 MHz\n32/64 bits\n\n\nPentium III\n1999\n9,5 mi\n450 MHz\n32/64 bits\n\n\nPentium 4\n2000\n42 mi\n1,5 GHz\n32/64 bits\n\n\nCore 2 Duo\n2007\n820 mi\n3 GHz\n64 bits\n\n\nCore i7\n2008\n731 mi\n2,66–3,2 GHz\n64 bits\n\n\n\nFontes: The Intel Microprocessor Quick Reference Guide; TechTudo.\n\n\n\n\n\n\nObserve a trajetória — e o ponto de virada\n\n\n\nDe 6.000 para centenas de milhões de transistores em pouco mais de três décadas. Note também que, a partir de meados dos anos 2000, o ganho passou a vir menos de saltos gigantes de clock (limitados pelo consumo térmico) e mais de múltiplos núcleos, caches maiores e eficiência por watt."
   },
   {
     "objectID": "docs/02-processadores/index.html#famílias-intel-visão-do-material-original",
     "href": "docs/02-processadores/index.html#famílias-intel-visão-do-material-original",
-    "title": "Aula 14–15 — Processadores",
+    "title": "Processadores",
     "section": "Famílias Intel (visão do material original)",
     "text": "Famílias Intel (visão do material original)\nO material original da disciplina descreve as famílias i3/i5/i7/i9 assim:\n\n\n\n\n\n\n\nFamília\nFoco no material original\n\n\n\n\ni3\nTarefas do dia a dia, melhor custo-benefício; hyperthreading\n\n\ni5\nAlto desempenho para jogos e edição; TurboBoost\n\n\ni7\nMáximo desempenho da família Core; mais cache L3\n\n\ni9\nWorkstations, engenharia, edição 4K, entusiastas\n\n\n\n\n\n\n\n\n\nContextualização (estado atual)\n\n\n\nEssas descrições refletem gerações específicas e não devem ser tomadas como regras gerais de hoje. Nas gerações recentes a Intel reorganizou as linhas: os sufixos mudaram de significado, os Core Ultra ( série 1/2/…) convivem com Core i3–i9, e a hierarquia de núcleos passou a combinar P-cores (desempenho) e E-cores (eficiência) com thread director. Ao avaliar um processador hoje, olhe geração, núcleos P/E, TDP, cache e plataforma — não apenas a “família”.\n\n\n\nSufixos de identificação (material original)\nK unlocked (overclock) · G vídeo integrada · U ultra baixo consumo · T otimizado em energia · H gráficos de alto desempenho · Y extremamente baixo consumo · Q quad-core · M mobile · C/R variantes com vídeo integrada · S otimizado para performance · X Extreme Edition.\n\n\n\n\n\n\nContextualização\n\n\n\nAlguns sufixos acima pertencem a gerações passadas (M, C, R, Y já não são usados). Os que você ainda encontrará em campo: K (desbloqueado), F (sem vídeo integrada), H/HX (notebooks de desempenho), U/P (notebooks eficientes), T (desktops de baixo consumo), G (APUs AMD com gráficos fortes) e X/XE (entusiasta AMD)."
   },
   {
     "objectID": "docs/02-processadores/index.html#identificação-de-especificações",
     "href": "docs/02-processadores/index.html#identificação-de-especificações",
-    "title": "Aula 14–15 — Processadores",
+    "title": "Processadores",
     "section": "Identificação de especificações",
     "text": "Identificação de especificações\nA metodologia é a mesma estudada na aula de placa-mãe, agora aplicada ao processador:\nCom software (sistema funcionando): HWiNFO e CPU-Z revelam modelo, frequência atual, núcleos/threads, caches e socket.\nSem software (sistema não inicia): identificação visual da serigrafia do processador (quando acessível) ou da placa-mãe — e consulta à página do fabricante. No exemplo da GA-945GCM-S2L, a página de especificações informa o suporte a Intel Core 2, Pentium D e Pentium 4 com soquete LGA 775 (Gigabyte GA-945GCM-S2L)."
   },
   {
     "objectID": "docs/02-processadores/index.html#acervo-visual-do-deck-original",
     "href": "docs/02-processadores/index.html#acervo-visual-do-deck-original",
-    "title": "Aula 14–15 — Processadores",
+    "title": "Processadores",
     "section": "Acervo visual do deck original",
     "text": "Acervo visual do deck original\nImagens do deck Processadores selecionadas na curadoria. Clique para ampliar.\n  \n  \n  \n  \n  \n  \n\nLegendas\n\nSlide 2 — imagem do deck original\nSlide 3 — Processador Chip de silício, pouco maior que uma unha de bebê, é ligado aos…\nSlide 4 — imagem do deck original\nSlide 5 — imagem do deck original\nSlide 6 — imagem do deck original\nSlide 7 — Memória ROM de 1024 bits Memória para leitura e gravação (RAM) Controladora…\nSlide 8 — 1 2 3 4 Fonte: Entenda o Computador: microchips e microcomputadores.\nSlide 12 — Evolução dos processadores Intel Nome Data Transistores Mícrons Velocidade do…\nSlide 19 — Arquitetura básica (PC) Disponível em…\nSlide 20 — Arquitetura básica (smartphone) Imagem de placa-mãe Samsung Galaxy S8\nSlide 21 — Arquitetura básica (smartphone) Imagem de placa-mãe Raspberry Pi 3B\nSlide 22 — Especificações técnicas (mercado) Placa Mae Asus ROG Crosshair VIII Formula, X570…\nSlide 25 — Identificação de especificações técnicas com auxílio de software\nSlide 26 — Identificação de especificações técnicas com auxílio de software Marca e modelo…\nSlide 27 — Identificação de especificações técnicas com auxílio de software\nSlide 31 — Identificação de especificações técnicas sem auxílio de software\nSlide 32 — Identificação de especificações técnicas sem auxílio de software Suporte ao…\nSlide 33 — Preços (2021) Ver mais em processador intel - Google Shopping"
   },
   {
     "objectID": "docs/01-placa-mae/index.html",
     "href": "docs/01-placa-mae/index.html",
-    "title": "Aula 13 — Placa-mãe",
+    "title": "Placa-mãe",
     "section": "",
     "text": "Material da aula\n\n\n\n\n🖥️ Visualizar apresentação de slides"
   },
   {
     "objectID": "docs/01-placa-mae/index.html#fundamentos",
     "href": "docs/01-placa-mae/index.html#fundamentos",
-    "title": "Aula 13 — Placa-mãe",
+    "title": "Placa-mãe",
     "section": "Fundamentos",
     "text": "Fundamentos\nO processador, as memórias RAM, a placa de vídeo e os demais componentes são conectados na placa-mãe. Por concentrar as interligações entre todos eles, ela influencia o desempenho do sistema como um todo.\nTodos os dispositivos computacionais possuem placa-mãe: PCs, smartphones, consoles de jogos, smartwatches, smart TVs e tablets. Nelas existem espaços reservados para processador(es), slots de expansão (PCI, AGP e PCIe), memória e conectores.\n\n\n\n\n\n\n\nPlaca-mãe de um PC, sem componentes instalados\n\n\n\nArquitetura em outros dispositivos\nO mesmo conceito aparece em plataformas muito diferentes. Compare a integração de uma placa de smartphone com a de um Raspberry Pi:\n\n\n\n\n\n\n\nPlaca de smartphone (Galaxy S8)\nPlaca Raspberry Pi 3B\n\n\n\n\nComponentes soldados, altíssima integração\nSoC com periféricos integrados, GPIO exposto"
   },
   {
     "objectID": "docs/01-placa-mae/index.html#o-chipset",
     "href": "docs/01-placa-mae/index.html#o-chipset",
-    "title": "Aula 13 — Placa-mãe",
+    "title": "Placa-mãe",
     "section": "O chipset",
     "text": "O chipset\nO principal componente da placa-mãe é o chipset. Ele apoia e provê suporte ao conjunto de componentes da placa e define suas características: os tipos de componentes que podem ser instalados, a velocidade dos barramentos, o tipo de memória RAM suportada etc.\nPlacas-mãe com chipsets diferentes podem apresentar desempenhos diferentes mesmo com a mesma configuração de demais peças.\nHistoricamente o chipset era dividido em duas pontes:\n\nPonte norte (northbridge): comunicação rápida entre processador, memória RAM e gráficos;\nPonte sul (southbridge): dispositivos de E/S mais lentos — SATA, USB, áudio, rede.\n\n\n\n\n\n\n\nEvolução: onde está a ponte norte hoje?\n\n\n\nNas arquiteturas modernas, as funções da ponte norte foram absorvidas pelo próprio processador (controladora de memória e PCI Express integrados), e a ponte sul sobrou como um único hub — como o PCH da Intel ou o chipset da série AMD. As placas atuais continuam “definidas” por esse chip, mas ele não é mais dividido em duas pontes físicas."
   },
   {
     "objectID": "docs/01-placa-mae/index.html#especificações-técnicas-no-mercado",
     "href": "docs/01-placa-mae/index.html#especificações-técnicas-no-mercado",
-    "title": "Aula 13 — Placa-mãe",
+    "title": "Placa-mãe",
     "section": "Especificações técnicas no mercado",
     "text": "Especificações técnicas no mercado\nSaber ler as especificações é parte central do trabalho do técnico. Como exemplo, a ASUS ROG Crosshair VIII Formula (chipset X570), comercializada em 2020 por R$ 4.995,00:\n\n\n\n\n\nPontos que merecem atenção na leitura das especificações de fabricante:\n\nProcessadores suportados (socket e gerações);\nChipset — define barramentos, portas e recursos disponíveis;\nMemória — tipo, quantidade máxima e canais;\nSlots de expansão — quantos, qual geração de PCIe e largura;\nArmazenamento — portas M.2 (modos SATA/NVMe) e SATA;\nRede, áudio e USB.\n\nUm contraste útil para a prática: a Biostar A320MH usa socket AM4 como a ROG acima, mas com chipset A320 de entrada — mesmo processador, recursos e desempenho bem distintos.\n\nÉ muito importante que o técnico conheça as principais especificações da placa-mãe, principalmente as relacionadas ao desempenho e à possibilidade de configuração. Na dúvida, consulte os buscadores e o site do fabricante."
   },
   {
     "objectID": "docs/01-placa-mae/index.html#identificação-de-hardware",
     "href": "docs/01-placa-mae/index.html#identificação-de-hardware",
-    "title": "Aula 13 — Placa-mãe",
+    "title": "Placa-mãe",
     "section": "Identificação de hardware",
     "text": "Identificação de hardware\nA maior parte das demandas que chega a um técnico está relacionada ao mau funcionamento do software instalado — e frequentemente à falta de drivers. Por isso, antes de suspeitar do hardware, verifique se os drivers estão instalados e atualizados.\nO driver é o “tradutor” que permite ao sistema operacional entender o dispositivo e conversar com ele enviando comandos específicos. Cada sistema operacional tem seu próprio conjunto de drivers.\n\nCom auxílio de software\nQuando o sistema funciona normalmente, extraia as informações com ferramentas dedicadas:\n\nHWiNFO\nCPU-Z\n\nElas revelam marca, modelo e chipset da placa-mãe, além de detalhes de processador e memória — sem abrir o gabinete.\n \n\n\nSem auxílio de software\nQuando o sistema não inicializa, resta a identificação visual: abra o gabinete e localize a serigrafia da placa. Em PCs de marca, o modelo também está no rótulo externo do equipamento.\nNo exemplo abaixo, a serigrafia indica GA-945GCM-S2L — placa da Gigabyte (não confunda com a Intel, cujo logo também pode aparecer nos chips):\n \nCom marca e modelo em mãos, chegue à página de especificações e downloads do fabricante (exemplo real da GA-945GCM-S2L) — é ali que precisamos chegar para baixar o driver correto:"
   },
   {
     "objectID": "docs/01-placa-mae/index.html#instalando-e-atualizando-drivers",
     "href": "docs/01-placa-mae/index.html#instalando-e-atualizando-drivers",
-    "title": "Aula 13 — Placa-mãe",
+    "title": "Placa-mãe",
     "section": "Instalando e atualizando drivers",
     "text": "Instalando e atualizando drivers\n\nCaminho 1 — Instalador do fabricante\n\nCertifique-se de ter encontrado marca e modelo corretos;\nBusque na internet pelas duas informações;\nNa página do fabricante, procure as seções support, drivers;\nIdentifique o sistema operacional de destino e a versão correta do driver;\nBaixe, execute o instalador e reinicie quando solicitado.\n\n\n\nCaminho 2 — Gerenciador de Dispositivos do Windows\nModo automático: botão direito sobre o dispositivo → Atualizar driver → pesquisa automática (requer internet).\nModo manual (quando você já baixou o driver): botão direito → Atualizar driver → Procurar drivers no computador → selecione a pasta dos arquivos extraídos e siga o assistente. Se um candidato não resolver, teste outro da lista até confirmar o funcionamento.\n\n\nUm dispositivo não funciona… e agora?\n\nAbra o Gerenciador de Dispositivos;\nLocalize o dispositivo na árvore e abra Propriedades;\nLeia o status do dispositivo: mensagens como “o sistema interrompeu este dispositivo porque encontrou problemas” indicam falha física ou de driver;\nPrimeiro tente atualizar/reinstalar o driver; persistindo o erro, investigue o hardware (outro slot, outro cabo, outro equipamento equivalente)."
   },
   {
     "objectID": "docs/01-placa-mae/index.html#resumo-da-aula",
     "href": "docs/01-placa-mae/index.html#resumo-da-aula",
-    "title": "Aula 13 — Placa-mãe",
+    "title": "Placa-mãe",
     "section": "Resumo da aula",
     "text": "Resumo da aula\n\nA placa-mãe concentra as interligações do sistema e influencia o desempenho global;\nO chipset define o que a placa aceita: processadores, memória, barramentos e portas;\nNorte/sul descreve a arquitetura histórica; nas placas atuais as funções migram para CPU + PCH;\nLer especificações do fabricante é habilidade essencial do técnico;\nIdentificação de hardware com software (HWiNFO, CPU-Z) ou sem (serigrafia, rótulos);\nDriver é o tradutor entre SO e dispositivo; saiba instalar pelos dois caminhos."
   },
@@ -770,331 +770,331 @@
     "text": "Créditos de conteúdo\nO material desta disciplina foi construído a partir das aulas e apresentações originais do professor, preservando sua estrutura pedagógica, com ampliações e atualizações tecnológicas sinalizadas no próprio texto."
   },
   {
-    "objectID": "docs/01-placa-mae/slides.html#aula-13-placa-mãe",
-    "href": "docs/01-placa-mae/slides.html#aula-13-placa-mãe",
-    "title": "Aula 13 — Placa-mãe",
-    "section": "Aula 13 — Placa-mãe",
-    "text": "Aula 13 — Placa-mãe\nManutenção e Montagem de Computadores\n\n\n\n\n\n📖 Acessar o conteúdo escrito da aula"
+    "objectID": "docs/01-placa-mae/slides.html#placa-mãe",
+    "href": "docs/01-placa-mae/slides.html#placa-mãe",
+    "title": "Placa-mãe",
+    "section": "Placa-mãe",
+    "text": "Placa-mãe\nManutenção e Montagem de Computadores\n\n\n\n\n\n📖 Acessar o conteúdo escrito da aula"
   },
   {
     "objectID": "docs/01-placa-mae/slides.html#o-que-conecta-tudo-dentro-do-computador",
     "href": "docs/01-placa-mae/slides.html#o-que-conecta-tudo-dentro-do-computador",
-    "title": "Aula 13 — Placa-mãe",
+    "title": "Placa-mãe",
     "section": "O que conecta tudo dentro do computador?",
     "text": "O que conecta tudo dentro do computador?\n\nFundamentos\n\nPense no computador como um time: processador, memória, armazenamento…\nQuem concentra as interligações entre todos eles?"
   },
   {
     "objectID": "docs/01-placa-mae/slides.html#placa-mãe-a-base-de-conexão",
     "href": "docs/01-placa-mae/slides.html#placa-mãe-a-base-de-conexão",
-    "title": "Aula 13 — Placa-mãe",
+    "title": "Placa-mãe",
     "section": "Placa-mãe: a base de conexão",
     "text": "Placa-mãe: a base de conexão\n\nFundamentos\n\n\nProcessador, memórias RAM, placa de vídeo e demais componentes conectam-se nela;\nPor concentrar as interligações, influencia o desempenho do sistema inteiro;\nTodo dispositivo computacional tem uma: PCs, smartphones, consoles, smartwatches, smart TVs."
   },
   {
     "objectID": "docs/01-placa-mae/slides.html#arquiteturas-além-do-pc",
     "href": "docs/01-placa-mae/slides.html#arquiteturas-além-do-pc",
-    "title": "Aula 13 — Placa-mãe",
+    "title": "Placa-mãe",
     "section": "Arquiteturas além do PC",
     "text": "Arquiteturas além do PC\n\nFundamentos\n\n \nSmartphone (componentes soldados) · Raspberry Pi 3B (SoC + GPIO)"
   },
   {
     "objectID": "docs/01-placa-mae/slides.html#quem-define-o-que-a-placa-aceita",
     "href": "docs/01-placa-mae/slides.html#quem-define-o-que-a-placa-aceita",
-    "title": "Aula 13 — Placa-mãe",
+    "title": "Placa-mãe",
     "section": "Quem define o que a placa aceita?",
     "text": "Quem define o que a placa aceita?\n\nO chipset\n\nDuas placas com os mesmos componentes podem ter desempenhos diferentes. Qual componente da placa-mãe explica isso?"
   },
   {
     "objectID": "docs/01-placa-mae/slides.html#o-chipset",
     "href": "docs/01-placa-mae/slides.html#o-chipset",
-    "title": "Aula 13 — Placa-mãe",
+    "title": "Placa-mãe",
     "section": "O chipset",
     "text": "O chipset\n\nO chipset\n\n\nPrincipal componente da placa-mãe;\nApoia e provê suporte ao conjunto de componentes;\nDefine: processadores suportados, velocidade dos barramentos, tipo de memória RAM…\n\nPlacas com chipsets diferentes → características e desempenho diferentes."
   },
   {
     "objectID": "docs/01-placa-mae/slides.html#norte-e-sul-a-arquitetura-histórica",
     "href": "docs/01-placa-mae/slides.html#norte-e-sul-a-arquitetura-histórica",
-    "title": "Aula 13 — Placa-mãe",
+    "title": "Placa-mãe",
     "section": "Norte e sul: a arquitetura histórica",
     "text": "Norte e sul: a arquitetura histórica\n\nO chipset\n\n\nPonte norte: caminho rápido — CPU ↔︎ memória ↔︎ gráficos;\nPonte sul: E/S mais lentas — SATA, USB, áudio, rede.\n\nE hoje? As funções da norte foram absorvidas pelo processador; a sul sobrou como um único hub (PCH da Intel / chipset AMD)."
   },
   {
     "objectID": "docs/01-placa-mae/slides.html#como-ler-uma-placa-antes-de-comprar",
     "href": "docs/01-placa-mae/slides.html#como-ler-uma-placa-antes-de-comprar",
-    "title": "Aula 13 — Placa-mãe",
+    "title": "Placa-mãe",
     "section": "Como ler uma placa antes de comprar?",
     "text": "Como ler uma placa antes de comprar?\n\nEspecificações técnicas\n\nVocê tem R$ 5.000 para uma placa-mãe. O que verificar além do preço?"
   },
   {
     "objectID": "docs/01-placa-mae/slides.html#especificações-asus-rog-crosshair-viii-formula",
     "href": "docs/01-placa-mae/slides.html#especificações-asus-rog-crosshair-viii-formula",
-    "title": "Aula 13 — Placa-mãe",
+    "title": "Placa-mãe",
     "section": "Especificações: ASUS ROG Crosshair VIII Formula",
     "text": "Especificações: ASUS ROG Crosshair VIII Formula\n\nEspecificações técnicas\n\nChipset X570 · AM4 · DDR4 — custo em 2020: R$ 4.995,00"
   },
   {
     "objectID": "docs/01-placa-mae/slides.html#o-que-olhar-nas-especificações",
     "href": "docs/01-placa-mae/slides.html#o-que-olhar-nas-especificações",
-    "title": "Aula 13 — Placa-mãe",
+    "title": "Placa-mãe",
     "section": "O que olhar nas especificações",
     "text": "O que olhar nas especificações\n\nEspecificações técnicas\n\n\nProcessadores suportados (socket + gerações)\nChipset → barramentos, portas e recursos\nMemória: tipo, máximo, canais\nSlots PCIe (quantidade, geração, largura)\nArmazenamento: M.2 (SATA/NVMe) e SATA\nRede, áudio, USB\n\nMesmo socket, outra realidade: Biostar A320MH"
   },
   {
     "objectID": "docs/01-placa-mae/slides.html#e-quando-o-problema-é-um-dispositivo-que-não-funciona",
     "href": "docs/01-placa-mae/slides.html#e-quando-o-problema-é-um-dispositivo-que-não-funciona",
-    "title": "Aula 13 — Placa-mãe",
+    "title": "Placa-mãe",
     "section": "E quando o problema é um dispositivo que não funciona?",
     "text": "E quando o problema é um dispositivo que não funciona?\n\nIdentificação e drivers\n\nA maior parte dos chamados de manutenção envolve… hardware ou software?"
   },
   {
     "objectID": "docs/01-placa-mae/slides.html#driver-o-tradutor",
     "href": "docs/01-placa-mae/slides.html#driver-o-tradutor",
-    "title": "Aula 13 — Placa-mãe",
+    "title": "Placa-mãe",
     "section": "Driver: o tradutor",
     "text": "Driver: o tradutor\n\nIdentificação e drivers\n\nA maioria das demandas do técnico envolve mau funcionamento de software — muitas vezes por falta de drivers.\nDriver = tradutor entre sistema operacional e dispositivo.\nCada SO tem seu próprio conjunto de drivers."
   },
   {
     "objectID": "docs/01-placa-mae/slides.html#identificação-com-software",
     "href": "docs/01-placa-mae/slides.html#identificação-com-software",
-    "title": "Aula 13 — Placa-mãe",
+    "title": "Placa-mãe",
     "section": "Identificação COM software",
     "text": "Identificação COM software\n\nIdentificação e drivers\n\nSistema funcionando? Use ferramentas dedicadas:\n\nHWiNFO · CPU-Z\n\nMarca, modelo, chipset — sem abrir o gabinete."
   },
   {
     "objectID": "docs/01-placa-mae/slides.html#identificação-sem-software",
     "href": "docs/01-placa-mae/slides.html#identificação-sem-software",
-    "title": "Aula 13 — Placa-mãe",
+    "title": "Placa-mãe",
     "section": "Identificação SEM software",
     "text": "Identificação SEM software\n\nIdentificação e drivers\n\nSistema não inicia? Identificação visual: abra o gabinete e leia a serigrafia.\n\n\n\n\n\nGA-945GCM-S2L → placa da Gigabyte (não confunda com Intel!)"
   },
   {
     "objectID": "docs/01-placa-mae/slides.html#do-rótulo-ao-driver-correto",
     "href": "docs/01-placa-mae/slides.html#do-rótulo-ao-driver-correto",
-    "title": "Aula 13 — Placa-mãe",
+    "title": "Placa-mãe",
     "section": "Do rótulo ao driver correto",
     "text": "Do rótulo ao driver correto\n\nIdentificação e drivers\n\nSerigrafia → página do fabricante → seção de suporte/downloads"
   },
   {
     "objectID": "docs/01-placa-mae/slides.html#instalandoatualizando-drivers",
     "href": "docs/01-placa-mae/slides.html#instalandoatualizando-drivers",
-    "title": "Aula 13 — Placa-mãe",
+    "title": "Placa-mãe",
     "section": "Instalando/atualizando drivers",
     "text": "Instalando/atualizando drivers\n\nIdentificação e drivers\n\nInstalador do fabricante: identificar marca/modelo → site do fabricante → SO de destino → baixar → instalar → reiniciar.\nGerenciador de Dispositivos: automático (pesquisa online) ou manual (procurar no computador → pasta extraída)."
   },
   {
     "objectID": "docs/01-placa-mae/slides.html#dispositivo-com-problemas-o-método",
     "href": "docs/01-placa-mae/slides.html#dispositivo-com-problemas-o-método",
-    "title": "Aula 13 — Placa-mãe",
+    "title": "Placa-mãe",
     "section": "Dispositivo com problemas: o método",
     "text": "Dispositivo com problemas: o método\n\nIdentificação e drivers\n\n\nGerenciador de Dispositivos → Propriedades\nLer o status do dispositivo\nAtualizar/reinstalar o driver primeiro\nPersistindo: investigar hardware (outro slot, cabo ou equipamento equivalente)"
   },
   {
     "objectID": "docs/01-placa-mae/slides.html#resumo",
     "href": "docs/01-placa-mae/slides.html#resumo",
-    "title": "Aula 13 — Placa-mãe",
+    "title": "Placa-mãe",
     "section": "Resumo",
     "text": "Resumo\n\nPlaca-mãe = base de interligação; influencia todo o sistema\nChipset define processadores, memória, barramentos e portas\nNorte/Sul é histórico; hoje CPU + PCH\nLer especificações é habilidade essencial do técnico\nIdentificação com software (HWiNFO/CPU-Z) ou sem (serigrafia)\nDriver é o tradutor; dois caminhos de instalação\n\n📖 Material completo da aula"
   },
   {
-    "objectID": "docs/02-processadores/slides.html#aula-1415-processadores",
-    "href": "docs/02-processadores/slides.html#aula-1415-processadores",
-    "title": "Aula 14–15 — Processadores",
-    "section": "Aula 14–15 — Processadores",
-    "text": "Aula 14–15 — Processadores\nManutenção e Montagem de Computadores\n📖 Acessar o conteúdo escrito da aula"
+    "objectID": "docs/02-processadores/slides.html#processadores",
+    "href": "docs/02-processadores/slides.html#processadores",
+    "title": "Processadores",
+    "section": "Processadores",
+    "text": "Processadores\nManutenção e Montagem de Computadores\n📖 Acessar o conteúdo escrito da aula"
   },
   {
     "objectID": "docs/02-processadores/slides.html#o-que-faz-o-cérebro-do-computador",
     "href": "docs/02-processadores/slides.html#o-que-faz-o-cérebro-do-computador",
-    "title": "Aula 14–15 — Processadores",
+    "title": "Processadores",
     "section": "O que faz o “cérebro” do computador?",
     "text": "O que faz o “cérebro” do computador?\n\nFundamentos\n\nUm chip de silício menor que seu polegar…\nQuais funções ele realiza dentro do sistema?"
   },
   {
     "objectID": "docs/02-processadores/slides.html#processador-definição",
     "href": "docs/02-processadores/slides.html#processador-definição",
-    "title": "Aula 14–15 — Processadores",
+    "title": "Processadores",
     "section": "Processador: definição",
     "text": "Processador: definição\n\nFundamentos\n\n\nChip de silício ligado por fios de ouro;\nCircuito integrado de cálculo e tomada de decisão;\nAceita dados digitais, processa conforme instruções, devolve resultados;\nOpera no sistema binário."
   },
   {
     "objectID": "docs/02-processadores/slides.html#como-se-fabrica-um-processador",
     "href": "docs/02-processadores/slides.html#como-se-fabrica-um-processador",
-    "title": "Aula 14–15 — Processadores",
+    "title": "Processadores",
     "section": "Como se fabrica um processador?",
     "text": "Como se fabrica um processador?\n\nFundamentos\n\nMesa epitaxial de silício → cristal de pureza extrema → laminação → máscara fotográfica → dopagem em fornos com gases impuros → repetição até formar a microarquitetura."
   },
   {
     "objectID": "docs/02-processadores/slides.html#o-que-existe-dentro-do-processador",
     "href": "docs/02-processadores/slides.html#o-que-existe-dentro-do-processador",
-    "title": "Aula 14–15 — Processadores",
+    "title": "Processadores",
     "section": "O que existe dentro do processador?",
     "text": "O que existe dentro do processador?\n\nComponentes\n\nCálculos, decisões, memória imediata, números quebrados…\nQuais blocos fazem cada papel?"
   },
   {
     "objectID": "docs/02-processadores/slides.html#componentes-internos",
     "href": "docs/02-processadores/slides.html#componentes-internos",
-    "title": "Aula 14–15 — Processadores",
+    "title": "Processadores",
     "section": "Componentes internos",
     "text": "Componentes internos\n\nComponentes\n\n\nULA — cálculo e lógica\nUnidade de controle — orquestra as instruções\nRegistradores — memória interna veloz\nMMU — gerenciamento de memória\nFPU — ponto flutuante (decimais)"
   },
   {
     "objectID": "docs/02-processadores/slides.html#milhões-de-transistores",
     "href": "docs/02-processadores/slides.html#milhões-de-transistores",
-    "title": "Aula 14–15 — Processadores",
+    "title": "Processadores",
     "section": "6.000 → 731 milhões de transistores",
     "text": "6.000 → 731 milhões de transistores\n\nEvolução\n\n\n\n\nAno\nChip\nTransistores\n\n\n\n\n1974\n8080\n6.000\n\n\n1993\nPentium\n3,1 mi\n\n\n2000\nPentium 4\n42 mi\n\n\n2007\nCore 2 Duo\n820 mi\n\n\n2008\nCore i7\n731 mi"
   },
   {
     "objectID": "docs/02-processadores/slides.html#o-ponto-de-virada-da-evolução",
     "href": "docs/02-processadores/slides.html#o-ponto-de-virada-da-evolução",
-    "title": "Aula 14–15 — Processadores",
+    "title": "Processadores",
     "section": "O ponto de virada da evolução",
     "text": "O ponto de virada da evolução\n\nEvolução\n\nAnos 2000: o clock para de crescer livremente (limite térmico).\nO ganho passa a vir de mais núcleos, caches maiores e eficiência por watt — não só de MHz."
   },
   {
     "objectID": "docs/02-processadores/slides.html#i3-i5-i7-i9-o-que-dizia-o-material",
     "href": "docs/02-processadores/slides.html#i3-i5-i7-i9-o-que-dizia-o-material",
-    "title": "Aula 14–15 — Processadores",
+    "title": "Processadores",
     "section": "i3, i5, i7, i9: o que dizia o material?",
     "text": "i3, i5, i7, i9: o que dizia o material?\n\nFamílias Intel\n\n\ni3 — dia a dia, custo-benefício, hyperthreading\ni5 — alto desempenho, TurboBoost\ni7 — topo da família Core, mais cache L3\ni9 — workstations, edição 4K, entusiastas"
   },
   {
     "objectID": "docs/02-processadores/slides.html#essas-regras-ainda-valem-hoje",
     "href": "docs/02-processadores/slides.html#essas-regras-ainda-valem-hoje",
-    "title": "Aula 14–15 — Processadores",
+    "title": "Processadores",
     "section": "Essas regras ainda valem hoje?",
     "text": "Essas regras ainda valem hoje?\n\nFamílias Intel\n\n“i7 é sempre melhor que i5”?\nO que mais você precisa olhar antes de responder?"
   },
   {
     "objectID": "docs/02-processadores/slides.html#contextualização-o-mercado-atual",
     "href": "docs/02-processadores/slides.html#contextualização-o-mercado-atual",
-    "title": "Aula 14–15 — Processadores",
+    "title": "Processadores",
     "section": "Contextualização: o mercado atual",
     "text": "Contextualização: o mercado atual\n\nFamílias Intel\n\n\nHierarquia i3–i9 reflete gerações específicas;\nHoje: linhas Core Ultra convivem com Core i;\nNúcleos P (desempenho) + E (eficiência) com thread director;\nAvalie: geração, núcleos P/E, TDP, cache, plataforma."
   },
   {
     "objectID": "docs/02-processadores/slides.html#decifrando-o-rótulo-sufixos",
     "href": "docs/02-processadores/slides.html#decifrando-o-rótulo-sufixos",
-    "title": "Aula 14–15 — Processadores",
+    "title": "Processadores",
     "section": "Decifrando o rótulo: sufixos",
     "text": "Decifrando o rótulo: sufixos\n\nFamílias Intel\n\nAinda em campo: K overclock · F sem vídeo integrada · H/HX notebook desempenho · U/P notebook eficiente · T baixo consumo · G gráficos fortes · X entusiasta\nLegado: M, C, R, Y (gerações passadas)"
   },
   {
     "objectID": "docs/02-processadores/slides.html#e-quando-o-sistema-não-liga",
     "href": "docs/02-processadores/slides.html#e-quando-o-sistema-não-liga",
-    "title": "Aula 14–15 — Processadores",
+    "title": "Processadores",
     "section": "E quando o sistema não liga?",
     "text": "E quando o sistema não liga?\n\nIdentificação\n\nComo descobrir qual processador a máquina aceita sem ligar o computador?"
   },
   {
     "objectID": "docs/02-processadores/slides.html#identificação-com-e-sem-software",
     "href": "docs/02-processadores/slides.html#identificação-com-e-sem-software",
-    "title": "Aula 14–15 — Processadores",
+    "title": "Processadores",
     "section": "Identificação com e sem software",
     "text": "Identificação com e sem software\n\nIdentificação\n\nCom software: HWiNFO / CPU-Z → modelo, clocks, núcleos, socket.\nSem software: serigrafia + página do fabricante → ex.: GA-945GCM-S2L suporta Core 2/Pentium D/P4, soquete LGA 775."
   },
   {
     "objectID": "docs/02-processadores/slides.html#resumo",
     "href": "docs/02-processadores/slides.html#resumo",
-    "title": "Aula 14–15 — Processadores",
+    "title": "Processadores",
     "section": "Resumo",
     "text": "Resumo\n\nProcessador = cálculo + decisão, em binário, fabricado por dopagem\nULA · controle · registradores · MMU · FPU\nEvolução: de clock para núcleos e eficiência\ni3–i9 = contexto histórico; hoje: geração + P/E cores + plataforma\nSufixos atuais: K, F, H, U, T, G, X\nIdentificação: HWiNFO/CPU-Z ou serigrafia + fabricante\n\n📖 Material completo da aula"
   },
   {
-    "objectID": "docs/03-discos-secundarios/slides.html#aula-16-armazenamento-secundário",
-    "href": "docs/03-discos-secundarios/slides.html#aula-16-armazenamento-secundário",
-    "title": "Aula 16 — Armazenamento secundário",
-    "section": "Aula 16 — Armazenamento secundário",
-    "text": "Aula 16 — Armazenamento secundário\nManutenção e Montagem de Computadores\n📖 Acessar o conteúdo escrito da aula"
+    "objectID": "docs/03-discos-secundarios/slides.html#armazenamento-secundário",
+    "href": "docs/03-discos-secundarios/slides.html#armazenamento-secundário",
+    "title": "Armazenamento secundário",
+    "section": "Armazenamento secundário",
+    "text": "Armazenamento secundário\nManutenção e Montagem de Computadores\n📖 Acessar o conteúdo escrito da aula"
   },
   {
     "objectID": "docs/03-discos-secundarios/slides.html#mb-do-tamanho-de-um-armário",
     "href": "docs/03-discos-secundarios/slides.html#mb-do-tamanho-de-um-armário",
-    "title": "Aula 16 — Armazenamento secundário",
+    "title": "Armazenamento secundário",
     "section": "5 MB do tamanho de um armário?",
     "text": "5 MB do tamanho de um armário?\n\nHistórico\n\n1956: a IBM anuncia um “disco” com 5 MB.\nQuanto custava cada megabyte dele — e o que sobrou dessa era?"
   },
   {
     "objectID": "docs/03-discos-secundarios/slides.html#do-ramac-ao-winchester",
     "href": "docs/03-discos-secundarios/slides.html#do-ramac-ao-winchester",
-    "title": "Aula 16 — Armazenamento secundário",
+    "title": "Armazenamento secundário",
     "section": "Do RAMAC ao Winchester",
     "text": "Do RAMAC ao Winchester\n\nHistórico\n\n\n1957 — IBM 305 RAMAC: 50 discos, 5 MB, 1,5 × 1,7 × 0,73 m\n1973 — IBM 3340 Winchester: 30+30 MB, 30 ms — origem do “30/30”\nAnos 1980: 10 MB custavam ~US$ 2.000"
   },
   {
     "objectID": "docs/03-discos-secundarios/slides.html#o-que-guarda-seus-dados-quando-o-pc-desliga",
     "href": "docs/03-discos-secundarios/slides.html#o-que-guarda-seus-dados-quando-o-pc-desliga",
-    "title": "Aula 16 — Armazenamento secundário",
+    "title": "Armazenamento secundário",
     "section": "O que guarda seus dados quando o PC desliga?",
     "text": "O que guarda seus dados quando o PC desliga?\n\nTipos\n\nRAM perde tudo ao desligar. Quem assume o papel de guardar?"
   },
   {
     "objectID": "docs/03-discos-secundarios/slides.html#tipos-de-armazenamento-secundário",
     "href": "docs/03-discos-secundarios/slides.html#tipos-de-armazenamento-secundário",
-    "title": "Aula 16 — Armazenamento secundário",
+    "title": "Armazenamento secundário",
     "section": "Tipos de armazenamento secundário",
     "text": "Tipos de armazenamento secundário\n\nTipos\n\n\nHDD — disco magnético (antigamente “Winchester”)\nSSD — estado sólido (flash)\nPen-drive e cartões de memória\n\nHDD = memória de massa: grandes quantidades, não volátil."
   },
   {
     "objectID": "docs/03-discos-secundarios/slides.html#por-que-nunca-abrir-um-hd",
     "href": "docs/03-discos-secundarios/slides.html#por-que-nunca-abrir-um-hd",
-    "title": "Aula 16 — Armazenamento secundário",
+    "title": "Armazenamento secundário",
     "section": "Por que nunca abrir um HD?",
     "text": "Por que nunca abrir um HD?\n\nHDD\n\n7.200 rotações por minuto, cabeças a nanômetros da superfície…\nO que acontece com uma partícula de poeira lá dentro?"
   },
   {
     "objectID": "docs/03-discos-secundarios/slides.html#hdd-funcionamento-interno",
     "href": "docs/03-discos-secundarios/slides.html#hdd-funcionamento-interno",
-    "title": "Aula 16 — Armazenamento secundário",
+    "title": "Armazenamento secundário",
     "section": "HDD: funcionamento interno",
     "text": "HDD: funcionamento interno\n\nHDD\n\n\nLacrado: “uma partícula de poeira equivaleria a uma grande explosão” (Torres, 2001)\nCabeças voam sobre uma camada de ar\nAo desligar: parking — longe de MBR e setor de boot"
   },
   {
     "objectID": "docs/03-discos-secundarios/slides.html#setor-cluster-trilha-cilindro",
     "href": "docs/03-discos-secundarios/slides.html#setor-cluster-trilha-cilindro",
-    "title": "Aula 16 — Armazenamento secundário",
+    "title": "Armazenamento secundário",
     "section": "Setor, cluster, trilha, cilindro",
     "text": "Setor, cluster, trilha, cilindro\n\nGeometria\n\n\nSetor — menor divisão física: 512 B\nCluster — menor unidade do SO; um cluster, um arquivo\nTrilha — anel de setores; Cilindro — trilhas “iguais”\nMBR — primeiro setor: tabela de partição + bootstrap (lido pelo BIOS)"
   },
   {
     "objectID": "docs/03-discos-secundarios/slides.html#por-que-o-hd-de-500-gb-mostra-menos",
     "href": "docs/03-discos-secundarios/slides.html#por-que-o-hd-de-500-gb-mostra-menos",
-    "title": "Aula 16 — Armazenamento secundário",
+    "title": "Armazenamento secundário",
     "section": "Por que o HD de “500 GB” mostra menos?",
     "text": "Por que o HD de “500 GB” mostra menos?\n\nCapacidade\n\n1.060 × 16 × 63 × 512 = 547.061.760 bytes = “546 MB”…\nEntão por que o sistema mostra 521,71 MiB?"
   },
   {
     "objectID": "docs/03-discos-secundarios/slides.html#medidas-decimais-binárias",
     "href": "docs/03-discos-secundarios/slides.html#medidas-decimais-binárias",
-    "title": "Aula 16 — Armazenamento secundário",
+    "title": "Armazenamento secundário",
     "section": "Medidas decimais × binárias",
     "text": "Medidas decimais × binárias\n\nCapacidade\n\n\nFabricante: potências de 1.000 (GB decimais)\nSistema operacional: potências de 1.024 (GiB binários)\n\n547.061.760 B ÷ 1.024² = 521,71 MiB — daí a “capacidade perdida”."
   },
   {
     "objectID": "docs/03-discos-secundarios/slides.html#ssd-o-que-muda",
     "href": "docs/03-discos-secundarios/slides.html#ssd-o-que-muda",
-    "title": "Aula 16 — Armazenamento secundário",
+    "title": "Armazenamento secundário",
     "section": "SSD: o que muda?",
     "text": "SSD: o que muda?\n\nSSD\n\nMemória flash, sem partes móveis: silencioso, resistente a choques, mais leve, menos energia, até 5.500 MB/s de leitura.\nDesvantagens: vida útil menor que HDD; custo alto em capacidades grandes."
   },
   {
     "objectID": "docs/03-discos-secundarios/slides.html#formatos-e-interfaces-do-ssd",
     "href": "docs/03-discos-secundarios/slides.html#formatos-e-interfaces-do-ssd",
-    "title": "Aula 16 — Armazenamento secundário",
+    "title": "Armazenamento secundário",
     "section": "Formatos e interfaces do SSD",
     "text": "Formatos e interfaces do SSD\n\nSSD\n\nFormatos: 2,5” (SATA) · M.2 (padrão atual) · mSATA (legado) · U.2\nInterfaces: SATA — econômico · NVMe via PCIe — 3 a 10× mais rápido"
   },
   {
     "objectID": "docs/03-discos-secundarios/slides.html#como-manter-um-disco-saudável",
     "href": "docs/03-discos-secundarios/slides.html#como-manter-um-disco-saudável",
-    "title": "Aula 16 — Armazenamento secundário",
+    "title": "Armazenamento secundário",
     "section": "Como manter um disco saudável?",
     "text": "Como manter um disco saudável?\n\nManutenção preventiva\n\n\nDesfragmentação — só HDD! (SSD recebe TRIM/otimização)\nVerificação de erros — chkdsk\nAnálise SMART — SmartHDD, HDDScan: pré-emergência, temperatura, degradação"
   },
   {
     "objectID": "docs/03-discos-secundarios/slides.html#resumo",
     "href": "docs/03-discos-secundarios/slides.html#resumo",
-    "title": "Aula 16 — Armazenamento secundário",
+    "title": "Armazenamento secundário",
     "section": "Resumo",
     "text": "Resumo\n\nHDD: lacrado, cabeças voando, parking; setor→cluster→trilha→cilindro; MBR\nCapacidade: decimal × binária explica o “GB perdido”\nSSD: flash, formatos 2,5”/M.2, SATA × NVMe\nPreventiva: desfragmentar HDD, chkdsk, SMART\nFormatação fica para a Aula 19 (particionamento)\n\n📖 Material completo da aula"
   },
@@ -1943,6 +1943,6 @@
     "href": "docs/index.html",
     "title": "Aulas & Materiais",
     "section": "",
-    "text": "Material didático permanente da disciplina, organizado por unidade.\n\n\n\n\n\n\n   \n    \n    \n      Ordenar por\n      Padrão\n      \n        Data - Mais antigo\n      \n      \n        Data - O mais novo\n      \n      \n        Título\n      \n      \n        Autor\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nData\n\n\n\nTítulo\n\n\n\nAutor\n\n\n\n\n\n\n\n\n25 de ago. de 2026\n\n\nMétodos para Organização dos Estudos\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nFuncionamento Básico dos Sistemas Computacionais\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nAula 13 — Placa-mãe\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nAula 14–15 — Processadores\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nMemória RAM\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nBarramentos\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nAula 16 — Armazenamento secundário\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nParticionamento, Sistemas de Arquivos e Formatação\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nMontagem e Manutenção de Microcomputadores\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nSetup: Firmware, POST e UEFI\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nInstalação do Windows\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nDrivers e Instalação de Aplicativos\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nDiagnóstico e Manutenção de Software\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nMapa Mental do Computador\n\n\n \n\n\n\n\n\n\n25 de ago. de 2026\n\n\nSimulador de Diagnóstico\n\n\n \n\n\n\n\n\n\nSem itens correspondentes"
+    "text": "Material didático permanente da disciplina, organizado por unidade.\n\n\n\n\n\n\n   \n    \n    \n      Ordenar por\n      Padrão\n      \n        Título\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nseq\n\n\n\nTítulo\n\n\n\n\n\n\n\n\n#1\n\n\nMétodos para Organização dos Estudos\n\n\n\n\n\n\n#2\n\n\nFuncionamento Básico dos Sistemas Computacionais\n\n\n\n\n\n\n#3\n\n\nPlaca-mãe\n\n\n\n\n\n\n#4\n\n\nProcessadores\n\n\n\n\n\n\n#5\n\n\nMemória RAM\n\n\n\n\n\n\n#6\n\n\nBarramentos\n\n\n\n\n\n\n#7\n\n\nArmazenamento secundário\n\n\n\n\n\n\n#8\n\n\nParticionamento, Sistemas de Arquivos e Formatação\n\n\n\n\n\n\n#9\n\n\nMontagem e Manutenção de Microcomputadores\n\n\n\n\n\n\n#10\n\n\nSetup: Firmware, POST e UEFI\n\n\n\n\n\n\n#11\n\n\nInstalação do Windows\n\n\n\n\n\n\n#12\n\n\nDrivers e Instalação de Aplicativos\n\n\n\n\n\n\n#13\n\n\nDiagnóstico e Manutenção de Software\n\n\n\n\n\n\n#14\n\n\nMapa Mental do Computador\n\n\n\n\n\n\n#15\n\n\nSimulador de Diagnóstico\n\n\n\n\n\n\nSem itens correspondentes"
   }
 ]
