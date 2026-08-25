@@ -1,0 +1,30 @@
+---
+title: "Sobre"
+lang: pt-BR
+format:
+  html:
+    toc: false
+---
+
+## Professor
+
+**Prof. Me. Maxwell Anderson Ielpo do Amaral**
+
+Instituto Federal de Educação, Ciência e Tecnologia da Paraíba (IFPB) — Campus João Pessoa.
+
+- Site pessoal: <https://maxwellamaral.github.io/>
+- GitHub: <https://github.com/maxwellamaral>
+
+## Disciplina
+
+**Manutenção e Montagem de Computadores (M&M)** — conteúdo permanente da
+disciplina: aulas, apresentações, atividades e materiais de apoio.
+
+Este site é o novo ambiente didático da disciplina; o plano de aulas anual
+define a sequência curricular e o calendário de cada período letivo.
+
+## Créditos de conteúdo
+
+O material desta disciplina foi construído a partir das aulas e apresentações
+originais do professor, preservando sua estrutura pedagógica, com ampliações e
+atualizações tecnológicas sinalizadas no próprio texto.

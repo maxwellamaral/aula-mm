@@ -1,0 +1,32 @@
+---
+title: "Manutenção e Montagem de Computadores"
+subtitle: "Do funcionamento dos componentes à montagem, diagnóstico e manutenção"
+lang: pt-BR
+
+format:
+  html:
+    toc: false
+---
+
+::: {.callout-note appearance="simple"}
+Site em construção — a disciplina está sendo migrada para este novo formato.
+As aulas já disponíveis estão em [**Aulas & Materiais**](docs/index.qmd).
+:::
+
+## Sobre a disciplina
+
+A disciplina **Manutenção e Montagem de Computadores** capacita o estudante a
+compreender a arquitetura de um computador, identificar seus componentes,
+montar e desmontar microcomputadores, instalar sistemas operacionais e
+aplicativos, e diagnosticar defeitos de hardware e de software.
+
+## O caminho da disciplina
+
+| Bloco | Temas centrais |
+|---|---|
+| **Fundamentos e alimentação** | Introdução · métodos de estudo · origem do computador · funcionamento básico · sistema elétrico e fontes |
+| **Arquitetura de hardware** | Placa-mãe · processadores · memória RAM · barramentos · armazenamento secundário |
+| **Montagem e diagnóstico** | Particionamento e formatação · montagem de desktop · diagnóstico e manutenção de hardware |
+| **Software e manutenção** | Windows · drivers · aplicativos · diagnóstico de software |
+
+Comece por [**Aulas & Materiais**](docs/index.qmd).

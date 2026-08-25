@@ -1,0 +1,212 @@
+---
+title: "Aula 13 — Placa-mãe"
+subtitle: "Fundamentos, chipset, especificações e identificação de hardware"
+author: "Prof. Me. Maxwell Anderson Ielpo do Amaral"
+institute: "IFPB — Campus João Pessoa"
+lang: pt-BR
+format:
+  revealjs:
+    theme: dark
+    slide-number: true
+    chalkboard: true
+    preview-links: auto
+    css: ../../assets/css/slides.css
+---
+
+## Aula 13 — Placa-mãe {.section .lead}
+
+Manutenção e Montagem de Computadores
+
+![](/assets/images/01-placa-mae/slide06.jpeg){.nostretch fig-align="center" width="60%"}
+
+[📖 Acessar o conteúdo escrito da aula](index.qmd){.slide-link}
+
+## O que conecta tudo dentro do computador? {.question}
+
+::: {.chapter}
+Fundamentos
+:::
+
+Pense no computador como um time: processador, memória, armazenamento...
+
+Quem concentra as interligações entre todos eles?
+
+## Placa-mãe: a base de conexão {.concept}
+
+::: {.chapter}
+Fundamentos
+:::
+
+- Processador, memórias RAM, placa de vídeo e demais componentes conectam-se nela;
+- Por concentrar as interligações, **influencia o desempenho do sistema inteiro**;
+- Todo dispositivo computacional tem uma: PCs, smartphones, consoles, smartwatches, smart TVs.
+
+![](/assets/images/01-placa-mae/slide04.jpeg){.nostretch fig-align="center" width="45%"}
+
+## Arquiteturas além do PC {.concept}
+
+::: {.chapter}
+Fundamentos
+:::
+
+![](/assets/images/01-placa-mae/slide07.jpeg){.nostretch fig-align="center" width="30%"}
+![](/assets/images/01-placa-mae/slide08.jpeg){.nostretch fig-align="center" width="35%"}
+
+Smartphone (componentes soldados) · Raspberry Pi 3B (SoC + GPIO)
+
+## Quem define o que a placa aceita? {.question}
+
+::: {.chapter}
+O chipset
+:::
+
+Duas placas com os mesmos componentes podem ter desempenhos diferentes.
+Qual componente da placa-mãe explica isso?
+
+## O chipset {.concept}
+
+::: {.chapter}
+O chipset
+:::
+
+- Principal componente da placa-mãe;
+- Apoia e provê suporte ao conjunto de componentes;
+- **Define**: processadores suportados, velocidade dos barramentos, tipo de memória RAM...
+
+Placas com chipsets diferentes → características e desempenho diferentes.
+
+## Norte e sul: a arquitetura histórica {.concept}
+
+::: {.chapter}
+O chipset
+:::
+
+- **Ponte norte**: caminho rápido — CPU ↔ memória ↔ gráficos;
+- **Ponte sul**: E/S mais lentas — SATA, USB, áudio, rede.
+
+E hoje? As funções da norte foram absorvidas pelo **processador**;
+a sul sobrou como um único hub (**PCH** da Intel / chipset AMD).
+
+## Como ler uma placa antes de comprar? {.question}
+
+::: {.chapter}
+Especificações técnicas
+:::
+
+Você tem R$ 5.000 para uma placa-mãe. O que verificar além do preço?
+
+## Especificações: ASUS ROG Crosshair VIII Formula {.example}
+
+::: {.chapter}
+Especificações técnicas
+:::
+
+Chipset X570 · AM4 · DDR4 — custo em 2020: R$ 4.995,00
+
+![](/assets/images/01-placa-mae/slide09.png){.nostretch fig-align="center" width="50%"}
+
+## O que olhar nas especificações {.concept}
+
+::: {.chapter}
+Especificações técnicas
+:::
+
+- Processadores suportados (socket + gerações)
+- Chipset → barramentos, portas e recursos
+- Memória: tipo, máximo, canais
+- Slots PCIe (quantidade, geração, largura)
+- Armazenamento: M.2 (SATA/NVMe) e SATA
+- Rede, áudio, USB
+
+Mesmo socket, outra realidade: [Biostar A320MH](https://www.pichau.com.br/hardware/placa-m-e/placa-mae-biostar-a320mh-ddr4-socket-am4-chipset-amd-a320)
+
+## E quando o problema é um dispositivo que não funciona? {.question}
+
+::: {.chapter}
+Identificação e drivers
+:::
+
+A maior parte dos chamados de manutenção envolve... hardware ou software?
+
+## Driver: o tradutor {.concept}
+
+::: {.chapter}
+Identificação e drivers
+:::
+
+A maioria das demandas do técnico envolve mau funcionamento de **software** —
+muitas vezes por falta de drivers.
+
+**Driver** = tradutor entre sistema operacional e dispositivo.
+
+Cada SO tem seu próprio conjunto de drivers.
+
+## Identificação COM software {.example}
+
+::: {.chapter}
+Identificação e drivers
+:::
+
+Sistema funcionando? Use ferramentas dedicadas:
+
+- HWiNFO · CPU-Z
+
+Marca, modelo, chipset — sem abrir o gabinete.
+
+![](/assets/images/01-placa-mae/slide23.png){.nostretch fig-align="center" width="55%"}
+
+## Identificação SEM software {.example}
+
+::: {.chapter}
+Identificação e drivers
+:::
+
+Sistema não inicia? Identificação visual: abra o gabinete e leia a serigrafia.
+
+![](/assets/images/01-placa-mae/slide28.png){.nostretch fig-align="center" width="40%"}
+
+`GA-945GCM-S2L` → placa da **Gigabyte** (não confunda com Intel!)
+
+## Do rótulo ao driver correto {.concept}
+
+::: {.chapter}
+Identificação e drivers
+:::
+
+Serigrafia → página do fabricante → seção de suporte/downloads
+
+![](/assets/images/01-placa-mae/slide30.png){.nostretch fig-align="center" width="45%"}
+
+## Instalando/atualizando drivers {.activity}
+
+::: {.chapter}
+Identificação e drivers
+:::
+
+**Instalador do fabricante:** identificar marca/modelo → site do fabricante →
+SO de destino → baixar → instalar → reiniciar.
+
+**Gerenciador de Dispositivos:** automático (pesquisa online) ou manual
+(procurar no computador → pasta extraída).
+
+## Dispositivo com problemas: o método {.activity}
+
+::: {.chapter}
+Identificação e drivers
+:::
+
+1. Gerenciador de Dispositivos → Propriedades
+2. Ler o **status do dispositivo**
+3. Atualizar/reinstalar o driver primeiro
+4. Persistindo: investigar hardware (outro slot, cabo ou equipamento equivalente)
+
+## Resumo {.section .lead}
+
+- Placa-mãe = base de interligação; influencia todo o sistema
+- **Chipset** define processadores, memória, barramentos e portas
+- Norte/Sul é histórico; hoje CPU + PCH
+- Ler especificações é habilidade essencial do técnico
+- Identificação com software (HWiNFO/CPU-Z) ou sem (serigrafia)
+- Driver é o tradutor; dois caminhos de instalação
+
+[📖 Material completo da aula](index.qmd){.slide-link}

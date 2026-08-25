@@ -1,0 +1,47 @@
+project:
+  type: website
+  output-dir: _site
+  preview:
+    port: 4210
+    browser: true
+    watch-inputs: true
+    navigate: true
+  render:
+    - "index.qmd"
+    - "about.qmd"
+    - "docs/**/*.qmd"
+  resources:
+    - .nojekyll
+    - assets/js/*.js
+
+website:
+  title: "Manutenção e Montagem de Computadores"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Início
+      - href: docs/index.qmd
+        text: Aulas & Materiais
+      - href: about.qmd
+        text: Sobre
+    right:
+      - icon: github
+        href: https://github.com/maxwellamaral/aula-mm
+        aria-label: Repositório no GitHub
+  page-footer:
+    center: |
+      Manutenção e Montagem de Computadores — Prof. Maxwell Anderson Ielpo do Amaral
+
+format:
+  html:
+    theme:
+      dark: darkly
+      light: cosmo
+    highlight-style:
+      dark: dracula
+      light: github
+    css: assets/css/styles.css
+    lightbox: true
+    toc: true
+    toc-title: "Nesta página"
+    lang: pt-BR

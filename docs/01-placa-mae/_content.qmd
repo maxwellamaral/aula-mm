@@ -1,0 +1,156 @@
+## Fundamentos {.unnumbered}
+
+O processador, as memórias RAM, a placa de vídeo e os demais componentes são
+conectados na **placa-mãe**. Por concentrar as interligações entre todos eles,
+ela influencia o desempenho do sistema como um todo.
+
+Todos os dispositivos computacionais possuem placa-mãe: PCs, smartphones,
+consoles de jogos, smartwatches, smart TVs e tablets. Nelas existem espaços
+reservados para processador(es), slots de expansão (PCI, AGP e PCIe),
+memória e conectores.
+
+![Placa-mãe de um PC, sem componentes instalados](/assets/images/01-placa-mae/slide06.jpeg){.lightbox fig-align="center" width="70%"}
+
+### Arquitetura em outros dispositivos
+
+O mesmo conceito aparece em plataformas muito diferentes. Compare a integração
+de uma placa de smartphone com a de um Raspberry Pi:
+
+| Placa de smartphone (Galaxy S8) | Placa Raspberry Pi 3B |
+|---|---|
+| Componentes soldados, altíssima integração | SoC com periféricos integrados, GPIO exposto |
+
+![](/assets/images/01-placa-mae/slide07.jpeg){.lightbox fig-align="center" width="35%"}
+![](/assets/images/01-placa-mae/slide08.jpeg){.lightbox fig-align="center" width="45%"}
+
+## O chipset
+
+O principal componente da placa-mãe é o **chipset**. Ele apoia e provê suporte
+ao conjunto de componentes da placa e **define suas características**: os tipos
+de componentes que podem ser instalados, a velocidade dos barramentos, o tipo
+de memória RAM suportada etc.
+
+Placas-mãe com chipsets diferentes podem apresentar desempenhos diferentes
+mesmo com a mesma configuração de demais peças.
+
+Historicamente o chipset era dividido em duas pontes:
+
+- **Ponte norte** (*northbridge*): comunicação rápida entre processador, memória RAM e gráficos;
+- **Ponte sul** (*southbridge*): dispositivos de E/S mais lentos — SATA, USB, áudio, rede.
+
+::: {.callout-note}
+## Evolução: onde está a ponte norte hoje?
+
+Nas arquiteturas modernas, as funções da ponte norte foram absorvidas pelo
+próprio processador (controladora de memória e PCI Express integrados), e a
+ponte sul sobrou como um único hub — como o **PCH** da Intel ou o chipset
+da série AMD. As placas atuais continuam "definidas" por esse chip, mas ele
+não é mais dividido em duas pontes físicas.
+:::
+
+## Especificações técnicas no mercado
+
+Saber ler as especificações é parte central do trabalho do técnico. Como
+exemplo, a ASUS ROG Crosshair VIII Formula (chipset X570), comercializada
+em 2020 por R$ 4.995,00:
+
+![](/assets/images/01-placa-mae/slide09.png){.lightbox fig-align="center" width="55%"}
+
+Pontos que merecem atenção na leitura das especificações de fabricante:
+
+- **Processadores suportados** (socket e gerações);
+- **Chipset** — define barramentos, portas e recursos disponíveis;
+- **Memória** — tipo, quantidade máxima e canais;
+- **Slots de expansão** — quantos, qual geração de PCIe e largura;
+- **Armazenamento** — portas M.2 (modos SATA/NVMe) e SATA;
+- **Rede, áudio e USB**.
+
+Um contraste útil para a prática: a [Biostar A320MH](https://www.pichau.com.br/hardware/placa-m-e/placa-mae-biostar-a320mh-ddr4-socket-am4-chipset-amd-a320)
+usa socket AM4 como a ROG acima, mas com chipset A320 de entrada — mesmo
+processador, recursos e desempenho bem distintos.
+
+> É muito importante que o técnico conheça as principais especificações da
+> placa-mãe, principalmente as relacionadas ao desempenho e à possibilidade de
+> configuração. Na dúvida, consulte os buscadores e o site do fabricante.
+
+## Identificação de hardware
+
+A maior parte das demandas que chega a um técnico está relacionada ao mau
+funcionamento do **software** instalado — e frequentemente à falta de drivers.
+Por isso, antes de suspeitar do hardware, verifique se os drivers estão
+instalados e atualizados.
+
+O **driver** é o "tradutor" que permite ao sistema operacional entender o
+dispositivo e conversar com ele enviando comandos específicos. Cada sistema
+operacional tem seu próprio conjunto de drivers.
+
+### Com auxílio de software
+
+Quando o sistema funciona normalmente, extraia as informações com ferramentas
+dedicadas:
+
+- [HWiNFO](https://www.hwinfo.com/download/)
+- [CPU-Z](https://www.cpuid.com/softwares/cpu-z.html)
+
+Elas revelam marca, modelo e chipset da placa-mãe, além de detalhes de
+processador e memória — sem abrir o gabinete.
+
+![](/assets/images/01-placa-mae/slide22.png){.lightbox fig-align="center" width="60%"}
+![](/assets/images/01-placa-mae/slide23.png){.lightbox fig-align="center" width="60%"}
+
+### Sem auxílio de software
+
+Quando o sistema **não** inicializa, resta a identificação visual: abra o
+gabinete e localize a serigrafia da placa. Em PCs de marca, o modelo também
+está no rótulo externo do equipamento.
+
+No exemplo abaixo, a serigrafia indica `GA-945GCM-S2L` — placa da **Gigabyte**
+(não confunda com a Intel, cujo logo também pode aparecer nos chips):
+
+![](/assets/images/01-placa-mae/slide28.png){.lightbox fig-align="center" width="55%"}
+![](/assets/images/01-placa-mae/slide29.png){.lightbox fig-align="center" width="55%"}
+
+Com marca e modelo em mãos, chegue à página de especificações e downloads do
+fabricante ([exemplo real da GA-945GCM-S2L](https://www.gigabyte.com/br/Motherboard/GA-945GCM-S2L-rev-10/sp#sp)) —
+é ali que precisamos chegar para baixar o driver correto:
+
+![](/assets/images/01-placa-mae/slide30.png){.lightbox fig-align="center" width="55%"}
+
+## Instalando e atualizando drivers
+
+### Caminho 1 — Instalador do fabricante
+
+1. Certifique-se de ter encontrado marca e modelo corretos;
+2. Busque na internet pelas duas informações;
+3. Na página do fabricante, procure as seções *support*, *drivers*;
+4. Identifique o sistema operacional de destino e a versão correta do driver;
+5. Baixe, execute o instalador e reinicie quando solicitado.
+
+### Caminho 2 — Gerenciador de Dispositivos do Windows
+
+Modo automático: botão direito sobre o dispositivo → **Atualizar driver** →
+pesquisa automática (requer internet).
+
+Modo manual (quando você já baixou o driver): botão direito → **Atualizar
+driver** → **Procurar drivers no computador** → selecione a pasta dos arquivos
+extraídos e siga o assistente. Se um candidato não resolver, teste outro da
+lista até confirmar o funcionamento.
+
+### Um dispositivo não funciona... e agora?
+
+1. Abra o **Gerenciador de Dispositivos**;
+2. Localize o dispositivo na árvore e abra **Propriedades**;
+3. Leia o **status do dispositivo**: mensagens como *"o sistema interrompeu
+   este dispositivo porque encontrou problemas"* indicam falha física ou de
+   driver;
+4. Primeiro tente atualizar/reinstalar o driver; persistindo o erro, investigue
+   o hardware (outro slot, outro cabo, outro equipamento equivalente).
+
+## Resumo da aula
+
+- A placa-mãe concentra as interligações do sistema e influencia o desempenho global;
+- O **chipset** define o que a placa aceita: processadores, memória, barramentos e portas;
+- Norte/sul descreve a arquitetura histórica; nas placas atuais as funções migram para CPU + PCH;
+- Ler especificações do fabricante é habilidade essencial do técnico;
+- Identificação de hardware **com** software (HWiNFO, CPU-Z) ou **sem** (serigrafia, rótulos);
+- Driver é o tradutor entre SO e dispositivo; saiba instalar pelos dois caminhos.

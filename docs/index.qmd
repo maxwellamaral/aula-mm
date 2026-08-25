@@ -1,0 +1,11 @@
+---
+title: "Aulas & Materiais"
+listing:
+  contents: 01-placa-mae/index.qmd
+  sort: "date desc"
+  type: table
+  categories: false
+lang: pt-BR
+---
+
+Material didático permanente da disciplina, organizado por unidade.
