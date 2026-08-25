@@ -504,11 +504,11 @@
     "text": "Identificação prática\nCom o sistema funcionando, HWiNFO e CPU-Z listam a árvore PCI: quais slots estão ocupados, em que geração/largura cada dispositivo negocia o link — útil, por exemplo, para descobrir por que uma GPU roda a x8 em vez de x16."
   },
   {
-    "objectID": "docs/05-barramentos/index.html#resumo-do-módulo",
-    "href": "docs/05-barramentos/index.html#resumo-do-módulo",
+    "objectID": "docs/05-barramentos/index.html#acervo-visual-do-deck-original",
+    "href": "docs/05-barramentos/index.html#acervo-visual-do-deck-original",
     "title": "Barramentos",
-    "section": "Resumo do módulo",
-    "text": "Resumo do módulo\n\nBarramento = via de comunicação; o barramento local liga CPU ↔︎ RAM ↔︎ chipset e não é padronizado;\nEvolução: ISA → EISA → VLB → PCI → AGP → PCIe; ATA → SATA; USB 2.0 → 3.x;\nE/S e IRQ são os recursos que permitem CPU ↔︎ periférico; Plug and Play automatizou isso;\nA especificação da placa-mãe é um mapa de barramentos: slots, M.2, SATA, USB;\nFerramentas como HWiNFO/CPU-Z revelam a negociação real dos links."
+    "section": "Acervo visual do deck original",
+    "text": "Acervo visual do deck original\nImagens do deck Barramentos selecionadas na curadoria. Clique para ampliar.\n  \n  \n  \n  \n  \n  \n \n\nLegendas\n\nSlide 2 — (sem texto)\nSlide 3 — imagem do deck original\nSlide 4 — Barramentos O barramento é uma via de comunicação O principal barramento é o…\nSlide 5 — (sem texto)\nSlide 8 — (sem texto)\nSlide 9 — Tipos de barramentos Norma Largura do barramento (bits) Velocidade do barramento…\nSlide 10 — Barramento ISA\nSlide 11 — Barramento ISA\nSlide 12 — Barramento VESA\nSlide 13 — Barramento PCI\nSlide 14 — Barramento PCI e ISA\nSlide 15 — Barramento PCI\nSlide 16 — Barramento AGP\nSlide 17 — Barramento AMR\nSlide 18 — Barramento USB\nSlide 19 — Barramento USB\nSlide 21 — Onde são instaladas?\nSlide 23 — Placa-mãe Silva, R.\nSlide 24 — Especificações técnicas (mercado) Placa Mae Asus ROG Crosshair VIII Formula, X570…\nSlide 31 — Identificação de especificações técnicas com auxílio de software"
   },
   {
     "objectID": "docs/04-memoria-ram/index.html",
@@ -560,11 +560,11 @@
     "text": "Identificação e troca\nCom software: HWiNFO e CPU-Z mostram tipo, frequência, temporizações e a ocupação dos slots.\nSem software: rótulo/etiqueta nos próprios módulos e no manual da placa-mãe; a página do fabricante informa o suporte (no exemplo da GA-945GCM-S2L, DDR2 — mostrando a evolução das gerações).\nA troca de módulo é uma das manutenções mais simples: desligue, desconecte da energia, libere as travas do slot, alinhe a chave do módulo, pressione até ouvir o clique das travas. Atenção à eletricidade estática (ESD)."
   },
   {
-    "objectID": "docs/04-memoria-ram/index.html#resumo-do-módulo",
-    "href": "docs/04-memoria-ram/index.html#resumo-do-módulo",
+    "objectID": "docs/04-memoria-ram/index.html#acervo-visual-do-deck-original",
+    "href": "docs/04-memoria-ram/index.html#acervo-visual-do-deck-original",
     "title": "Memória RAM",
-    "section": "Resumo do módulo",
-    "text": "Resumo do módulo\n\nRAM = área de trabalho do sistema; SO e programas precisam dela;\nDRAM (capacitores, refresh, densa) para memória principal; SRAM (flip-flops, rápida) para caches;\nGerações: DDR3 → DDR4 → DDR5; a velocidade efetiva é limitada pelo elo mais fraco;\nMT/s × 8 = notação PC (PC3-12800 ↔︎ 1.600 MT/s);\nMemória virtual usa o disco quando a RAM satura;\nDual channel dobra a banda disponível; identificação com HWiNFO/CPU-Z ou rótulos."
+    "section": "Acervo visual do deck original",
+    "text": "Acervo visual do deck original\nImagens do deck Memória RAM selecionadas na curadoria. Clique para ampliar.\n  \n  \n  \n  \n  \n \n\nLegendas\n\nSlide 2 — imagem do deck original\nSlide 3 — imagem do deck original\nSlide 4 — Memória RAM É na memória RAM que o sistema operacional é carregado .\nSlide 6 — Memória RAM Atualmente , estamos no DDR4 que atinge uma velocidade que varia de…\nSlide 7 — Memória RAM O DDR de 1.600 MT/s está representado em milhões de bytes por segundo.\nSlide 8 — (sem texto)\nSlide 10 — Tipos de memórias RAM Memória Dinâmica Feita com capacitores Barata Fácil…\nSlide 11 — Conheça a evolução das memórias RAM (sapo.pt)\nSlide 13 — Onde são instaladas?\nSlide 14 — Placa-mãe Silva, R.\nSlide 15 — Especificações técnicas (mercado) Placa Mae Asus ROG Crosshair VIII Formula, X570…\nSlide 18 — Identificação de especificações técnicas com auxílio de software\nSlide 19 — (sem texto)\nSlide 22 — Identificação de especificações técnicas sem auxílio de software\nSlide 24 — Identificação de especificações técnicas sem auxílio de software\nSlide 25 — Identificação de especificações técnicas sem auxílio de software Suporte a…\nSlide 26 — Preços (2021) Ver mais em memoria ram preços - Google Shopping"
   },
   {
     "objectID": "docs/03-discos-secundarios/index.html",
@@ -609,11 +609,11 @@
     "text": "Manutenção preventiva de discos\n\nDesfragmentação (HDDs): reorganiza fragmentos de arquivos; no Windows, o utilitário padrão cuida disso — em SSDs não se desfragmenta (o SO executa otimizações próprias, como o comando TRIM);\nVerificação de erros (chkdsk no Windows);\nAnálise de estado/SMART: ferramentas como SmartHDD e HDDScan avaliam a condição de cada disco e alertam para pré-emergência, degradação, garantia expirando ou temperatura acima do recomendado.\n\n\n\n\n\n\n\nEm breve (conforme o deck original)\n\n\n\nO deck original marca o tópico Formatação como “em breve” — ele será tratado na aula de particionamento, sistemas de arquivos e formatação (Aula 19 do plano)."
   },
   {
-    "objectID": "docs/03-discos-secundarios/index.html#resumo-da-aula",
-    "href": "docs/03-discos-secundarios/index.html#resumo-da-aula",
+    "objectID": "docs/03-discos-secundarios/index.html#acervo-visual-do-deck-original",
+    "href": "docs/03-discos-secundarios/index.html#acervo-visual-do-deck-original",
     "title": "Aula 16 — Armazenamento secundário",
-    "section": "Resumo da aula",
-    "text": "Resumo da aula\n\nHDD: memória de massa não volátil; lacrado; cabeças voando sobre o disco; parking ao desligar;\nGeometria: setor (512 B) → cluster → trilha → cilindro; MBR no primeiro setor;\nMedidas binárias (KiB/MiB/GiB) explicam a diferença de capacidade anunciada × reportada;\nSSD: flash, sem partes móveis; formatos 2,5”/M.2/mSATA/U.2; interfaces SATA × NVMe;\nManutenção preventiva: desfragmentação (só HDD), verificação de erros e análise SMART."
+    "section": "Acervo visual do deck original",
+    "text": "Acervo visual do deck original\nImagens do deck Armazenamento secundário selecionadas na curadoria. Clique para ampliar.\n  \n  \n  \n  \n  \n  \n\n\n\nmanutenção\n\n\n\nLegendas\n\nSlide 2 — imagem do deck original\nSlide 3 — Histórico O primeiro disco rígido foi construído pela IBM em 1956 , e foi lançado…\nSlide 4 — Histórico\nSlide 7 — Disco Rígido (HDD) É o componente mais importante de um sistema computacional!!!\nSlide 8 — Funcionamento interno de um HDD\nSlide 13 — Geometria do HDD No setor de boot é registrado onde o sistema operacional está…\nSlide 16 — Solid-state Drive ( SSD ) Parte interna do SSD 840 EVO (Foto: Divulgação/Samsung)\nSlide 19 — Solid-state Drive (SSD) Tipos conforme o formato 2,5 polegadas Forma similar aos…\nSlide 20 — Solid-state Drive (SSD) Tipos conforme o formato mSATA mSATA ou mini-SATA , se…\nSlide 22 — Identificação de especificações técnicas com auxílio de software\nSlide 24 — Manutenção preventiva\nSlide 25 — Manutenção preventiva\nSlide 26 — Manutenção preventiva Desfragmentação de arquivos\nSlide 27 — Manutenção preventive Desfragmentação no Windows\nSlide 28 — Manutenção preventiva Verificação de erros de disco\nSlide 30 — Manutenção preventiva Análise de estado Analisa a condição de cada disco no sistema.\nSlide 31 — Manutenção preventiva Análise de estado Analisa a condição de cada disco no sistema.\nSlide 32 — Manutenção preventiva Análise de estado Analisa a condição de cada disco no sistema.\nSlide 33 — Manutenção preventiva Análise de estado Analisa a condição de cada disco no sistema."
   },
   {
     "objectID": "docs/02-processadores/index.html",
@@ -651,11 +651,11 @@
     "text": "Identificação de especificações\nA metodologia é a mesma estudada na aula de placa-mãe, agora aplicada ao processador:\nCom software (sistema funcionando): HWiNFO e CPU-Z revelam modelo, frequência atual, núcleos/threads, caches e socket.\nSem software (sistema não inicia): identificação visual da serigrafia do processador (quando acessível) ou da placa-mãe — e consulta à página do fabricante. No exemplo da GA-945GCM-S2L, a página de especificações informa o suporte a Intel Core 2, Pentium D e Pentium 4 com soquete LGA 775 (Gigabyte GA-945GCM-S2L)."
   },
   {
-    "objectID": "docs/02-processadores/index.html#resumo-da-aula",
-    "href": "docs/02-processadores/index.html#resumo-da-aula",
+    "objectID": "docs/02-processadores/index.html#acervo-visual-do-deck-original",
+    "href": "docs/02-processadores/index.html#acervo-visual-do-deck-original",
     "title": "Aula 14–15 — Processadores",
-    "section": "Resumo da aula",
-    "text": "Resumo da aula\n\nO processador executa cálculo e decisão; opera em binário; é fabricado por dopagem de silício;\nComponentes: ULA, unidade de controle, registradores, MMU, FPU;\nA evolução Intel mostra a transição de clock para núcleos/eficiência;\nFamílias i3–i9 do material original precisam ser lidas como contexto histórico;\nSufixos modernos: K, F, H, U, T, G, X — significados atuais;\nIdentificação com software (HWiNFO/CPU-Z) ou pela serigrafia + página do fabricante."
+    "section": "Acervo visual do deck original",
+    "text": "Acervo visual do deck original\nImagens do deck Processadores selecionadas na curadoria. Clique para ampliar.\n  \n  \n  \n  \n  \n  \n\nLegendas\n\nSlide 2 — imagem do deck original\nSlide 3 — Processador Chip de silício, pouco maior que uma unha de bebê, é ligado aos…\nSlide 4 — imagem do deck original\nSlide 5 — imagem do deck original\nSlide 6 — imagem do deck original\nSlide 7 — Memória ROM de 1024 bits Memória para leitura e gravação (RAM) Controladora…\nSlide 8 — 1 2 3 4 Fonte: Entenda o Computador: microchips e microcomputadores.\nSlide 12 — Evolução dos processadores Intel Nome Data Transistores Mícrons Velocidade do…\nSlide 19 — Arquitetura básica (PC) Disponível em…\nSlide 20 — Arquitetura básica (smartphone) Imagem de placa-mãe Samsung Galaxy S8\nSlide 21 — Arquitetura básica (smartphone) Imagem de placa-mãe Raspberry Pi 3B\nSlide 22 — Especificações técnicas (mercado) Placa Mae Asus ROG Crosshair VIII Formula, X570…\nSlide 25 — Identificação de especificações técnicas com auxílio de software\nSlide 26 — Identificação de especificações técnicas com auxílio de software Marca e modelo…\nSlide 27 — Identificação de especificações técnicas com auxílio de software\nSlide 31 — Identificação de especificações técnicas sem auxílio de software\nSlide 32 — Identificação de especificações técnicas sem auxílio de software Suporte ao…\nSlide 33 — Preços (2021) Ver mais em processador intel - Google Shopping"
   },
   {
     "objectID": "docs/01-placa-mae/index.html",
