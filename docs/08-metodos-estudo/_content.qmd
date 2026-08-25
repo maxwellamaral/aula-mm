@@ -1,0 +1,100 @@
+## Por que estudar *como* estudar {.unnumbered}
+
+A manutenção de computadores é uma disciplina de **acúmulo e conexão**:
+especificações, procedimentos e sintomas que só fazem sentido juntos. Estudar
+sem método transforma isso em decoreba que evapora. Com método, cada aula
+passa a **se encaixar** na anterior — e o conhecimento fica.
+
+## Mapa Mental (Tony Buzan)
+
+O mapa mental imita o funcionamento associativo do cérebro: uma **imagem
+central**, ramos que irradiam, uma **palavra-chave por ramo**, cores e
+desenhos.
+
+Regras de Buzan:
+
+1. Assunto central no meio da folha (imagem, se possível);
+2. Ramos principais saindo do centro — um por tema grande;
+3. Sub-ramos se dividindo progressivamente;
+4. **Uma palavra-chave por linha** — nunca frases longas;
+5. Cores diferentes por ramo; imagens onde couber.
+
+### Aplicação direta nesta disciplina
+
+O computador **é** um mapa mental natural:
+
+```text
+            ┌── CPU (ULA, registradores, clock)
+   Computador├── Memória (RAM, cache, ROM)
+   no centro ├── Armazenamento (HDD, SSD)
+            ├── Placa-mãe (chipset, slots, barramentos)
+            ├── Alimentação (fonte, tensões)
+            └── Software (SO, drivers, aplicativos)
+```
+
+Ao longo do semestre, cada aula **adiciona um ramo**. Ao final, você terá o
+mapa completo — e ele serve para navegar o conteúdo e para revisar antes das
+avaliações.
+
+## Método PARA (Tiago Forte)
+
+PARA organiza **tudo** que você estuda em quatro caixas, ordenadas por
+acionabilidade:
+
+| | O que vai lá | Exemplo nesta disciplina |
+|---|---|---|
+| **P**rojects | Tem prazo e resultado definido | "Preparar avaliação prática de montagem" |
+| **A**reas | Responsabilidade contínua | "Manutenção preventiva", "Apostila da disciplina" |
+| **R**esources | Interessam ao tema, sem prazo | Tabelas de pinos ATX, artigos de UEFI |
+| **A**rchive | Inativo (dos três acima) | Plano de aulas de anos anteriores |
+
+A pergunta-chave ao guardar qualquer material: *"isso me faz **agir** agora,
+**cuidar** sempre, **consultar** um dia — ou já era?"*
+
+## Zettelkasten (Niklas Luhmann)
+
+O método do sociólogo que escreveu 70 livros: um "caixa de notas" com
+**notas atômicas** — uma ideia por nota, escrita com suas próprias palavras —
+**numeradas e ligadas** entre si.
+
+Tipos de nota:
+
+- **Fleeting**: rascunho rápido, descartável;
+- **Literature**: o que você extraiu de uma fonte (a aula, o manual);
+- **Permanent**: a ideia reescrita **com suas palavras**, conectada às demais.
+
+O poder está nos **links**: "bateria CMOS" liga-se a "Setup", que liga-se a
+"POST", que liga-se a "diagnóstico". Quando o link entre duas notas aparece,
+nasce entendimento — exatamente como o defeito de um componente se manifesta
+em sintoma de outro.
+
+::: {.callout-note}
+## Por que isso importa no diagnóstico
+
+Um técnico que anota cada caso — sintoma, hipótese, teste, causa real —
+constrói seu próprio Zettelkasten de falhas. O caso de hoje vira a solução
+mais rápida de um ano. Luhmann chamava isso de "parceiro de comunicação".
+:::
+
+## Anotações de aula: método Cornell
+
+Divida a folha: coluna **Cue** (estreita, à esquerda), área de **Notas**
+(à direita), **Resumo** (embaixo). Durante a aula, anote só na área de Notas.
+Depois, preencha as palavras-chave na coluna Cue e um resumo de 2–3 linhas.
+Revisar = cobrir as notas e responder pelas cues.
+
+## Atividade da aula
+
+1. Monte um **mapa mental do computador** (folha ou app), com os 6 ramos acima;
+2. Crie **3 notas permanentes** sobre a última aula (uma ideia por nota, com
+   suas palavras, ligando-as);
+3. Organize os materiais da disciplina nas 4 caixas **PARA**;
+4. Traga tudo na próxima aula — usaremos os mapas ao longo do semestre.
+
+## Resumo da aula
+
+- Mapa mental: imagem central, ramos, palavras-chave, cores — ideal para revisar arquitetura;
+- PARA: Projects, Areas, Resources, Archive — organizado por acionabilidade;
+- Zettelkasten: notas atômicas com suas palavras, ligadas — conhecimento que se conecta;
+- Cornell: cue + notas + resumo — anotação que já nasce pronta para revisão;
+- O objetivo não é o método perfeito: é **consistência** com um método.

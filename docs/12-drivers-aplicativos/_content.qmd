@@ -1,0 +1,90 @@
+## O driver em 1 minuto {.unnumbered}
+
+O **driver** é o "tradutor" entre o sistema operacional e o dispositivo —
+conceito que você já viu na [Aula 13](../01-placa-mae/index.qmd). Sem o
+driver certo: vídeo genérico, sem som, sem rede, USB instável. A maioria dos
+"problemas de hardware" que chegam à bancada começa aqui.
+
+## Identificando o que falta
+
+Após a instalação limpa do Windows, abra o **Gerenciador de Dispositivos**
+(`Win+X` → Gerenciador de Dispositivos) e procure:
+
+- ⚠️ **Dispositivo desconhecido** / *Other devices* — driver ausente;
+- ⚠️ Triângulo amarelo — driver com problema (código de erro nas Propriedades);
+- Vídeo como "Adaptador de vídeo básico da Microsoft" — driver de GPU ausente.
+
+Para descobrir o que é um "dispositivo desconhecido": Propriedades →
+detalhes → **IDs de Hardware** (`VEN_xxxx&DEV_xxxx`) — o VEN/DEV identifica
+fabricante e modelo; uma busca pelo ID revela o driver exato.
+
+## Fontes de driver: da melhor para a pior
+
+1. **Windows Update** — assinado, testado, automático (sempre o 1º passo);
+2. **Site do fabricante da placa-mãe/notebook** — o pacote completo da
+   plataforma (chipset, áudio, LAN, VGA). É o caminho que você praticou na
+   Aula 13: serigrafia → página de suporte → drivers;
+3. **Site do fabricante do componente** — NVIDIA/AMD/Intel para GPUs;
+   Realtek para áudio; etc;
+4. **Ferramentas de atualização dos próprios fabricantes** (GeForce
+   Experience, AMD Adrenalin, Intel Driver & Support Assistant, Dell/Lenovo
+   Support Assistant);
+5. ❌ **Sites agregadores de "driver pack"** — risco real de malware/adware.
+
+::: {.callout-warning}
+## Regra da bancada
+
+Driver baixado da fonte errada é uma das portas de entrada de malware mais
+antigas. Se o cliente pediu "aquele programinha que instala tudo", explique
+o risco e use Windows Update + site do fabricante.
+:::
+
+## Instalando: os três caminhos
+
+**1. Instalador do fabricante** (setup.exe): executar como administrador,
+reiniciar quando pedir — o mais simples;
+
+**2. Gerenciador de Dispositivos — automático**: botão direito no
+dispositivo → *Atualizar driver* → *Pesquisar automaticamente* (precisa de
+rede);
+
+**3. Gerenciador de Dispositivos — manual** (quando você já baixou o pacote):
+*Atualizar driver* → *Procurar drivers no meu computador* → apontar a pasta
+extraída → avançar. Se um candidato não resolver, testar o próximo da lista —
+e verificar o funcionamento ao final, como manda o roteiro de manutenção.
+
+## Quando o driver dá errado
+
+- **Reverter**: Propriedades → Driver → *Reverter para o driver anterior*;
+- **Desinstalar** (com "excluir o software do driver" para limpar) e
+  reinstalar da fonte oficial;
+- Vídeo travando após atualização de GPU: usar **DDU** (*Display Driver
+  Uninstaller*) em modo de segurança para limpeza completa antes de
+  reinstalar;
+- Código de erro nas Propriedades (ex.: código 43) — pesquisar o código
+  específico; código 43 em GPU frequentemente é hardware, não driver.
+
+## Aplicativos: o pacote essencial
+
+A Aula 36 fecha a instalação com os aplicativos. Checklist típico de entrega:
+
+- **Navegador** de preferência do cliente (Chrome/Edge/Firefox);
+- **Compactador** (7-Zip), **PDF reader**;
+- **Pacote Office** ou alternativa (LibreOffice), conforme a licença;
+- **Antivírus** complementar, se o cliente desejar (o Defender já cobre o básico);
+- Aplicativos de uso do cliente (WhatsApp Desktop, impressoras com seus
+  utilitários etc.).
+
+Boas práticas: baixar **sempre do site oficial** (cuidado com anúncios
+patrocinados nos buscadores), instalar como administrador, recusar *bundles*
+(ler as telas de instalação!), criar atalhos e organizar o menu Iniciar —
+passos 14–16 do [roteiro de manutenção](../06-montagem-manutencao/index.qmd).
+
+## Resumo das aulas
+
+- Driver = tradutor SO ↔ dispositivo; a maioria dos "defeitos de hardware" é driver;
+- Identificar faltantes pelo Gerenciador de Dispositivos + IDs de Hardware (VEN/DEV);
+- Fontes: Windows Update → fabricante da plataforma → fabricante do componente; jamais agregadores;
+- Três caminhos de instalação: setup, automático e manual (pasta extraída);
+- Erro de driver: reverter, desinstalar/limpar (DDU p/ vídeo), pesquisar o código;
+- Aplicativos: site oficial, sem bundles, organização final para o cliente.

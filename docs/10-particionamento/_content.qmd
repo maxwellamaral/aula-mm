@@ -1,0 +1,116 @@
+## Do disco bruto ao sistema de arquivos {.unnumbered}
+
+Um disco novo é apenas uma sequência de setores (512 bytes ou 4K). Para o SO
+usá-lo, três camadas são construídas:
+
+1. **Particionamento** — divide o disco em regiões independentes
+   (tabela de partição: MBR ou GPT);
+2. **Formatação de alto nível** — cria o **sistema de arquivos**
+   (FAT32, NTFS, ext4...) dentro da partição;
+3. **Formatação de baixo nível** (fabricante) — redefinição estrutural de
+   setores; em discos modernos não é tarefa do usuário.
+
+## Tabelas de partição: MBR × GPT
+
+| | **MBR** | **GPT** |
+|---|---|---|
+| Idade | 1983 (PC/AT) | 2000s (UEFI) |
+| Máx. disco | 2,2 TB | 9,4 zetta-bytes |
+| Partições | 4 primárias (ou 3 + estendida) | 128 (Windows) |
+| Redundância | nenhuma — um setor só | cópias do cabeçalho + CRC |
+| Firmware | BIOS legado | **UEFI** (com CSM para BIOS) |
+| Estrutura | tabela no setor 0 | partição protetora + entradas |
+
+O MBR guarda a tabela de partição **e** o código de boot no primeiro setor —
+exatamente o MBR que você estudou na
+[geometria do HDD](../03-discos-secundarios/index.qmd). O GPT substitui isso
+por uma estrutura replicada e verificada por checksum, exigida para dar boot
+em modo UEFI nativo.
+
+::: {.callout-warning}
+## Cuidado em campo
+
+Instalar Windows em modo **UEFI** exige disco **GPT**; em modo **Legacy/BIOS**,
+MBR. Misturar os modos é causa clássica de "instalei e não dá boot" — a
+correção envolve converter a tabela (com perda de dados, se mal feito) ou
+trocar o modo de boot no Setup.
+:::
+
+## Partições: primária, estendida, lógica
+
+- **Primária**: partição "de verdade", bootável no MBR (máx. 4);
+- **Estendida**: contêiner criado para burlar o limite do MBR;
+- **Lógica**: partições dentro da estendida;
+- No GPT todas as partições são "primárias" — o conceito de estendida some.
+
+Partições servem para: separar SO de dados, sistemas múltiplos (*dual boot*),
+recuperação (o fabricante esconde uma) e swap/paginação dedicada.
+
+## Sistemas de arquivos
+
+| Sistema | Onde vive | Arquivo máx. | Jornal? | Uso típico |
+|---|---|---|---|---|
+| **FAT32** | universal | 4 GB | não | pendrives, compatibilidade |
+| **exFAT** | Win/Mac | 16 EB+ | não | pendrives grandes, cartões |
+| **NTFS** | Windows | enorme | sim | discos de sistema Windows |
+| **ext4** | Linux | 16 TB+ | sim | discos de sistema Linux |
+| **APFS** | Apple | — | sim (CoW) | macOS/iOS |
+
+Conceitos que o sistema de arquivos gerencia:
+
+- **Alocação**: o equivalente aos clusters — menor unidade endereçável
+  (cluster maior = menos metadados, mais desperdício em arquivos pequenos);
+- **Tabela/alocador**: FAT usa tabelas encadeadas; NTFS usa a MFT
+  (*Master File Table*); ext4 usa *inodes* + extents;
+- **Journaling**: registra a operação antes de executá-la — se a energia cair
+  no meio, o sistema refaz ou desfaz com segurança (FAT32 não tem: daí os
+  "pendrive corrompido");
+- **Metadados**: permissões, timestamps, atributos.
+
+## Formatação: o que realmente acontece
+
+**Formatação rápida** apaga a tabela de arquivos (o "índice") — os dados
+continuam lá até serem sobrescritos. Por isso:
+
+- **Recuperação de dados é possível** após formatação rápida;
+- **Descarte seguro** exige sobrescrita completa, e em SSD, comandos
+  próprios (Secure Erase/TRIM) — lembrando do desgaste da memória flash
+  estudado em [armazenamento](../03-discos-secundarios/index.qmd).
+
+## Prática guiada
+
+### No Windows
+
+1. `diskmgmt.msc` (Gerenciamento de Discos): visualize discos, particione
+   (botão direito → *Novo Volume Simples*), formate, altere letras;
+2. `diskpart` (linha de comando): `list disk` → `select disk N` →
+   `clean` → `create partition primary` → `format fs=ntfs quick`;
+3. Observe: um disco GPT aparece como "GPT"; MBR como "Registro de Inicialização
+   Mestre".
+
+### No Linux
+
+```bash
+lsblk                          # árvore de discos e partições
+sudo fdisk -l /dev/sdX         # tabela de partições
+sudo fdisk /dev/sdX            # particionar (interativo; g para GPT)
+sudo mkfs.ext4 /dev/sdX1       # formatar em ext4
+sudo mkfs.vfat -F 32 /dev/sdX1 # formatar em FAT32
+```
+
+::: {.callout-warning}
+## Regra de segurança da bancada
+
+`clean`, `mkfs` e `format` **não pedem desculpas**. Confirme duas vezes o
+disco-alvo (`lsblk`/`diskmgmt`) antes de cada comando — e na prática de
+laboratório, use discos de treino.
+:::
+
+## Resumo da aula
+
+- Disco bruto → particionamento (MBR/GPT) → formatação (sistema de arquivos);
+- MBR: 2,2 TB, 4 partições, sem redundância; GPT: UEFI, 128 partições, CRC;
+- FAT32 universal (4 GB/arquivo) · exFAT para grandes · NTFS/ext4 com journaling;
+- Formatação rápida apaga o índice, não os dados — recuperação possível;
+- Ferramentas: Gerenciamento de Discos/diskpart (Windows), fdisk/mkfs (Linux);
+- Confirme o disco-alvo antes de destruir: é a regra nº 1 da bancada.

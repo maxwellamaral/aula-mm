@@ -1,0 +1,120 @@
+---
+title: "Diagnóstico e Manutenção de Software"
+subtitle: "Método estruturado e ferramentas do Windows"
+author: "Prof. Me. Maxwell Anderson Ielpo do Amaral"
+institute: "IFPB — Campus João Pessoa"
+lang: pt-BR
+format:
+  revealjs:
+    theme: dark
+    slide-number: true
+    chalkboard: true
+    preview-links: auto
+    css: ../../assets/css/slides.css
+---
+
+## Diagnóstico de Software {.section .lead}
+
+Aulas 37–38 — Manutenção e Montagem de Computadores
+
+[📖 Acessar o conteúdo escrito da aula](index.qmd){.slide-link}
+
+## Hardware ou software? Como separar? {.question}
+
+::: {.chapter}
+Método
+:::
+
+"Meu computador tá travando."
+
+Por onde começar sem abrir o gabinete?
+
+## O método: isolar camadas {.concept}
+
+::: {.chapter}
+Método
+:::
+
+Hipótese → teste → conclusão, **uma variável por vez**.
+
+A pergunta-chave: **acontece antes ou depois do SO carregar?**
+
+Antes → firmware/boot/hardware · Depois → SO/drivers/apps/malware
+
+## Quanto vale uma boa entrevista? {.concept}
+
+::: {.chapter}
+Entrevista
+:::
+
+Desde quando? O que mudou? Mensagem de erro? Sempre ou às vezes?
+
+Já mexeram nele?
+
+*Metade do diagnóstico sai antes de ligar a máquina.*
+
+## Que ferramentas o próprio Windows traz? {.concept}
+
+::: {.chapter}
+Ferramentas
+:::
+
+Eventos (`eventvwr`) · recursos (`resmon`) · inicialização (`CTRL+SHIFT+ESC`)
+· integridade (`sfc /scannow`, DISM) · disco (`chkdsk`) · boot limpo (`msconfig`)
+
+## PC lento: por onde investigar? {.activity}
+
+::: {.chapter}
+Caso 1
+:::
+
+`resmon`: quem lidera CPU/disco? · RAM >90% + disco 100% = paginação ·
+inicialização inflada · HDD mecânico com SO → SSD · térmica finge ser software
+
+## Como limpar um infectado? {.activity}
+
+::: {.chapter}
+Caso 2
+:::
+
+Defender completo (+ Malwarebytes) · extensões do navegador ·
+tarefas agendadas · apps por data · senhas trocadas · **ética: nada de fuçar**
+
+## O que a tela azul está dizendo? {.question}
+
+::: {.chapter}
+Caso 3
+:::
+
+BSOD exibe um **stop code**. Não é aleatório — é endereço.
+
+## BSOD: fluxo de análise {.concept}
+
+::: {.chapter}
+Caso 3
+:::
+
+Anote o código → pesquise → driver recente? reverter →
+`MEMORY_MANAGEMENT`? testar RAM (`mdsched`/MemTest86) →
+DISM + sfc → chkdsk + SMART → Visualizador de Eventos.
+
+## Quando entregar para o hardware? {.concept}
+
+::: {.chapter}
+Encaminhamento
+:::
+
+Azul persiste com sistema íntegro · SMART ruim · trava fora do SO
+(POST/memtest) · superaquecimento · defeito igual com outro SO
+
+→ Diagnóstico físico (aulas de montagem/manutenção).
+
+## Resumo {.section .lead}
+
+- Uma variável por vez; antes × depois do boot divide o mundo
+- Entrevista + kit nativo do Windows resolvem a maioria
+- Lentidão, malware e BSOD têm fluxos próprios
+- Preventiva: Update, inicialização enxuta, backup, ponto de restauração
+- Saber encaminhar também é competência técnica
+
+[📖 Material completo da aula](index.qmd){.slide-link}

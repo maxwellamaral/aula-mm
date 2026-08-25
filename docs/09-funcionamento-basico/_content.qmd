@@ -1,0 +1,83 @@
+## O ciclo fundamental {.unnumbered}
+
+Todo sistema computacional — do mainframe ao smartwatch — realiza o mesmo
+ciclo:
+
+```text
+ENTRADA → PROCESSAMENTO ↔ MEMÓRIA → SAÍDA
+                          ↕
+                    ARMAZENAMENTO
+```
+
+- **Entrada**: teclado, mouse, sensores, rede — dados entram;
+- **Processamento**: o processador calcula e decide;
+- **Memória**: área de trabalho do processamento (RAM);
+- **Saída**: vídeo, som, impressão — resultados saem;
+- **Armazenamento**: guarda o estado quando a energia vai embora.
+
+O computador é uma **máquina de estados**: lê instruções e dados, transforma
+e escreve resultados — bilhões de vezes por segundo.
+
+## A hierarquia de memória
+
+O segredo do desempenho é a distância até o processador:
+
+| Nível | Velocidade | Capacidade | Custo/byte | Volátil? |
+|---|---|---|---|---|
+| Registradores | ~1 ciclo | bytes | altíssimo | sim |
+| Cache L1/L2/L3 (SRAM) | ns | KB–dezenas de MB | alto | sim |
+| RAM (DRAM) | dezenas de ns | GB | médio | sim |
+| SSD NVMe | ~µs | GB–TB | baixo | não |
+| HDD | ~ms | TB | baixíssimo | não |
+| Fita/arquivo frio | segundos | ilimitado | mínimo | não |
+
+Cada nível mais rápido é menor e mais caro — o sistema **usa os níveis de
+cima como cache dos de baixo**. Quando o dado não está no nível superior,
+ocorre a *falha* e ele é buscado abaixo: é por isso que RAM cheia (que força
+paginação) ou um HDD lento arrastam o sistema inteiro.
+
+## O papel de cada componente
+
+**Processador** — executa instruções: buscar (*fetch*), decodificar
+(*decode*), executar (*execute*), escrever (*write-back*). Tudo que "acontece"
+no computador passa por esse ciclo.
+
+**Memória RAM** — guarda o SO, os programas e os dados em uso. Sem ela, o
+processador teria que trabalhar direto no disco — milhares de vezes mais
+lento.
+
+**Armazenamento** — persiste SO, programas e arquivos. É não volátil: sobrevive
+ao desligamento.
+
+**Placa-mãe** — interliga tudo: barramentos, chipset, slots. É a "cidade" por
+onde o tráfego passa.
+
+**Fonte** — converte a tensão da rede em tensões estáveis (12 V, 5 V, 3,3 V)
+que os componentes exigem.
+
+**GPU** — processador especializado em paralelismo gráfico (e hoje, IA).
+
+**Periféricos e controladores** — traduzem o mundo físico em bits e vice-versa.
+
+## Boot: o nascimento do ciclo
+
+Ao ligar, o sistema percorre uma sequência fixa:
+
+1. **POST** — o firmware testa o hardware essencial;
+2. O firmware localiza o dispositivo de boot e lê o carregador
+   (MBR ou partição EFI);
+3. O **bootloader** carrega o kernel do SO na RAM;
+4. O SO assume: drivers carregam, serviços iniciam, sessão abre.
+
+A partir daí, o ciclo fundamental roda sob gestão do SO. Entender essa
+sequência é entender **onde cada tipo de problema se manifesta** — não liga?
+POST falhou. Liga sem vídeo? Saída ou GPU. Trava no logo? Boot/SO.
+
+## Resumo da aula
+
+- Todo sistema computacional: entrada → processamento ↔ memória → saída + armazenamento;
+- Hierarquia de memória: quanto mais rápido, menor e mais caro — os níveis superiores servem de cache;
+- O processador vive o ciclo fetch → decode → execute → write-back;
+- Placa-mãe interliga, fonte alimenta, GPU paraleliza;
+- Boot = POST → bootloader → kernel na RAM → SO assume;
+- Cada sintoma de falha aponta para uma etapa do funcionamento.

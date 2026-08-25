@@ -43,6 +43,28 @@ DEFAULT_CHECKS = {
         "CMOS", "CR2032", "AMI", "Phoenix", "Secure Boot", "Flashback",
     ],
     "docs/07-setup/slides.html": ["slideNumber", "chalkboard"],
+    "docs/08-metodos-estudo/index.html": ["Buzan", "PARA", "Zettelkasten", "Cornell", "palavra-chave"],
+    "docs/08-metodos-estudo/slides.html": ["slideNumber", "chalkboard"],
+    "docs/09-funcionamento-basico/index.html": [
+        "ENTRADA", "hierarquia", "Registradores", "fetch", "POST",
+    ],
+    "docs/09-funcionamento-basico/slides.html": ["slideNumber", "chalkboard"],
+    "docs/10-particionamento/index.html": [
+        "MBR", "GPT", "FAT32", "NTFS", "ext4", "journaling", "mkfs",
+    ],
+    "docs/10-particionamento/slides.html": ["slideNumber", "chalkboard"],
+    "docs/11-instalacao-windows/index.html": [
+        "Media Creation Tool", "Rufus", "Ventoy", "OOBE", "ABNT2", "EFI",
+    ],
+    "docs/11-instalacao-windows/slides.html": ["slideNumber", "chalkboard"],
+    "docs/12-drivers-aplicativos/index.html": [
+        "VEN_", "Windows Update", "DDU", "Gerenciador de Dispositivos", "bundles",
+    ],
+    "docs/12-drivers-aplicativos/slides.html": ["slideNumber", "chalkboard"],
+    "docs/13-diagnostico-software/index.html": [
+        "eventvwr", "sfc /scannow", "DISM", "chkdsk", "MEMORY_MANAGEMENT", "resmon",
+    ],
+    "docs/13-diagnostico-software/slides.html": ["slideNumber", "chalkboard"],
 }
 
 IMG_RE = re.compile(r'(?:src|href)="([^"]+\.(?:png|jpe?g|gif|svg))"', re.I)

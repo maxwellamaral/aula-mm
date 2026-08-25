@@ -1,0 +1,131 @@
+---
+title: "Métodos para Organização dos Estudos"
+subtitle: "Buzan, PARA e Zettelkasten"
+author: "Prof. Me. Maxwell Anderson Ielpo do Amaral"
+institute: "IFPB — Campus João Pessoa"
+lang: pt-BR
+format:
+  revealjs:
+    theme: dark
+    slide-number: true
+    chalkboard: true
+    preview-links: auto
+    css: ../../assets/css/slides.css
+---
+
+## Métodos para Organização dos Estudos {.section .lead}
+
+Aula 2 — Manutenção e Montagem de Computadores
+
+[📖 Acessar o conteúdo escrito da aula](index.qmd){.slide-link}
+
+## Quanto do que você estuda sobrevive à semana? {.question}
+
+::: {.chapter}
+Motivação
+:::
+
+A disciplina acumula especificações, procedimentos e sintomas.
+
+Estudar sem método é encher um balde furado. Como furá-lo menos?
+
+## O que é um mapa mental? {.question}
+
+::: {.chapter}
+Buzan
+:::
+
+Uma folha em branco, um assunto no meio...
+
+Como você organizaria "computador" desenhando?
+
+## Mapa Mental de Buzan {.concept}
+
+::: {.chapter}
+Buzan
+:::
+
+Imagem central → ramos → **uma palavra-chave por linha** → cores → imagens.
+
+Computador: CPU · Memória · Armazenamento · Placa-mãe · Alimentação · Software
+
+Cada aula desta disciplina **adiciona um ramo**.
+
+## Onde guardar tanto material? {.question}
+
+::: {.chapter}
+PARA
+:::
+
+PDFs, manuais, apostilas, links, anotações...
+
+Quatro caixas. Como decidir o que vai em cada uma?
+
+## Método PARA {.concept}
+
+::: {.chapter}
+PARA
+:::
+
+- **Projects** — prazo e resultado ("preparar a avaliação prática")
+- **Areas** — responsabilidade contínua ("manutenção preventiva")
+- **Resources** — consultar um dia (tabelas, artigos)
+- **Archive** — inativo
+
+A pergunta: agir agora? cuidar sempre? consultar? ou já era?
+
+## Como fazer o conhecimento se conectar? {.question}
+
+::: {.chapter}
+Zettelkasten
+:::
+
+Um técnico anota cada defeito que resolve.
+
+O que transforma essas anotações em experiência?
+
+## Zettelkasten {.concept}
+
+::: {.chapter}
+Zettelkasten
+:::
+
+**Notas atômicas** — uma ideia por nota, **suas palavras** — numeradas e
+**ligadas** entre si.
+
+Fleeting → Literature → **Permanent**
+
+"Bateria CMOS" ↔ "Setup" ↔ "POST" ↔ "Diagnóstico": o link nasce do entendimento.
+
+## Como anotar durante a aula? {.concept}
+
+::: {.chapter}
+Cornell
+:::
+
+Folha em 3: **Cue** (esquerda) · **Notas** (direita) · **Resumo** (embaixo).
+
+Aula: anote à direita. Depois: palavras-chave à esquerda + resumo.
+
+Revisar = cobrir as notas e responder pelas cues.
+
+## Atividade {.activity}
+
+::: {.chapter}
+Prática
+:::
+
+1. Mapa mental do computador (6 ramos)
+2. 3 notas permanentes da última aula, ligadas
+3. Materiais da disciplina nas 4 caixas PARA
+4. Trazer tudo na próxima aula
+
+## Resumo {.section .lead}
+
+- Buzan: mapa mental para ver a arquitetura inteira
+- PARA: organizar por acionabilidade
+- Zettelkasten: notas atômicas ligadas — experiência acumulada
+- Cornell: anotação pronta para revisão
+- O segredo não é o método perfeito — é a **consistência**
+
+[📖 Material completo da aula](index.qmd){.slide-link}

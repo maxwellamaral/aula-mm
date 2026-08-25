@@ -1,0 +1,27 @@
+---
+title: "Diagnóstico e Manutenção de Software"
+subtitle: "Método estruturado, ferramentas do Windows e o fluxo completo da bancada — Aulas 37–38"
+description: "Aulas 37–38: diagnóstico e manutenção de software na prática — método de isolamento, lentidão, malware, inicialização, integridade do sistema e quando suspeitar do hardware."
+date: 2026-08-25
+lang: pt-BR
+format:
+  html:
+    toc: true
+---
+
+::: {.callout-tip}
+## Material da aula
+
+- 🖥️ [Visualizar apresentação de slides](slides.qmd)
+:::
+
+::: {.callout-note}
+## Como esta aula se encaixa no plano
+
+São as **Aulas 37–38** — *"diagnóstico e manutenção de software (prática)"*,
+penúltima etapa técnica antes das avaliações finais. Ela integra o
+[roteiro de manutenção](../06-montagem-manutencao/index.qmd) com as práticas
+de software das unidades anteriores.
+:::
+
+{{< include _content.qmd >}}

@@ -1,0 +1,116 @@
+---
+title: "Drivers e Instalação de Aplicativos"
+subtitle: "Identificação, fontes seguras e instalação"
+author: "Prof. Me. Maxwell Anderson Ielpo do Amaral"
+institute: "IFPB — Campus João Pessoa"
+lang: pt-BR
+format:
+  revealjs:
+    theme: dark
+    slide-number: true
+    chalkboard: true
+    preview-links: auto
+    css: ../../assets/css/slides.css
+---
+
+## Drivers e Aplicativos {.section .lead}
+
+Aulas 34–36 — Manutenção e Montagem de Computadores
+
+[📖 Acessar o conteúdo escrito da aula](index.qmd){.slide-link}
+
+## O hardware está perfeito. Por que não funciona? {.question}
+
+::: {.chapter}
+Drivers
+:::
+
+Placa instalada, sem danos, energia OK — e nada acontece.
+
+Quem traduz o hardware para o sistema?
+
+## Driver: o tradutor {.concept}
+
+::: {.chapter}
+Drivers
+:::
+
+Sem o driver certo: vídeo genérico · sem som · sem rede.
+
+A maioria dos "defeitos de hardware" que chega à bancada **começa aqui**.
+
+## Como descobrir o que está faltando? {.question}
+
+::: {.chapter}
+Identificação
+:::
+
+Gerenciador de Dispositivos aberto: triângulos amarelos e
+"dispositivo desconhecido".
+
+E agora — como saber *qual* dispositivo é esse?
+
+## Identificação: IDs de Hardware {.concept}
+
+::: {.chapter}
+Identificação
+:::
+
+Propriedades → Detalhes → **IDs de Hardware**:
+`VEN_10DE&DEV_2489`
+
+VEN = fabricante · DEV = modelo → busca revela o driver exato.
+
+## De onde baixar? {.question}
+
+::: {.chapter}
+Fontes
+:::
+
+"Programinha que instala tudo" — o cliente sugere.
+
+Qual o risco? Qual a ordem certa?
+
+## Fontes de driver: ordem segura {.concept}
+
+::: {.chapter}
+Fontes
+:::
+
+1. **Windows Update** (assinado, automático)
+2. **Fabricante da placa-mãe/notebook** (pacote da plataforma)
+3. **Fabricante do componente** (NVIDIA/AMD/Intel...)
+4. Ferramentas dos fabricantes
+5. ❌ Agregadores de "driver pack" — porta de malware
+
+## Três caminhos de instalação {.concept}
+
+::: {.chapter}
+Instalação
+:::
+
+**Setup** do fabricante → **Automático** (pesquisa online) →
+**Manual** (procurar no computador → pasta extraída).
+
+Erro depois? **Reverter** · desinstalar/limpar (DDU p/ vídeo) ·
+pesquisar o código (43 em GPU = suspeite do hardware).
+
+## E para fechar o serviço? {.concept}
+
+::: {.chapter}
+Aplicativos
+:::
+
+Site **oficial** sempre · recusar *bundles* (ler as telas!) ·
+navegador, compactador, PDF, Office/LibreOffice ·
+organizar Área de Trabalho e menu Iniciar para o cliente.
+
+## Resumo {.section .lead}
+
+- Driver = tradutor; comece pelo Gerenciador de Dispositivos
+- IDs de Hardware (VEN/DEV) revelam o driver exato
+- Ordem: Update → fabricante da plataforma → componente
+- Instalação: setup, automático ou manual; erro tem reversão
+- Aplicativos oficiais, sem bundles, entrega organizada
+
+[📖 Material completo da aula](index.qmd){.slide-link}

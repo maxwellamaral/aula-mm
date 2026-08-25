@@ -1,0 +1,26 @@
+---
+title: "Instalação do Windows"
+subtitle: "Mídia, boot, instalação e pós-instalação — práticas das Aulas 32–33"
+description: "Aulas 32–33: instalação de sistemas operacionais Windows na prática — criação de mídia, configuração de boot, instalação passo a passo e pós-instalação."
+date: 2026-08-25
+lang: pt-BR
+format:
+  html:
+    toc: true
+---
+
+::: {.callout-tip}
+## Material da aula
+
+- 🖥️ [Visualizar apresentação de slides](slides.qmd)
+:::
+
+::: {.callout-note}
+## Como esta aula se encaixa no plano
+
+São as **Aulas 32–33** — *"instalação de sistemas operacionais Windows
+(prática)"*, logo após a avaliação prática de diagnóstico. Depois dela vêm
+drivers, aplicativos e diagnóstico de software.
+:::
+
+{{< include _content.qmd >}}

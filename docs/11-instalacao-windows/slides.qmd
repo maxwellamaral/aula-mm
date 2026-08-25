@@ -1,0 +1,115 @@
+---
+title: "Instalação do Windows"
+subtitle: "Mídia, boot, instalação e pós-instalação"
+author: "Prof. Me. Maxwell Anderson Ielpo do Amaral"
+institute: "IFPB — Campus João Pessoa"
+lang: pt-BR
+format:
+  revealjs:
+    theme: dark
+    slide-number: true
+    chalkboard: true
+    preview-links: auto
+    css: ../../assets/css/slides.css
+---
+
+## Instalação do Windows {.section .lead}
+
+Aulas 32–33 — Manutenção e Montagem de Computadores
+
+[📖 Acessar o conteúdo escrito da aula](index.qmd){.slide-link}
+
+## O que precisa estar decidido ANTES de instalar? {.question}
+
+::: {.chapter}
+Planejamento
+:::
+
+O pendrive está na mão, o cliente esperando...
+
+Quais decisões não podem ser tomadas "durante"?
+
+## O plano de instalação {.concept}
+
+::: {.chapter}
+Planejamento
+:::
+
+- Edição (Home/Pro) + 64 bits
+- **UEFI+GPT ou Legacy+MBR** — par consistente
+- **Backup verificado** — inegociável
+- Chave/licença digital
+
+## Como criar a mídia? {.concept}
+
+::: {.chapter}
+Mídia
+:::
+
+- **Media Creation Tool** — oficial, pendrive 8 GB+
+- **Rufus** — ISO + escolha de GPT/UEFI ou MBR/BIOS
+- **Ventoy** — vários ISOs num pendrive
+
+Mídia errada = pendrive que "não aparece no boot".
+
+## Onde o instalador vai bootar? {.question}
+
+::: {.chapter}
+Boot
+:::
+
+Pendrive espetado, máquina ligando...
+
+Quem decide de onde o computador inicia?
+
+## Configurando o boot {.concept}
+
+::: {.chapter}
+Boot
+:::
+
+Setup (`Del`/`F2`/`F10`): **ordem de boot** — pendrive primeiro
+(como manda o roteiro de manutenção).
+
+Secure Boot: manter para mídias oficiais; desabilitar se necessário.
+
+## Qual tela exige mais atenção? {.concept}
+
+::: {.chapter}
+Instalação
+:::
+
+Personalizada → **"Onde deseja instalar o Windows?"**
+
+O que acontece se escolher o disco errado aqui?
+
+## A tela crítica: onde instalar {.concept}
+
+::: {.chapter}
+Instalação
+:::
+
+Apagar partições antigas do sistema (backup!) → espaço não alocado do
+**disco certo** → o instalador cria: **EFI (100 MB) + MSR + C: + Recovery**.
+
+Reinicializações automáticas → **remover o pendrive na 1ª!**
+
+## OOBE e pós-instalação {.concept}
+
+::: {.chapter}
+Finalização
+:::
+
+Região · teclado **ABNT2** · rede · conta.
+
+Depois: **Windows Update** até esgotar · ativação · drivers (próxima aula) ·
+dados do cliente · ponto de restauração.
+
+## Resumo {.section .lead}
+
+- Decidir antes: edição, firmware+partição, backup
+- Mídia: MCT/Rufus/Ventoy — o par certo com o hardware
+- Boot: ordem no Setup; instalação personalizada no disco certo
+- OOBE: ABNT2! · Pós: Update, ativação, drivers, restauração
+
+[📖 Material completo da aula](index.qmd){.slide-link}

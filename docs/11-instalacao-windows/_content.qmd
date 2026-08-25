@@ -1,0 +1,80 @@
+## Antes de instalar: o plano {.unnumbered}
+
+Instalar o Windows é rápido; instalar **errado** custa horas. Antes de
+começar, decida:
+
+- **Qual edição** (Home/Pro — licença do cliente);
+- **64 bits** (padrão absoluto hoje);
+- **UEFI + GPT** (moderno) ou **Legacy + MBR** (máquinas antigas) — e manter
+  o par consistente, como visto em [particionamento](../10-particionamento/index.qmd);
+- **Backup dos dados do cliente** — regra inegociável;
+- Chave de ativação ou conta Microsoft vinculada à licença digital.
+
+## Criando a mídia de instalação
+
+Ferramenta oficial: **Media Creation Tool** (da Microsoft) em um pendrive de
+**8 GB ou mais**. Alternativas: baixar a ISO e gravar com **Rufus**
+(permite escolher UEFI/Legacy, GPT/MBR e contorna limitações de hardware) ou
+**Ventoy** (vários ISOs no mesmo pendrive).
+
+::: {.callout-note}
+## No Rufus
+
+Escolha: esquema de partição **GPT** + sistema de destino **UEFI (não CSM)**
+para máquinas modernas; **MBR + BIOS** para as antigas. A mídia certa evita
+o pendrive "que não aparece no boot".
+:::
+
+## Preparando a máquina
+
+1. Backup concluído e **verificado**;
+2. Conectar à energia estável (nobreak de preferência);
+3. Anote a edição atual e se há dados em partições que serão apagadas;
+4. Opcional: desconectar discos de dados para não errar o alvo.
+
+## Configurando o boot
+
+Ligar e entrar no **Setup** (`Del`/`F2`/`F10` — você já domina da unidade de
+[Setup/UEFI](../07-setup/index.qmd)) e:
+
+- Desabilitar **Secure Boot** temporariamente (se a mídia não for assinada)
+  ou mantê-lo ativo para mídias oficiais recentes;
+- Ajustar a **ordem de boot**: pendrive em primeiro — exatamente como o
+  roteiro de manutenção da disciplina manda;
+- Em máquinas novas: modo de boot UEFI.
+
+## A instalação passo a passo
+
+1. **Boot pela mídia** → "Pressione qualquer tecla...";
+2. Idioma/formato → **Instalar agora**;
+3. Chave do produto (ou "Não tenho chave" — ativa depois);
+4. Escolher a edição correta;
+5. Aceitar licença → tipo: **Personalizada** (instalação limpa);
+6. **Onde instalar?** — a tela crítica:
+   - Apagar partições antigas do sistema (após confirmar backup!);
+   - Selecionar o **espaço não alocado** do disco certo;
+   - O instalador cria automaticamente: Sistema EFI (100 MB), MSR,
+     Windows (C:) e Recovery;
+7. Copiar arquivos → reinicializações automáticas (**remover o pendrive**
+   na primeira reinicialização ou o ciclo recomeça);
+8. **OOBE**: região, teclado (ABNT2!), rede, conta (Microsoft ou local),
+   configurações de privacidade;
+9. Área de trabalho — a instalação terminou, **o serviço ainda não**.
+
+## Pós-instalação (checklist do técnico)
+
+- **Windows Update** até esgotar (drivers + correções);
+- **Ativação** verificada (`slmgr /xpr` ou Configurações → Ativação);
+- **Drivers** faltantes — próxima aula;
+- Partição/letra conferidas; antivírus (o Defender já embutido serve como base);
+- Restaurar os dados do cliente; testar periféricos (roteiro de manutenção!);
+- Criar **ponto de restauração** e deixar o sistema estável antes de entregar.
+
+## Resumo das aulas
+
+- Decida antes: edição, 64 bits, UEFI+GPT ou Legacy+MBR, backup verificado;
+- Mídia: Media Creation Tool, Rufus (GPT/UEFI ou MBR/BIOS) ou Ventoy;
+- Setup: ordem de boot no pendrive; Secure Boot consciente;
+- Instalação personalizada: apagar partições antigas, disco certo, partições automáticas (EFI/MSR/C:/Recovery);
+- Remover o pendrive na 1ª reinicialização; OOBE com teclado ABNT2;
+- Pós-instalação: Update, ativação, drivers, dados, ponto de restauração.

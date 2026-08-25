@@ -1,0 +1,153 @@
+---
+title: "Particionamento e Formatação"
+subtitle: "MBR, GPT, FAT, NTFS, ext4 — prática da Aula 19"
+author: "Prof. Me. Maxwell Anderson Ielpo do Amaral"
+institute: "IFPB — Campus João Pessoa"
+lang: pt-BR
+format:
+  revealjs:
+    theme: dark
+    slide-number: true
+    chalkboard: true
+    preview-links: auto
+    css: ../../assets/css/slides.css
+---
+
+## Particionamento e Formatação {.section .lead}
+
+Aula 19 — Manutenção e Montagem de Computadores
+
+[📖 Acessar o conteúdo escrito da aula](index.qmd){.slide-link}
+
+## Um disco novo está "vazio"? {.question}
+
+::: {.chapter}
+Fundamentos
+:::
+
+Setores de 512 bytes, um após o outro.
+
+O que precisa existir antes de salvar um arquivo?
+
+## Três camadas {.concept}
+
+::: {.chapter}
+Fundamentos
+:::
+
+1. **Particionamento** — MBR ou GPT
+2. **Sistema de arquivos** — FAT, NTFS, ext4
+3. Formatação de baixo nível — só o fabricante
+
+## MBR ou GPT? {.question}
+
+::: {.chapter}
+Partições
+:::
+
+Um HD de 4 TB aparece com "só" 2,2 TB utilizáveis...
+
+Que limite é esse?
+
+## MBR × GPT {.concept}
+
+::: {.chapter}
+Partições
+:::
+
+| MBR | GPT |
+|---|---|
+| 2,2 TB | zetta-bytes |
+| 4 primárias | 128 |
+| Sem redundância | Cabeçalhos + CRC |
+| BIOS legado | **UEFI** |
+
+UEFI exige GPT; Legacy exige MBR — misturar = "não dá boot".
+
+## Primária, estendida, lógica {.concept}
+
+::: {.chapter}
+Partições
+:::
+
+MBR: 4 primárias — ou 3 + estendida contendo lógicas.
+
+GPT: todas "primárias", sem gambiarras.
+
+Para quê? SO × dados · dual boot · recuperação · swap.
+
+## Por que o pendrive rejeita um arquivo de 5 GB? {.question}
+
+::: {.chapter}
+Sistemas de arquivos
+:::
+
+O pendrive tem 32 GB livres, mas o filme de 5 GB "não cabe".
+
+Qual é o motivo real?
+
+## Sistemas de arquivos {.concept}
+
+::: {.chapter}
+Sistemas de arquivos
+:::
+
+- **FAT32** — universal, mas **4 GB por arquivo**
+- **exFAT** — grandes arquivos, Win/Mac
+- **NTFS / ext4** — journaling (energia caiu? se recupera)
+
+Cluster, MFT/inodes, metadados, journal.
+
+## O que a formatação apaga de verdade? {.question}
+
+::: {.chapter}
+Formatação
+:::
+
+Formatou rápido e... os dados sumiram?
+
+Sumiram mesmo?
+
+## Formatação rápida × dados {.concept}
+
+::: {.chapter}
+Formatação
+:::
+
+Rápida = apaga o **índice**; os dados permanecem até sobrescrever.
+
+→ **Recuperação é possível** (bom saber quando é o cliente que apagou)
+→ Descarte seguro exige sobrescrita / Secure Erase em SSD
+
+## Prática: Windows {.activity}
+
+::: {.chapter}
+Prática
+:::
+
+`diskmgmt.msc` — particionar, formatar, letras de unidade.
+
+`diskpart`: `list disk` → `select disk N` → `clean` →
+`create partition primary` → `format fs=ntfs quick`
+
+## Prática: Linux {.activity}
+
+::: {.chapter}
+Prática
+:::
+
+`lsblk` → `fdisk /dev/sdX` (`g` para GPT) →
+`mkfs.ext4` ou `mkfs.vfat -F 32`
+
+⚠️ **`clean`/`mkfs` não pedem desculpas.**
+Confirme o disco-alvo duas vezes.
+
+## Resumo {.section .lead}
+
+- Particionar (MBR/GPT) → formatar (sistema de arquivos)
+- MBR: legado, 2,2 TB · GPT: UEFI, 128 partições, CRC
+- FAT32 4 GB · exFAT · NTFS/ext4 com journaling
+- Formatação rápida preserva dados — recuperação e descarte seguro
+- Bancada: confirme o alvo antes de destruir
+
+[📖 Material completo da aula](index.qmd){.slide-link}

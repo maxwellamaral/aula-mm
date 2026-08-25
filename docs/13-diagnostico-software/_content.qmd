@@ -1,0 +1,109 @@
+## O método: isolar camadas {.unnumbered}
+
+Diagnóstico de software é aplicar o método científico com pressa: **hipótese
+→ teste → conclusão**, sempre mudando **uma variável por vez**. A pergunta
+que organiza tudo:
+
+> *O problema acontece antes ou depois do sistema operacional carregar?*
+
+- **Antes** (trava no logo, reinicia sozinho): suspeite de firmware/boot/
+  hardware — reveja [Setup/POST](../07-setup/index.qmd) e diagnóstico físico;
+- **Depois** (trava em uso, lentidão, tela azul em execução): é terreno desta
+  aula — SO, drivers, aplicativos, malware.
+
+## Entrevista: metade do diagnóstico
+
+Antes de tocar na máquina, pergunte ao cliente:
+
+- Desde quando? O que mudou (atualização, programa novo, queda de energia)?
+- O erro tem mensagem? (foto da tela ajuda muito);
+- Acontece sempre ou às vezes? Ao fazer o quê?
+- Já foi "consertado" por outra pessoa/software?
+
+## Ferramentas nativas do Windows
+
+| Ferramenta | Acesso | Para que serve |
+|---|---|---|
+| **Visualizador de Eventos** | `eventvwr.msc` | Registro de erros e avisos — o diário da máquina |
+| **Monitor de Desempenho/Recursos** | `perfmon` / `resmon` | Quem consome CPU/RAM/disco em tempo real |
+| **Monitor de Atividade** | `CTRL+SHIFT+ESC` | Processos, inicialização, serviços |
+| **Verificador de arquivos** | `sfc /scannow` | Repara arquivos do sistema corrompidos |
+| **DISM** | `DISM /Online /Cleanup-Image /RestoreHealth` | Repara a imagem do Windows (antes do sfc) |
+| **chkdsk** | `chkdsk C: /f /r` | Erros no sistema de arquivos/setores |
+| **msconfig** | `msconfig` | Boot seletivo, serviços, diagnóstico limpo |
+
+## Caso 1 — Lentidão
+
+Sequência prática:
+
+1. `resmon` → aba CPU e Disco: qual processo lidera? (antivírus varrendo,
+   Windows Update, indexação — pode ser normal e passageiro);
+2. Memória: uso constante acima de ~90% + disco a 100% = paginação
+   (reveja memória virtual no [roteiro](../06-montagem-manutencao/index.qmd));
+3. Inicialização: guia **Inicializar** do Gerenciador de Tarefas +
+   Agendador de Tarefas — desabilite o desnecessário;
+4. Disco mecânico antigo com SO: candidato clássico a upgrade para SSD
+   (indique, não force);
+5. Temperatura: *thermal throttling* parece lentidão de software.
+
+## Caso 2 — Malware
+
+Sinais: propagandas fora do navegador, processos estranhos, navegador com
+página inicial que volta, antivírus desativado.
+
+1. Varredura completa com o **Defender** (segunda opinião: Malwarebytes);
+2. Verificar extensões do navegador e tarefas agendadas suspeitas;
+3. Programas instalados recentemente (Configurações → Aplicativos, ordenar
+   por data);
+4. Removido o malware: trocar senhas críticas (o cliente precisa saber);
+5. Prevenção: atualizações, backups, ceticismo com anexos/cracks.
+
+::: {.callout-warning}
+## Ética do técnico
+
+Ao encontrar material sensível (arquivos, histórico), não examine além do
+necessário. Relate achados técnicos, não conteúdo pessoal.
+:::
+
+## Caso 3 — Travamentos e telas azuis (BSOD)
+
+A tela azul **diz o código**: anote o stop code (ex.: `MEMORY_MANAGEMENT`,
+`PAGE_FAULT_IN_NONPAGED_AREA`, `KMODE_EXCEPTION_NOT_HANDLED`).
+
+Fluxo:
+
+1. Pesquise o stop code — ele costuma apontar a camada culpada;
+2. Drivers recentes? **Reverter/atualizar** (unidade anterior);
+3. RAM suspeita (`MEMORY_MANAGEMENT`): testar com **Windows Memory
+   Diagnostic** (`mdsched`) ou MemTest86;
+4. Arquivos do sistema: `DISM` → `sfc /scannow`;
+5. Disco: `chkdsk` + SMART (ferramentas da
+   [aula de armazenamento](../03-discos-secundarios/index.qmd));
+6. Histórico no Visualizador de Eventos (erros críticos precedem a falha).
+
+## Manutenção preventiva de software
+
+O bloco software do roteiro de 16 passos, consolidado:
+
+- Windows Update regular; aplicativos atualizados;
+- Temporários limpos; programas de inicialização enxutos;
+- Antivírus ativo e atualizado; backups periódicos dos dados do cliente;
+- Ponto de restauração criado após cada intervenção estável;
+- Espaço livre em C: ≥ ~15% (SO precisa de respiro para trabalhar).
+
+## Quando encaminhar para hardware
+
+Sinalize suspeita física e migre para o diagnóstico de hardware quando:
+tela azul persiste após drivers/sistema ok; SMART reporta setores
+realocados; travamentos ocorrem também fora do SO (no POST/memtest); superaquecimento
+constante; ou o mesmo defeito aparece com outro SO instalado.
+
+## Resumo das aulas
+
+- Método: uma variável por vez; antes/depois do carregamento divide o problema;
+- Entrevista com o cliente vale metade do diagnóstico;
+- Kit nativo: Eventos, resmon, sfc/DISM, chkdsk, msconfig;
+- Lentidão: quem consome? paginação? inicialização inflada? HDD antigo? térmica?
+- Malware: Defender + segunda opinião, extensões, agendador; ética no manuseio;
+- BSOD: o stop code orienta; memória, driver, disco ou sistema;
+- Preventiva de software = Update, inicialização enxuta, backup, ponto de restauração.

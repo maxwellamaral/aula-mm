@@ -1,0 +1,110 @@
+---
+title: "Funcionamento Básico dos Sistemas Computacionais"
+subtitle: "O ciclo entrada-processamento-saída e a hierarquia de memória"
+author: "Prof. Me. Maxwell Anderson Ielpo do Amaral"
+institute: "IFPB — Campus João Pessoa"
+lang: pt-BR
+format:
+  revealjs:
+    theme: dark
+    slide-number: true
+    chalkboard: true
+    preview-links: auto
+    css: ../../assets/css/slides.css
+---
+
+## Funcionamento Básico {.section .lead}
+
+Aula 4 — Manutenção e Montagem de Computadores
+
+[📖 Acessar o conteúdo escrito da aula](index.qmd){.slide-link}
+
+## O que acontece em 1 segundo de computador ligado? {.question}
+
+::: {.chapter}
+O ciclo
+:::
+
+Bilhões de operações. Todas seguem o mesmo padrão.
+
+Qual é esse padrão?
+
+## O ciclo fundamental {.concept}
+
+::: {.chapter}
+O ciclo
+:::
+
+**ENTRADA → PROCESSAMENTO ↔ MEMÓRIA → SAÍDA**
+
+com **ARMAZENAMENTO** guardando o estado.
+
+Do mainframe ao smartwatch — sempre o mesmo ciclo.
+
+## Por que tantas memórias? {.question}
+
+::: {.chapter}
+Hierarquia
+:::
+
+Cache, RAM, SSD, HDD...
+
+Se a RAM é rápida, por que não usar só ela? E o cache, por que existe?
+
+## Hierarquia de memória {.concept}
+
+::: {.chapter}
+Hierarquia
+:::
+
+Registradores → Cache (SRAM) → RAM (DRAM) → SSD → HDD
+
+Quanto mais rápido: **menor, mais caro, mais perto da CPU**.
+
+Cada nível serve de cache do de baixo. RAM cheia → paginação → travadas.
+
+## O que cada componente faz? {.concept}
+
+::: {.chapter}
+Componentes
+:::
+
+- **CPU** — fetch → decode → execute → write-back
+- **RAM** — área de trabalho (SO + programas + dados)
+- **Armazenamento** — persistência não volátil
+- **Placa-mãe** — interliga (barramentos, chipset)
+- **Fonte** — 12 V / 5 V / 3,3 V estáveis
+- **GPU** — paralelismo (gráficos, IA)
+
+## O que acontece ao apertar o power? {.question}
+
+::: {.chapter}
+Boot
+:::
+
+Do botão à área de trabalho, a máquina segue uma sequência fixa.
+
+Onde cada tipo de defeito aparece nessa sequência?
+
+## Boot passo a passo {.concept}
+
+::: {.chapter}
+Boot
+:::
+
+1. **POST** — firmware testa o hardware
+2. Firmware lê o carregador (MBR / partição EFI)
+3. **Bootloader** carrega o kernel na RAM
+4. **SO assume** — drivers, serviços, sessão
+
+Não liga? POST. Sem vídeo? Saída/GPU. Trava no logo? Boot/SO.
+
+## Resumo {.section .lead}
+
+- Entrada → processamento ↔ memória → saída + armazenamento
+- Hierarquia de memória = desempenho × custo × distância
+- Ciclo da CPU: fetch, decode, execute, write-back
+- Boot: POST → bootloader → kernel → SO
+- Cada sintoma aponta uma etapa — é o mapa do diagnóstico
+
+[📖 Material completo da aula](index.qmd){.slide-link}

@@ -1,0 +1,27 @@
+---
+title: "Drivers e Instalação de Aplicativos"
+subtitle: "Identificação, fontes seguras e instalação — Aulas 34–36"
+description: "Aulas 34–36: identificação e instalação de drivers de dispositivos e instalação de aplicativos no Windows — fontes oficiais, Gerenciador de Dispositivos e boas práticas."
+date: 2026-08-25
+lang: pt-BR
+format:
+  html:
+    toc: true
+---
+
+::: {.callout-tip}
+## Material da aula
+
+- 🖥️ [Visualizar apresentação de slides](slides.qmd)
+:::
+
+::: {.callout-note}
+## Como esta aula se encaixa no plano
+
+São as **Aulas 34–36** — *"identificação e instalação de drivers de
+dispositivos"* e *"instalação de aplicativos no Windows"*, logo após a
+instalação do sistema. O material de identificação de hardware da
+[Aula 13 — Placa-mãe](../01-placa-mae/index.qmd) é a base desta prática.
+:::
+
+{{< include _content.qmd >}}

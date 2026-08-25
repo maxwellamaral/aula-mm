@@ -9,6 +9,12 @@ listing:
     - 05-barramentos/index.qmd
     - 06-montagem-manutencao/index.qmd
     - 07-setup/index.qmd
+    - 08-metodos-estudo/index.qmd
+    - 09-funcionamento-basico/index.qmd
+    - 10-particionamento/index.qmd
+    - 11-instalacao-windows/index.qmd
+    - 12-drivers-aplicativos/index.qmd
+    - 13-diagnostico-software/index.qmd
   sort: "date desc"
   type: table
   categories: false
